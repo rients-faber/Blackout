@@ -1,4 +1,4 @@
-0: a all an another at for from i in inside into is it me now of off out some that the these this those through to under up will with you my on onto around pink fat ripe purple big little old box nicely politely kindly about peace his her mini tiny together both and house double outside business golden first let spare canned hard north upstream rear dead emergency silver flooded abandoned freight chalked bad rain softly gently slowly quietly them here there again more watering dried wooden storage seed carefully further bit broken new enamel rusty dry last its own small large full hot cold warm dirty
+0: a all an another at for from i in inside into is it me now of off out some that the these this those through to under up will with you my on onto around pink fat ripe purple big little old box nicely politely kindly about peace his her mini tiny together both and house double outside business golden first front while face print let spare canned him over good only hard north upstream rear dead emergency silver flooded abandoned freight chalked bad rain softly gently slowly quietly them here there again more watering dried wooden storage seed carefully further bit broken new enamel rusty dry last its own small large full hot cold warm dirty
 1: anyword
 2: quit
 3: restart
@@ -78,7 +78,7 @@
 250: coffee espresso latte cappuccino
 251: murgle owner shopkeeper alien man
 252: pump fuel petrol gas hose nozzle handle
-253: shop store diner kiosk cafe dome bar xnorbar pub awning
+253: shop store diner kiosk cafe dome bar xnorbar pub awning grocer bookshop
 254: till register
 255: space stars star
 256: planet planets
@@ -229,7 +229,7 @@
 455: connect join splice link combine cross hotwire short touch bridge
 456: headset earpiece earphone headphones headphone earplug
 457: postbot postbots courier couriers postman postmen
-458: murphy murph dog terrier mutt
+458: murphy murph dog terrier mutt boy
 459: parcel parcels package packages packet
 460: letter letters envelope envelopes post
 461: postcard postcards
@@ -342,7 +342,7 @@
 568: paint paints painting
 569: nest nursery hatchery cradle chocks
 570: carry
-571: jump leap pounce
+571: jump leap pounce lean
 572: net
 573: thank thanks
 574: camp island
@@ -420,8 +420,8 @@
 660: backpack pack rucksack knapsack
 661: crackers cracker
 662: flashlight torch
-663: phone cellphone smartphone mobile telephone
-664: kit aid firstaid bandages bandage
+663: phone cellphone smartphone mobile telephone sister mom mum
+664: kit aid firstaid bandages bandage medicine
 665: batteries battery
 666: mouse
 667: stove cooker hob hotplate
@@ -448,7 +448,7 @@
 688: back away
 689: news broadcast
 690: bathroom
-691: neighbor neighbour eli neighbors neighbours
+691: neighbor neighbour eli neighbors neighbours body
 692: cactus
 693: sill windowsill
 694: try flip test
@@ -458,10 +458,10 @@
 698: tune
 699: power electricity
 700: kneel crouch squat
-701: body him
+701: pulse
 702: plaid quilt
 703: leash lead
-704: cop police policeman
+704: cop police policeman patrol
 705: fight fighters men knife
 706: cans tin beans
 707: reach sweep rake poke
@@ -472,7 +472,7 @@
 715: truck trucks
 716: supermarket
 717: woman lady
-718: crossing crash
+718: crossing crash accident corner
 719: microwave
 720: rota
 721: sealed

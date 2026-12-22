@@ -70,12 +70,15 @@ DEFINES = """
 """
 
 WORDS = {
-    0: "let spare canned",
+    0: "let spare canned him over good only",
+    40: "tell",
+    458: "boy",
+    691: "body",
+    701: "pulse",
     700: "kneel crouch squat",
-    701: "eli neighbour neighbor body him",
     702: "blanket plaid quilt",
     703: "leash lead",
-    704: "cop police policeman",
+    704: "cop police policeman patrol",
     705: "fight fighters men knife",
     706: "cans tin beans",
     707: "reach sweep rake poke",
@@ -89,7 +92,7 @@ WORDS = {
     715: "truck trucks",
     716: "supermarket",
     717: "woman lady",
-    718: "crossing crash",
+    718: "crossing crash accident corner",
     719: "microwave noodles",
     720: "rota",
     721: "sealed",
@@ -171,6 +174,9 @@ HINT = [
     ("!eli_covered && room_no == 8",
      "There's nothing you can do for Eli. You could cover him, though. There's a "
      "blanket on the couch."),
+    ("room_no == 9",
+     "Water and food, before it's all gone. There's a market on the avenue: go right "
+     "along the street."),
     ("room_no < 10",
      "Water and food, before it's all gone. Down the stairs, and right along the "
      "street: there's a market on the avenue."),
@@ -358,6 +364,13 @@ if (tx > 142 && cut_step == 0) {
                 ["talk", "murphy"], ["shout", "rol"]],
                "\"Eli?\" It comes out smaller than you meant. No answer. Somewhere "
                "inside, something moves, low to the floor.", pre="!murphy_with && ")
+    r += reply([["look", "stairs"], ["use", "stairs"], ["go", "down"], ["down"],
+                ["go", "stairs"], ["get", "stairs"],
+                ["go", "down", "stairs"]],
+               "The stairs are at the right-hand end of the gallery. The lift is next to "
+               "them, and is now a cupboard.")
+    r += reply([["kneel"], ["kneel", "down"], ["pet", "murphy"]],
+               "Not out here. Whatever moved is inside 3B.", pre="!murphy_with && ")
     r += reply([["open", "door"], ["enter"], ["enter", "door"], ["enter", "rol"],
                 ["go", "rol"], ["close", "door"]],
                "3B is open as far as it will ever be. Walk in, if you're going to. Your "
@@ -365,10 +378,6 @@ if (tx > 142 && cut_step == 0) {
     r += reply([["look", "railing"], ["look", "down"], ["look", "street"]],
                "Three floors down the street is full of cars that aren't going anywhere. "
                "A few people, walking fast. Nobody looks up.")
-    r += reply([["look", "stairs"], ["use", "stairs"], ["go", "down"], ["down"],
-                ["go", "stairs"]],
-               "The stairs are at the right-hand end of the gallery. The lift is next to "
-               "them, and is now a cupboard.")
     r += reply([["look", "window"], ["look", "kitchen"]],
                "Your kitchen window, and Eli's. Both dark. Every window you can see from "
                "here is dark.")
@@ -444,7 +453,7 @@ def logic8():
         "Pressed against his shoulder sits Murphy. He looks at you. He doesn't move."]) \
         + f"""if (knelt && ego_dir != stopped && cut_step == 0) {{
 {stand()}}}
-if (tx > {d1 - 3} && tx < {d2 - 10} && ty < {fl + 2} && cut_step == 0) {{
+if (tx > {d1 - 12} && tx < {d2 - 4} && ty < {fl + 2} && cut_step == 0) {{
   temp = 0;
   if (murphy_with && !eli_covered && !look_back) {{
     temp = 1;
@@ -596,7 +605,7 @@ if (cut_step == 30 && wait_timer == 0) {{
     r += said_if([["talk", "murphy"], ["murphy"], ["say", "murphy"], ["say", "name"],
                   ["whistle"], ["follow", "murphy"], ["talk", "murphy", "rol"],
                   ["shout", "murphy"], ["murphy", "follow"], ["say", "murphy", "rol"],
-                  ["talk", "name"], ["murphy", "rol"], ["follow"]], call,
+                  ["talk", "name"], ["murphy", "rol"], ["follow"], ["talk"]], call,
                  pre="!murphy_with && ")
     r += said_if([["pet", "murphy"], ["get", "murphy"], ["hug", "murphy"],
                   ["carry", "murphy"], ["join", "murphy"], ["pull", "murphy"],
@@ -658,7 +667,10 @@ if (cut_step == 30 && wait_timer == 0) {{
     r += reply([["look", "eli"], ["look", "floor"]],
                "Eli. Seventy-something, a cardigan, his slippers still on. He lies on "
                "his side on the rug and there is nothing to be done for him. Six years "
-               "of good mornings on the gallery.")
+               "of good mornings on the gallery.", pre="!eli_covered && ")
+    r += reply([["look", "eli"], ["look", "floor"]],
+               "Eli, under his blue checked blanket. Only the shape of him now.",
+               pre="eli_covered && ")
     r += reply([["talk", "eli"], ["talk", "eli", "rol"], ["sorry"], ["sorry", "rol"],
                 ["say", "sorry"], ["say", "sorry", "rol"], ["goodbye"], ["goodbye", "rol"],
                 ["say", "goodbye"], ["say", "goodbye", "rol"], ["wake", "eli"]],
@@ -713,6 +725,21 @@ if (cut_step == 30 && wait_timer == 0) {{
                "You stand a moment with your head down. You don't know the words. You "
                "stand there anyway.")
     r += reply([["close", "door"]], "It won't close again. Not this door.")
+    r += reply([["leave"], ["exit"], ["go", "back"], ["go", "door"], ["open", "door"],
+                ["go", "rol"]],
+               "The way out is the door you came in by, in the back wall. Walk up to it.",
+               pre="")
+    r += reply([["look", "pulse"], ["search", "pulse"]],
+               "You don't need to. He's been gone for hours.")
+    r += reply([["get", "photo"]], "It stays on Eli's wall. It's his.")
+    r += reply([["search", "drawer"], ["search", "room"], ["search"], ["search", "apartment"],
+                ["look", "papers"]],
+               "Whoever was here last night has been through it all. What's left was Eli's, "
+               "and it can stay Eli's.")
+    r += reply([["look", "books"]],
+               "Westerns, gardening, a road atlas with soft corners.")
+    r += reply([["look", "kitchen"]],
+               "His kitchen is cleared out, cupboards open. Somebody was hungry.")
     doc_ = ("Logic 8: apartment 3B (pic 8). o1 Murphy beside Eli (view 20), o2 the "
             "blanket (view 22: folded on the couch, or over Eli). kneel: Mitchell walks "
             "to KNEEL_AT (cut 10/11, view 21) +3; call murphy while knelt: cut 20-25, "
@@ -747,7 +774,7 @@ def logic9():
   v70 = 1;
   erase(woman);
 }}
-if (tx > {d1 - 2} && tx < {d2 - 9} && ty < {fl + 1} && cut_step == 0) {{
+if (tx > {d1 - 4} && tx < {d2 - 6} && ty < {fl + 1} && cut_step == 0) {{
   new.room(7);
 }}
 if (ego_edge_code == right_edge && cut_step == 0) {{
@@ -817,6 +844,12 @@ if (ego_edge_code == left_edge && cut_step == 0) {{
                "Nobody is that worried about shirts.")
     r += reply([["shout"], ["shout", "rol"], ["shout", "ruth"]],
                "You'd only be one more voice. There are enough of those.")
+    r += reply([["go", "supermarket"], ["go", "market"], ["go", "store"],
+                ["look", "supermarket"]],
+               "The market is on the avenue: walk off to the right.")
+    r += reply([["look", "store"], ["look", "shop"], ["look", "fire"]],
+               "Your street's shops are shuttered. The old print shop, off to the left, "
+               "is still smoking.")
     doc_ = ("Logic 9: the street (pic 9). o1 the woman with her cart (walks off once), "
             "o2 the man who calls, o3 smoke. The door zone -> 7, right edge -> 10, left "
             "edge: a line.")
@@ -845,7 +878,7 @@ def logic10():
         "doors stand open in between."]) + f"""if (ego_edge_code == left_edge && cut_step == 0) {{
   new.room(9);
 }}
-if (tx > {mid - 3} && tx < {m2 - 9} && ty < {fl + 1} && cut_step == 0) {{
+if (tx > {m1 - 4} && tx < {m2 - 6} && ty < {fl + 1} && cut_step == 0) {{
   new.room(11);
 }}
 if (tx > {ch1.WARN_X} && cut_step == 0) {{
@@ -895,13 +928,24 @@ if (cut_step == 10 && wait_timer == 0) {{
               "the left.")
     r += said_if([["talk", "cop"], ["talk", "cop", "rol"], ["talk", "officer"],
                   ["talk", "officer", "rol"], ["help", "cop"], ["talk", "man"],
-                  ["give", "rol", "cop"], ["talk", "eli", "cop"]],
-                 near(f"tx > {cx - 34} && tx < {cx + 34} && ty > {cy - 22}",
+                  ["give", "anyword", "cop"], ["talk", "eli", "cop"], ["talk", "cop", "eli"],
+                  ["talk", "gun"], ["talk", "help"], ["talk", "cop", "gun"]],
+                 near(f"tx < {cx + 40} && ty > {cy - 24}",
                       "He's over by the patrol car. Go a little closer.",
                       """      set.loop(cop, 1);
       wait_timer = 6;
       cut_step = 10;
 """))
+    r += reply([["get", "gun"], ["get", "cop", "gun"]],
+               "He has six rounds and a very clear idea of who gets them. No.")
+    r += reply([["look", "cop", "car"], ["look", "tv", "store"], ["look", "store", "tv"]],
+               "A dead patrol car, and behind it what's left of the TV and radio shop.")
+    r += reply([["look", "fight"], ["look", "man"], ["look", "knife"], ["look", "cart"]],
+               "Two men, one cart piled with tins and toilet paper, and a kitchen knife "
+               "in the hand of the one in red. Stay well clear.",
+               pre="fight_warned && ")
+    r += reply([["go", "market"], ["go", "supermarket"], ["go", "store"]],
+               "Walk in through the open half of the doors.")
     r += reply([["look", "cop"], ["look", "officer"]],
                "A city cop, forty-odd, his cap pushed back. He leans on his dead car "
                "and watches the avenue the way you'd watch weather: closely, and with "
@@ -916,12 +960,12 @@ if (cut_step == 10 && wait_timer == 0) {{
       set(fight_warned);
 """ + pr("Two men and one loaded cart. The one in red has a kitchen knife in his other "
          "hand. Nothing you could say would sound like anything but a third claim on "
-         "the cart.", "      ") + "    }\n"
+         "the cart. Stay well away from them.", "      ") + "    }\n"
     r += said_if([["look", "fight"], ["look", "cart"], ["talk", "fight"],
                   ["talk", "fight", "rol"], ["stop", "fight"], ["help", "fight"],
                   ["get", "cart"], ["join", "fight"], ["attack", "fight"],
                   ["get", "knife"], ["look", "man"], ["stop", "rol"],
-                  ["attack", "rol"]], fight)
+                  ["attack", "rol"], ["push", "man"], ["push", "fight"], ["push", "rol"]], fight)
     r += reply([["look", "supermarket"], ["look", "market"], ["look", "door"],
                 ["enter", "market"], ["enter", "supermarket"], ["enter", "store"],
                 ["enter"], ["open", "door"]],
@@ -975,7 +1019,7 @@ def logic11():
         "Murphy's nose is already working."]) + f"""if (ego_edge_code == bottom_edge && cut_step == 0) {{
   new.room(10);
 }}
-if (tx > {s1 + 3} && tx < {s2 - 8} && ty < {fl + 1} && cut_step == 0) {{
+if (tx > {s1 - 9} && tx < {s2 - 4} && ty < {fl + 1} && cut_step == 0) {{
   new.room(12);
 }}
 // ---- Murphy finds the cans (cut 10) and the dog food (cut 20)
@@ -1023,7 +1067,7 @@ move.obj(murphy, {x}, {y}, 1, move2_done);
 v70 = 0;
 cut_step = {step};""", ind)
     r = said_if(SNIFF + [["search"], ["search", "food"], ["search", "store"],
-                         ["search", "shelf"]],
+                         ["search", "shelf"], ["search", "cans"]],
                 """    if (!cans_found) {
 """ + go(sx, sy, 10, "      ") + """    }
     else {
@@ -1032,7 +1076,7 @@ cut_step = {step};""", ind)
       else {
 """ + pr("Murphy makes one more round of the aisles and comes back with dust on his "
          "nose. That was all there is.", "        ") + "      }\n    }\n")
-    nearc = f"tx > {f1 - 26} && tx < {f1 + 34} && ty > {ch1.FALLEN_BASE - 4}"
+    nearc = f"tx > {f1 - 34} && tx < {f1 + 40} && ty > {ch1.FALLEN_BASE - 20}"
     cans = """    if (has("canned food")) {
 """ + pr("You have them: four cans. There are no more under there. Murphy checked.",
          "      ") + """    }
@@ -1094,7 +1138,8 @@ cut_step = {step};""", ind)
     r += said_if([["get", "murphy", "food"], ["get", "food"], ["get", "bag"],
                   ["get", "murphy", "food", "rol"], ["get", "food", "rol"],
                   ["open", "board"], ["pull", "board"], ["search", "pets"],
-                  ["search", "pets", "shelf"], ["get", "bag", "rol"]], food)
+                  ["search", "pets", "shelf"], ["get", "bag", "rol"],
+                  ["search", "pet", "shelf"]], food)
     warn = pr("Thirty hours without power. The cartons have swollen tight and the meat "
               "has turned a colour meat shouldn't. Whatever you do today: nothing from "
               "in there.", "    ")
@@ -1115,11 +1160,17 @@ cut_step = {step};""", ind)
     }
     if (temp == 1) {
       set(cool_warned);
-""" + pr("You have a carton of milk in your hand before you've thought. It is swollen "
-         "tight and as warm as a hand. Thirty hours without power. You put it back, "
+""" + pr("You have something from the cooler in your hand before you've thought. It is "
+         "swollen and as warm as a hand: thirty hours without power. You put it back, "
          "carefully, like something that might go off. It has.", "      ") + """    }
     else {
 """ + die("death_poison", "      ") + "    }\n")
+    r += reply([["eat", "food"]],
+               "There's nothing on these shelves to eat. The coolers have food in them, "
+               "which isn't the same thing.", pre='!has("canned food") && ')
+    r += reply([["go", "staff"], ["go", "staff", "room"], ["enter", "staff", "room"],
+                ["enter", "staff"], ["open", "staff"], ["open", "staff", "door"]],
+               "The STAFF ONLY door stands open, at the back on the right. Walk up to it.")
     r += reply([["get", "milk"], ["get", "meat"], ["get", "milk", "rol"],
                 ["get", "meat", "rol"], ["get", "food", "cooler"]],
                "Carry that around in your pack, with the crackers? No.")
@@ -1136,7 +1187,7 @@ cut_step = {step};""", ind)
 """ + pr("Steel shelves, four boards high, bare. One unit was pulled over in the rush "
          "and lies against the next, with a dark gap under it.", "      ") + "    }\n")
     r += said_if([["look", "pets"], ["look", "pets", "shelf"], ["look", "board"],
-                  ["look", "bag"]],
+                  ["look", "bag"], ["look", "pet", "shelf"], ["look", "murphy", "food"]],
                  """    if (food_found && !has("dog food")) {
 """ + pr("Behind the bottom board at the right-hand end, the corner of a bag shows: "
          "yellow, with a dog on it.", "      ") + """    }
@@ -1229,7 +1280,7 @@ def logic12():
         + f"""if (ego_edge_code == bottom_edge && cut_step == 0) {{
   new.room(11);
 }}
-if (tx > {k1 - 1} && tx < {k2 - 9} && ty < {fl + 1} && cut_step == 0) {{
+if (tx > {k1 - 4} && tx < {k2 - 6} && ty < {fl + 1} && cut_step == 0) {{
   if ({ALL_FIVE}) {{
     new.room(13);
   }}
@@ -1251,7 +1302,8 @@ if (cut_step == 10 && wait_timer == 0) {{
 """
     r = said_if([["use", "flashlight"], ["turn", "flashlight"], ["flashlight"],
                  ["use", "flashlight", "rol"], ["turn", "flashlight", "rol"],
-                 ["get", "flashlight"], ["switch", "flashlight"], ["open", "flashlight"]],
+                 ["get", "flashlight"], ["switch", "flashlight"], ["open", "flashlight"],
+                 ["light", "flashlight"]],
                 """    if (light_on) {
 """ + pr("It's on. You keep the beam low and try not to think about the batteries.",
          "      ") + """    }
@@ -1285,7 +1337,7 @@ if (cut_step == 10 && wait_timer == 0) {{
         {P("broom", 1)}
 """ + pr("You take the broom. A long wooden handle, a red head. The bucket can stay.",
          "        "), "      ") + "    }\n")
-    nearl = f"tx > {l1 - 8} && tx < {l2 + 4} && ty < {fl + 16}"
+    nearl = f"tx < {l2 + 4} && ty < {fl + 46}"
     r += said_if([["open", "locker"], ["search", "locker"], ["look", "locker"],
                   ["open", "locker", "rol"], ["push", "locker"], ["pull", "locker"]],
                  near(nearl, "The lockers are along the back wall, on the left. Go "
@@ -1323,7 +1375,7 @@ if (cut_step == 10 && wait_timer == 0) {{
     r += reply([["open", "padlock"], ["break", "padlock"], ["break", "locker"],
                 ["look", "padlock"], ["kick", "locker"], ["break", "rol"]],
                "They are good padlocks, and you are a bad burglar.")
-    nearc = f"tx > {c1 - 12} && tx < {c2 + 2} && ty < {fl + 16}"
+    nearc = f"tx > {c1 - 12} && tx < {c2 + 2} && ty < {fl + 28}"
     r += said_if([["open", "drawer"], ["search", "drawer"], ["look", "drawer"],
                   ["pull", "drawer"], ["open", "drawer", "rol"], ["search", "counter"]],
                  near(nearc, "The counter is against the back wall. Go over to it.",
@@ -1396,8 +1448,11 @@ if (cut_step == 10 && wait_timer == 0) {{
     r += reply([["use", "tap"], ["turn", "tap"], ["open", "tap"], ["use", "sink"],
                 ["look", "tap"], ["drink"], ["drink", "rol"]],
                "The tap coughs once and gives you nothing.")
+    r += reply([["look", "notice", "board"]],
+               "The week's rota. Somebody called D. has Thursday underlined twice. "
+               "Nobody is coming in on Thursday.", pre="light_on && ")
     r += looks({
-        "notice|rota|paper": "The week's rota. Somebody called D. has Thursday "
+        "notice|rota|paper|board": "The week's rota. Somebody called D. has Thursday "
                              "underlined twice. Nobody is coming in on Thursday.",
         "clock": "A wall clock on the mains. It stopped at 06:12, like every one of "
                  "its kind in the city.",

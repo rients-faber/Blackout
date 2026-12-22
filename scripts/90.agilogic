@@ -222,7 +222,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0) {
     call(89);
   }
   if (has("phone") && room_no > 6 && (said("use", "phone") ||
-       said("talk", "rol") ||
+       said("talk", "phone") ||
        said("look", "network") ||
        said("switch", "phone"))) {
     print("No service. The phone shows the time and a photo of a pizza you once liked.");

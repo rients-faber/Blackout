@@ -1147,7 +1147,6 @@ def staff_base():
         l.hline(11, 21, 124, BLACK)
     piece(p, bucket, 134, (10, 131, 22, 135))
     pr.hline(0, 159, FL12 - 1, 0)
-    pr.hline(0, 159, 164, 0)
     return p
 
 

@@ -355,7 +355,15 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("flip", "switch") ||
        said("flip", "light") ||
        said("switch") ||
-       said("look", "light"))) {
+       said("look", "light") ||
+       said("try", "light", "switch") ||
+       said("use", "light", "switch") ||
+       said("flip", "light", "switch") ||
+       said("switch", "light", "switch"))) {
+    temp = 1;
+  }
+  if ((said("push", "light", "switch") ||
+       said("look", "light", "switch"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -439,7 +447,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("use", "pan") ||
        said("cook", "egg") ||
        said("look", "hood") ||
-       said("look", "fire"))) {
+       said("look", "fire") ||
+       said("try", "egg") ||
+       said("switch", "egg"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -585,8 +595,12 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("empty", "kettle", "rol") ||
        said("get", "water") ||
        said("get", "water", "rol") ||
-       said("put", "kettle") ||
-       said("put", "kettle", "rol") ||
+       said("fill", "water", "bottle") ||
+       said("fill", "water", "bottle", "rol") ||
+       said("put", "kettle"))) {
+    temp = 1;
+  }
+  if ((said("put", "kettle", "rol") ||
        said("fill"))) {
     temp = 1;
   }
@@ -599,7 +613,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         print("The bottle is full. You check the cap. Twice.");
       }
       else {
-        if (tx > 16 && tx < 92 && ty < 132) {
+        if (tx < 92 && ty < 134) {
           if (day_time == 2) {
             set(bottle_full);
             score += 2;
@@ -607,7 +621,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
               "it into the bottle. Tea-flavoured water, faintly. You aren't proud.");
           }
           else {
-            if (tx < 62) {
+            if (tx < 70) {
               set(bottle_full);
               score += 2;
               if (ov_n == 1) {
@@ -663,11 +677,12 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("wash") ||
        said("wash", "dishes") ||
        said("wash", "rol") ||
-       said("try", "water"))) {
+       said("try", "water") ||
+       said("drink", "tap"))) {
     temp = 1;
   }
   if (temp == 1) {
-    if (tx > 16 && tx < 62 && ty < 132) {
+    if (tx < 70 && ty < 134) {
       if (day_time == 2) {
         print("The tap gasps, gives up three drops and is done. That's the water, then.");
       }
@@ -716,7 +731,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("get", "phone") ||
        said("look", "counter") ||
        said("search", "counter"))) {
-    if (tx > 16 && tx < 70 && ty < 132) {
+    if (tx < 78 && ty < 134) {
       if (has("phone")) {
         print("You have it already.");
       }
@@ -737,7 +752,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("search", "cupboard") ||
        said("use", "cupboard") ||
        said("open", "cupboard", "rol"))) {
-    if (tx > 22 && tx < 76 && ty < 132) {
+    if (tx < 80 && ty < 134) {
       if (ov_n == 1) {
         erase(fr);
       }
@@ -771,7 +786,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("get", "crackers") ||
        said("get", "food") ||
        said("get", "can"))) {
-    if (tx > 22 && tx < 76 && ty < 132) {
+    if (tx < 80 && ty < 134) {
       if (has("crackers")) {
         print("You have the crackers. The can without a label stays: you're not that "
         "desperate yet.");
@@ -813,7 +828,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("use", "drawer") ||
        said("search", "kitchen") ||
        said("search", "counter"))) {
-    if (tx > 26 && tx < 76 && ty < 132) {
+    if (tx < 80 && ty < 134) {
       if (ov_n == 1) {
         erase(fr);
       }
@@ -845,7 +860,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     }
   }
   if ((said("get", "flashlight"))) {
-    if (tx > 26 && tx < 76 && ty < 132) {
+    if (tx < 80 && ty < 134) {
       if (has("flashlight")) {
         print("You have it already.");
       }
@@ -955,7 +970,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("look", "siren") ||
        said("listen") ||
        said("look", "city") ||
-       said("look", "people"))) {
+       said("look", "people") ||
+       said("go", "window"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -1113,18 +1129,64 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("enter", "bathroom"))) {
     print("Through the open door in the left wall. Walk there.");
   }
+  if (!has("backpack") && (said("get", "backpack") ||
+       said("wear", "backpack") ||
+       said("look", "backpack") ||
+       said("look", "closet") ||
+       said("open", "closet"))) {
+    print("Your backpack is in the closet, in the bedroom: through the door on the "
+        "left.");
+  }
+  temp = 0;
+  if (pajamas_on && (said("wear", "clothes") ||
+       said("get", "clothes") ||
+       said("wear") ||
+       said("get", "dressed") ||
+       said("dress") ||
+       said("change") ||
+       said("wear", "jeans") ||
+       said("get", "jeans"))) {
+    temp = 1;
+  }
+  if (pajamas_on && (said("put", "clothes") ||
+       said("put", "clothes", "rol") ||
+       said("put", "jeans") ||
+       said("change", "clothes"))) {
+    temp = 1;
+  }
+  if (temp == 1) {
+    print("Your clothes are in the closet, in the bedroom: through the door on the "
+        "left.");
+  }
+  if (!has("radio") && !has("first aid kit") && (said("get", "radio") ||
+       said("look", "radio") ||
+       said("get", "kit") ||
+       said("look", "kit") ||
+       said("open", "cabinet", "bathroom"))) {
+    print("Not in here. Try the bedroom and the bathroom, through the door on the left.");
+  }
+  if ((said("close", "fridge") ||
+       said("close", "cupboard") ||
+       said("close", "drawer") ||
+       said("close", "door") ||
+       said("close", "tap") ||
+       said("switch", "tap") ||
+       said("close"))) {
+    print("It's shut. You're a tidy man when it costs nothing.");
+  }
   temp = 0;
   if (has("phone") && (said("use", "phone") ||
        said("use", "phone", "rol") ||
        said("talk") ||
-       said("talk", "rol") ||
+       said("talk", "cop") ||
+       said("talk", "farmer") ||
        said("look", "network") ||
        said("switch", "phone") ||
-       said("look", "phone") ||
-       said("talk", "phone"))) {
+       said("look", "phone"))) {
     temp = 1;
   }
-  if (has("phone") && (said("try", "phone") ||
+  if (has("phone") && (said("talk", "phone") ||
+       said("try", "phone") ||
        said("read", "phone") ||
        said("look", "bars") ||
        said("use", "network"))) {
@@ -1147,7 +1209,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if (!has("phone") && (said("use", "phone") ||
        said("use", "phone", "rol") ||
        said("talk") ||
-       said("talk", "rol") ||
+       said("talk", "phone") ||
+       said("talk", "cop") ||
        said("try", "phone"))) {
     print("Your phone is on the kitchen counter, by the sink.");
   }
@@ -1170,6 +1233,43 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("use", "batteries") ||
        said("use", "batteries", "rol"))) {
     print("Into what? The batteries would fit that old radio on the bedroom shelf.");
+  }
+  if (batt_in && (said("put", "batteries") ||
+       said("put", "batteries", "rol") ||
+       said("use", "batteries") ||
+       said("use", "batteries", "rol") ||
+       said("put", "mouse", "radio") ||
+       said("fix", "radio") ||
+       said("open", "radio"))) {
+    print("The batteries are in. The red light says so.");
+  }
+  if (!batt_in && !has("mouse batteries") && (said("put", "batteries") ||
+       said("put", "batteries", "rol") ||
+       said("use", "batteries") ||
+       said("use", "batteries", "rol") ||
+       said("fix", "radio") ||
+       said("open", "radio"))) {
+    print("You haven't got any batteries. The radio takes two AAs, and your wireless "
+        "mouse has two.");
+  }
+  temp = 0;
+  if (!has("radio") && (said("use", "radio") ||
+       said("use", "radio", "rol") ||
+       said("listen", "radio") ||
+       said("switch", "radio") ||
+       said("tune", "radio") ||
+       said("try", "radio") ||
+       said("play", "radio") ||
+       said("listen", "news"))) {
+    temp = 1;
+  }
+  if (!has("radio") && (said("hear", "radio") ||
+       said("hear", "news"))) {
+    temp = 1;
+  }
+  if (temp == 1) {
+    print("You haven't got a radio on you. Your dad's old one is on the shelf over your"
+        " bed.");
   }
   temp = 0;
   if (has("radio") && (said("use", "radio") ||
@@ -1340,6 +1440,17 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if (temp == 1) {
     print("The fuse box is in the hall and every switch in it is where it should be. "
         "Whatever this is, it isn't your fuses.");
+  }
+  if ((said("look", "living", "room") ||
+       said("look", "tv"))) {
+    print("The living room end: the couch, the window, your desk, and a coffee table "
+        "that has given up.");
+  }
+  if ((said("look", "yoghurt") ||
+       said("look", "mustard") ||
+       said("look", "lemon") ||
+       said("look", "lettuce"))) {
+    print("Things that live in your fridge. Open it if you want to meet them.");
   }
   if ((said("look", "couch"))) {
     print("A red couch that fits you exactly, by now. A cushion, and the game "

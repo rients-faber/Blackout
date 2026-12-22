@@ -65,13 +65,13 @@ DEFINES = """
 """
 
 WORDS = {
-    0: "first",
+    0: "first front while face print",
     103: "step",
     660: "backpack pack rucksack knapsack",
     661: "crackers cracker",
     662: "flashlight torch",
-    663: "phone cellphone smartphone mobile telephone",
-    664: "kit aid firstaid bandages bandage",
+    663: "phone cellphone smartphone mobile telephone sister mom mum",
+    664: "kit aid firstaid bandages bandage medicine",
     665: "batteries battery",
     666: "mouse",
     667: "stove cooker hob hotplate",
@@ -118,8 +118,9 @@ WORDS = {
     18: "time",
     287: "blanket pillow sheets",
     22: "flush",
-    253: "awning",
+    253: "awning grocer bookshop",
     302: "glow",
+    571: "lean",
 }
 
 ITEMS = [
@@ -163,7 +164,7 @@ DONE = "score = 30;"
 
 # things that still answer after day 1, wherever Mitchell is
 GLOBAL = (
-    reply([["use", "phone"], ["talk", "rol"], ["look", "network"], ["switch", "phone"]],
+    reply([["use", "phone"], ["talk", "phone"], ["look", "network"], ["switch", "phone"]],
           "No service. The phone shows the time and a photo of a pizza you once liked.",
           pre='has("phone") && room_no > 6 && ')
     + reply([["use", "radio"], ["listen", "radio"], ["switch", "radio"], ["tune", "radio"],
@@ -477,7 +478,7 @@ def common(room):
         evening += "        if (!has(\"radio\")) {\n          set.cel(rad, 1);\n        }\n"
     r = ""
     # ---- the phone
-    r += said_if(star(["use phone*", "talk", "talk rol", "look network", "switch phone",
+    r += said_if(star(["use phone*", "talk", "talk cop", "talk farmer", "look network", "switch phone",
                        "look phone", "talk phone", "try phone", "read phone", "look bars",
                        "use network"]),
                  """    set(phone_tried);
@@ -491,7 +492,7 @@ def common(room):
     if (day_time == 2) {
 """ + pr("No service. Not one bar. The phone has become a clock with a photo on it.",
          "      ") + "    }\n", pre='has("phone") && ')
-    r += reply(star(["use phone*", "talk", "talk rol", "try phone"]),
+    r += reply(star(["use phone*", "talk", "talk phone", "talk cop", "try phone"]),
                "Your phone is on the kitchen counter, by the sink.",
                pre='!has("phone") && ')
     # ---- batteries into the radio
@@ -505,6 +506,16 @@ def common(room):
     r += reply(star(["put batteries*", "use batteries*"]),
                "Into what? The batteries would fit that old radio on the bedroom shelf.",
                pre='has("mouse batteries") && ')
+    r += reply(star(["put batteries*", "use batteries*", "put mouse radio", "fix radio",
+                     "open radio"]),
+               "The batteries are in. The red light says so.", pre="batt_in && ")
+    r += reply(star(["put batteries*", "use batteries*", "fix radio", "open radio"]),
+               "You haven't got any batteries. The radio takes two AAs, and your wireless "
+               "mouse has two.", pre='!batt_in && !has("mouse batteries") && ')
+    r += reply(star(["use radio*", "listen radio", "switch radio", "tune radio", "try radio",
+                     "play radio", "listen news", "hear radio", "hear news"]),
+               "You haven't got a radio on you. Your dad's old one is on the shelf over "
+               "your bed.", pre='!has("radio") && ')
     # ---- the radio
     radio = """    if (!batt_in) {
 """ + pr("You turn the knob. Nothing. The battery lid at the back is open and the space "
@@ -763,7 +774,9 @@ if (ov_t > 0) {
         + pr(text, "      ") + "    }\n")
     r += said_if(star(["use light", "switch light", "try light", "push light", "use switch",
                        "push switch", "try switch", "look switch", "flip switch",
-                       "flip light", "switch", "look light"]),
+                       "flip light", "switch", "look light", "try light switch",
+                       "use light switch", "flip light switch", "switch light switch",
+                       "push light switch", "look light switch"]),
                  power_try("You flip the switch by the wall clock. Up, down, up. The "
                            "strip over the counter stays dead, and so does the lamp in "
                            "the living room."))
@@ -780,7 +793,7 @@ if (ov_t > 0) {
                            "burnt fingertip and no breakfast."))
     r += said_if(star(["use stove", "look stove", "switch stove", "try stove", "look pan",
                        "look egg", "eat egg", "get egg", "get pan", "use pan", "cook egg",
-                       "look hood", "look fire"]),
+                       "look hood", "look fire", "try egg", "switch egg"]),
                  power_try("An electric stove, going cold. The egg in the pan is white "
                            "round the edge and see-through in the middle: half fried, "
                            "and it will stay half fried. You are not that hungry."))
@@ -857,6 +870,7 @@ if (ov_t > 0) {
                    "aren't proud."))
     r += said_if(star(["fill bottle*", "put water*", "use bottle tap", "use bottle sink",
                        "use bottle kettle", "use kettle*", "empty kettle*", "get water*",
+                       "fill water bottle*",
                        "put kettle*", "fill"]),
                  """    if (!has("water bottle")) {
 """ + pr("Fill what? There's an empty bottle on your desk.", "      ") + """    }
@@ -864,11 +878,11 @@ if (ov_t > 0) {
       if (bottle_full) {
 """ + pr("The bottle is full. You check the cap. Twice.", "        ") + """      }
       else {
-        if (tx > 16 && tx < 92 && ty < 132) {
+        if (tx < 92 && ty < 134) {
           if (day_time == 2) {
 """ + kettle.replace("      ", "            ") + """          }
           else {
-            if (tx < 62) {
+            if (tx < 70) {
               set(bottle_full);
               """ + P("fill", 2) + """
 """ + open_("wat", 4, WATER % (ch0.T3_WATER if True else 0), fill_text, 25).replace(
@@ -887,7 +901,7 @@ if (ov_t > 0) {
 """)
     r += act(["use tap", "switch tap", "open tap", "try tap", "look tap", "use sink",
               "look sink", "look water", "drink water", "drink", "wash", "wash dishes",
-              "wash rol", "try water"], "tx > 16 && tx < 62 && ty < 132",
+              "wash rol", "try water", "drink tap"], "tx < 70 && ty < 134",
              "      if (day_time == 2) {\n" + pr("The tap gasps, gives up three drops and "
                                                  "is done. That's the water, then.",
                                                  "        ")
@@ -903,7 +917,7 @@ if (ov_t > 0) {
     r += reply(star(["look dishes", "look mug", "get mug", "get dishes"]),
                "A mug and yesterday's plate, waiting for a dishwasher that isn't coming.")
     # ---------------- the phone, the cupboard, the drawer
-    r += act(["get phone", "look counter", "search counter"], "tx > 16 && tx < 70 && ty < 132",
+    r += act(["get phone", "look counter", "search counter"], "tx < 78 && ty < 134",
              take("phone", "phone", 1,
                   "You unplug your phone from its dead charger. Sixty-one per cent, as "
                   "the phone itself would put it. Two bars.".replace(" per cent", " percent"),
@@ -917,14 +931,14 @@ if (ov_t > 0) {
                          "sleeve of CRACKERS. You'd call it a larder if you were being "
                          "kind.", "    ") + "  }\n")
     r += act(["open cupboard", "look cupboard", "search cupboard", "use cupboard",
-              "open cupboard rol"], "tx > 22 && tx < 76 && ty < 132",
+              "open cupboard rol"], "tx < 80 && ty < 134",
              open_("cb", 2, "      temp = 0;\n      if (has(\"crackers\")) {\n        temp = 1;\n"
                             "      }\n      if (day_time == 2) {\n        temp += 2;\n      }\n"
                             "      set.cel.v(cb, temp);\n", cb_text),
              far="The cupboards are over the kitchen counter.")
     cr_text = L.add(pr("You take the sleeve of crackers out of the wall cupboard. Lunch, "
                        "dinner and, the way things are going, breakfast.", "  "))
-    r += act(["get crackers", "get food", "get can"], "tx > 22 && tx < 76 && ty < 132",
+    r += act(["get crackers", "get food", "get can"], "tx < 80 && ty < 134",
              '      if (has("crackers")) {\n' + pr("You have the crackers. The can without "
                                                     "a label stays: you're not that "
                                                     "desperate yet.", "        ")
@@ -940,14 +954,14 @@ if (ov_t > 0) {
                          "corkscrew, eleven keys to nothing, and a yellow FLASHLIGHT.",
                          "    ") + "  }\n")
     r += act(["open drawer", "look drawer", "search drawer", "use drawer",
-              "search kitchen", "search counter"], "tx > 26 && tx < 76 && ty < 132",
+              "search kitchen", "search counter"], "tx < 80 && ty < 134",
              open_("dr", 3, "      temp = 0;\n      if (has(\"flashlight\")) {\n        temp = 1;\n"
                             "      }\n      if (day_time == 2) {\n        temp += 2;\n      }\n"
                             "      set.cel.v(dr, temp);\n", dr_text),
              far="The drawers are under the kitchen counter.")
     fl_text = L.add(pr("You dig the yellow flashlight out of the kitchen drawer and click "
                        "it. A weak, honest beam. It works!", "  "))
-    r += act(["get flashlight"], "tx > 26 && tx < 76 && ty < 132",
+    r += act(["get flashlight"], "tx < 80 && ty < 134",
              '      if (has("flashlight")) {\n' + pr("You have it already.", "        ")
              + '      }\n      else {\n        get("flashlight");\n        '
              + P("flashlight", 1) + "\n"
@@ -978,7 +992,7 @@ if (ov_t > 0) {
     r += said_if(star(["look window", "look street", "open window", "use window",
                        "look building", "look sky", "look cars", "look traffic",
                        "look fire", "look smoke", "look siren", "listen", "look city",
-                       "look people"]),
+                       "look people", "go window"]),
                  "    new.room(5);\n")
     # ---------------- the doors
     r += said_if(star(["open door", "use door", "leave", "go", "go door", "unlock door",
@@ -999,8 +1013,26 @@ if (ov_t > 0) {
                "bedroom is through the open door on the left.")
     r += reply(star(["go bedroom", "enter bedroom", "go bathroom", "enter bathroom"]),
                "Through the open door in the left wall. Walk there.")
+    r += reply(star(["get backpack", "wear backpack", "look backpack", "look closet",
+                     "open closet"]),
+               "Your backpack is in the closet, in the bedroom: through the door on the left.",
+               pre='!has("backpack") && ')
+    r += reply(star(["wear clothes", "get clothes", "wear", "get dressed", "dress", "change",
+                     "wear jeans", "get jeans", "put clothes*", "put jeans", "change clothes"]),
+               "Your clothes are in the closet, in the bedroom: through the door on the left.",
+               pre="pajamas_on && ")
+    r += reply(star(["get radio", "look radio", "get kit", "look kit", "open cabinet bathroom"]),
+               "Not in here. Try the bedroom and the bathroom, through the door on the left.",
+               pre='!has("radio") && !has("first aid kit") && ')
+    r += reply(star(["close fridge", "close cupboard", "close drawer", "close door",
+                     "close tap", "switch tap", "close"]),
+               "It's shut. You're a tidy man when it costs nothing.")
     r += common(3)
     r += looks({
+        "living room|tv": "The living room end: the couch, the window, your desk, and a "
+                          "coffee table that has given up.",
+        "yoghurt|mustard|lemon|lettuce": "Things that live in your fridge. Open it if you "
+                                         "want to meet them.",
         "couch": "A red couch that fits you exactly, by now. A cushion, and the game "
                  "controller where you dropped it last night.",
         "cushion|controller": "A game controller. Its little light is off, like "
@@ -1107,7 +1139,8 @@ if (ov_t > 0) {
     r += act(["wear clothes", "get clothes", "wear", "wear rol", "get dressed", "dress",
               "change", "change clothes", "use clothes", "wear jeans", "get jeans",
               "wear jacket", "get jacket", "remove pajamas", "change rol",
-              "get shirt", "wear shirt"], NC,
+              "get shirt", "wear shirt", "put clothes", "put jeans", "put jacket",
+              "put shirt", "put clothes rol", "put sneakers"], NC,
              """      if (!pajamas_on) {
 """ + pr("You are dressed. It's the most organised you've been in months.", "        ") + """      }
       else {
@@ -1174,6 +1207,20 @@ if (ov_t > 0) {
 """ + pr("A trickle. You wash your face in it. For filling a bottle the kitchen tap is "
          "better.", "        ") + "      }\n",
              far="The basin is in the bathroom, on the right.")
+    r += reply(star(["get radio*"]), "You have it already.", pre='has("radio") && ')
+    r += reply(star(["get flashlight", "get crackers", "get bottle", "get phone",
+                     "get water*"]),
+               "Not in here. Look in the other room: the kitchen and your desk.")
+    r += reply(star(["make bed", "fix bed"]),
+               "Now? You've managed without for months.")
+    r += reply(star(["open bathroom cabinet", "look bathroom cabinet",
+                     "open kit cabinet", "look kit cabinet"]),
+               "The mirror cabinet over the basin. Walk into the bathroom and OPEN the "
+               "CABINET.", pre='!has("first aid kit") && ')
+    r += reply(star(["flush"]), "Not while you're standing over here.", pre="tx < 101 && ")
+    r += reply(star(["flush"]), "Once is all you get. Save it.", pre="tx > 100 && ")
+    r += reply(star(["leave bedroom", "leave bathroom", "go living room"]),
+               "The way out is at the bottom: walk down.")
     r += reply(star(["look window", "open window", "open blinds", "look blinds",
                      "use blinds"]),
                "You part the blinds with two fingers. An air shaft, and somebody else's "
@@ -1314,6 +1361,8 @@ def logic5():
                "Three floors. You like your ankles. The window stays shut.")
     r += reply(star(["look cart", "look door"]),
                "Things dropped and left. People were in a hurry to be somewhere else.")
+    r += reply(star(["wait", "wait rol"]),
+               "You watch a while. Nothing down there gets any better. BACK steps away.")
     r += hints([("day_time == 2", "I've seen enough. BACK away from the window.")],
                "Nothing I can do from up here. BACK away from the window.")
     return closeup(CH, 5, "Logic 5: the street from the window, a close-up (pic 205 in "

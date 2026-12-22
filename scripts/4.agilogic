@@ -257,7 +257,13 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("get", "shirt"))) {
     temp = 1;
   }
-  if ((said("wear", "shirt"))) {
+  if ((said("wear", "shirt") ||
+       said("put", "clothes") ||
+       said("put", "jeans") ||
+       said("put", "jacket") ||
+       said("put", "shirt") ||
+       said("put", "clothes", "rol") ||
+       said("put", "sneakers"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -525,6 +531,40 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
       print("The basin is in the bathroom, on the right.");
     }
   }
+  if (has("radio") && (said("get", "radio") ||
+       said("get", "radio", "rol"))) {
+    print("You have it already.");
+  }
+  if ((said("get", "flashlight") ||
+       said("get", "crackers") ||
+       said("get", "bottle") ||
+       said("get", "phone") ||
+       said("get", "water") ||
+       said("get", "water", "rol"))) {
+    print("Not in here. Look in the other room: the kitchen and your desk.");
+  }
+  if ((said("make", "bed") ||
+       said("fix", "bed"))) {
+    print("Now? You've managed without for months.");
+  }
+  if (!has("first aid kit") && (said("open", "bathroom", "cabinet") ||
+       said("look", "bathroom", "cabinet") ||
+       said("open", "kit", "cabinet") ||
+       said("look", "kit", "cabinet"))) {
+    print("The mirror cabinet over the basin. Walk into the bathroom and OPEN the "
+        "CABINET.");
+  }
+  if (tx < 101 && (said("flush"))) {
+    print("Not while you're standing over here.");
+  }
+  if (tx > 100 && (said("flush"))) {
+    print("Once is all you get. Save it.");
+  }
+  if ((said("leave", "bedroom") ||
+       said("leave", "bathroom") ||
+       said("go", "living", "room"))) {
+    print("The way out is at the bottom: walk down.");
+  }
   if ((said("look", "window") ||
        said("open", "window") ||
        said("open", "blinds") ||
@@ -537,14 +577,15 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if (has("phone") && (said("use", "phone") ||
        said("use", "phone", "rol") ||
        said("talk") ||
-       said("talk", "rol") ||
+       said("talk", "cop") ||
+       said("talk", "farmer") ||
        said("look", "network") ||
        said("switch", "phone") ||
-       said("look", "phone") ||
-       said("talk", "phone"))) {
+       said("look", "phone"))) {
     temp = 1;
   }
-  if (has("phone") && (said("try", "phone") ||
+  if (has("phone") && (said("talk", "phone") ||
+       said("try", "phone") ||
        said("read", "phone") ||
        said("look", "bars") ||
        said("use", "network"))) {
@@ -567,7 +608,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if (!has("phone") && (said("use", "phone") ||
        said("use", "phone", "rol") ||
        said("talk") ||
-       said("talk", "rol") ||
+       said("talk", "phone") ||
+       said("talk", "cop") ||
        said("try", "phone"))) {
     print("Your phone is on the kitchen counter, by the sink.");
   }
@@ -590,6 +632,43 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("use", "batteries") ||
        said("use", "batteries", "rol"))) {
     print("Into what? The batteries would fit that old radio on the bedroom shelf.");
+  }
+  if (batt_in && (said("put", "batteries") ||
+       said("put", "batteries", "rol") ||
+       said("use", "batteries") ||
+       said("use", "batteries", "rol") ||
+       said("put", "mouse", "radio") ||
+       said("fix", "radio") ||
+       said("open", "radio"))) {
+    print("The batteries are in. The red light says so.");
+  }
+  if (!batt_in && !has("mouse batteries") && (said("put", "batteries") ||
+       said("put", "batteries", "rol") ||
+       said("use", "batteries") ||
+       said("use", "batteries", "rol") ||
+       said("fix", "radio") ||
+       said("open", "radio"))) {
+    print("You haven't got any batteries. The radio takes two AAs, and your wireless "
+        "mouse has two.");
+  }
+  temp = 0;
+  if (!has("radio") && (said("use", "radio") ||
+       said("use", "radio", "rol") ||
+       said("listen", "radio") ||
+       said("switch", "radio") ||
+       said("tune", "radio") ||
+       said("try", "radio") ||
+       said("play", "radio") ||
+       said("listen", "news"))) {
+    temp = 1;
+  }
+  if (!has("radio") && (said("hear", "radio") ||
+       said("hear", "news"))) {
+    temp = 1;
+  }
+  if (temp == 1) {
+    print("You haven't got a radio on you. Your dad's old one is on the shelf over your"
+        " bed.");
   }
   temp = 0;
   if (has("radio") && (said("use", "radio") ||

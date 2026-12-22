@@ -140,7 +140,7 @@ if (cut_step == 90 && wait_timer == 0) {
 if (ego_edge_code == bottom_edge && cut_step == 0) {
   new.room(11);
 }
-if (tx > 133 && tx < 145 && ty < 103 && cut_step == 0) {
+if (tx > 130 && tx < 148 && ty < 103 && cut_step == 0) {
   if (has("canned food") && has("dog food") && has("chocolate") && has("spare batteries") && has("sealed water")) {
     new.room(13);
   }
@@ -161,6 +161,7 @@ if (cut_step == 10 && wait_timer == 0) {
 }
 
 if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
+  temp = 0;
   if (has("flashlight") && (said("use", "flashlight") ||
        said("turn", "flashlight") ||
        said("flashlight") ||
@@ -169,6 +170,12 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("get", "flashlight") ||
        said("switch", "flashlight") ||
        said("open", "flashlight"))) {
+    temp = 1;
+  }
+  if (has("flashlight") && (said("light", "flashlight"))) {
+    temp = 1;
+  }
+  if (temp == 1) {
     if (light_on) {
       print("It's on. You keep the beam low and try not to think about the batteries.");
     }
@@ -230,68 +237,74 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         "blanket on the couch.");
           }
           else {
-            if (room_no < 10) {
-              print("Water and food, before it's all gone. Down the stairs, and right along the "
-        "street: there's a market on the avenue.");
+            if (room_no == 9) {
+              print("Water and food, before it's all gone. There's a market on the avenue: go "
+        "right along the street.");
             }
             else {
-              if (room_no == 10 && !cop_talked) {
-                print("That cop has been out here all night. Ask him what he knows.");
+              if (room_no < 10) {
+                print("Water and food, before it's all gone. Down the stairs, and right along the "
+        "street: there's a market on the avenue.");
               }
               else {
-                if (room_no == 10) {
-                  print("The market's doors are open, one way or another. Go in. And keep away from "
-        "the two men and their cart.");
+                if (room_no == 10 && !cop_talked) {
+                  print("That cop has been out here all night. Ask him what he knows.");
                 }
                 else {
-                  if (!cans_found) {
-                    print("To your eyes the shelves are bare. Murphy has a better nose than you have "
-        "eyes: ask him to search.");
+                  if (room_no == 10) {
+                    print("The market's doors are open, one way or another. Go in. And keep away from "
+        "the two men and their cart.");
                   }
                   else {
-                    if (!light_on && !has("canned food")) {
-                      print("The cans are too far under the fallen shelf for an arm. A shop like this has"
-        " a broom somewhere: try the STAFF ONLY door. It's dark in there, and you "
-        "packed a flashlight.");
+                    if (!cans_found) {
+                      print("To your eyes the shelves are bare. Murphy has a better nose than you have "
+        "eyes: ask him to search.");
                     }
                     else {
-                      if (!light_on) {
-                        print("The staff room is pitch dark. You packed a flashlight: use it.");
+                      if (!light_on && !has("canned food")) {
+                        print("The cans are too far under the fallen shelf for an arm. A shop like this has"
+        " a broom somewhere: try the STAFF ONLY door. It's dark in there, and you "
+        "packed a flashlight.");
                       }
                       else {
-                        if (!broom_got && !has("canned food")) {
-                          print("A broom stands in the corner of the staff room. That handle is longer than "
-        "your arm.");
+                        if (!light_on) {
+                          print("The staff room is pitch dark. You packed a flashlight: use it.");
                         }
                         else {
-                          if (!has("canned food")) {
-                            print("Lie down at the low end of the fallen shelf and sweep the cans out with the "
-        "broom.");
+                          if (!broom_got && !has("canned food")) {
+                            print("A broom stands in the corner of the staff room. That handle is longer than "
+        "your arm.");
                           }
                           else {
-                            if (!food_found) {
-                              print("Murphy keeps looking at the pet shelf. Ask him to search again.");
+                            if (!has("canned food")) {
+                              print("Lie down at the low end of the fallen shelf and sweep the cans out with the "
+        "broom.");
                             }
                             else {
-                              if (!has("dog food")) {
-                                print("Murphy found a bag of dog food behind the bottom board of the pet shelf. "
-        "Take it.");
+                              if (!food_found) {
+                                print("Murphy keeps looking at the pet shelf. Ask him to search again.");
                               }
                               else {
-                                if (!has("chocolate")) {
-                                  print("One of the lockers in the staff room was never shut properly. Open it.");
+                                if (!has("dog food")) {
+                                  print("Murphy found a bag of dog food behind the bottom board of the pet shelf. "
+        "Take it.");
                                 }
                                 else {
-                                  if (!has("spare batteries")) {
-                                    print("The counter in the staff room has drawers. Open one.");
+                                  if (!has("chocolate")) {
+                                    print("One of the lockers in the staff room was never shut properly. Open it.");
                                   }
                                   else {
-                                    if (!has("sealed water")) {
-                                      print("Look in the cupboard under the staff room's counter.");
+                                    if (!has("spare batteries")) {
+                                      print("The counter in the staff room has drawers. Open one.");
                                     }
                                     else {
-                                      print("That's everything worth carrying. The door marked DOCK, at the back of the "
+                                      if (!has("sealed water")) {
+                                        print("Look in the cupboard under the staff room's counter.");
+                                      }
+                                      else {
+                                        print("That's everything worth carrying. The door marked DOCK, at the back of the "
         "staff room.");
+                                      }
                                     }
                                   }
                                 }
@@ -355,7 +368,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("open", "locker", "rol") ||
        said("push", "locker") ||
        said("pull", "locker"))) {
-    if (tx > -2 && tx < 52 && ty < 118) {
+    if (tx < 52 && ty < 148) {
       if (locker_open) {
         if (has("chocolate")) {
           print("A work apron and a paperback with a bus ticket for a bookmark. You leave "
@@ -389,7 +402,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         print("You don't see any. Yet.");
       }
       else {
-        if (tx > -2 && tx < 52 && ty < 118) {
+        if (tx < 52 && ty < 148) {
           get("chocolate");
           set.cel(locker, 1);
           score += 2;
@@ -416,7 +429,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("pull", "drawer") ||
        said("open", "drawer", "rol") ||
        said("search", "counter"))) {
-    if (tx > 76 && tx < 128 && ty < 118) {
+    if (tx > 76 && tx < 128 && ty < 130) {
       if (drawer_open) {
         if (has("spare batteries")) {
           print("Takeaway menus, rubber bands, a dead lighter.");
@@ -447,7 +460,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         print("You don't see any. Yet.");
       }
       else {
-        if (tx > 76 && tx < 128 && ty < 118) {
+        if (tx > 76 && tx < 128 && ty < 130) {
           get("spare batteries");
           score += 2;
           print("Yesterday morning these were worth four dollars. You put them in the inside "
@@ -465,7 +478,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("open", "cupboard", "rol") ||
        said("open", "door") ||
        said("look", "sink"))) {
-    if (tx > 76 && tx < 128 && ty < 118) {
+    if (tx > 76 && tx < 128 && ty < 130) {
       if (cup_open) {
         if (has("sealed water")) {
           print("Bleach and bin bags.");
@@ -502,7 +515,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         print("You don't see any. The tap gives a cough when you try it, and that's all.");
       }
       else {
-        if (tx > 76 && tx < 128 && ty < 118) {
+        if (tx > 76 && tx < 128 && ty < 130) {
           get("sealed water");
           set.cel(cup, 1);
           score += 2;
@@ -540,9 +553,14 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("drink", "rol"))) {
     print("The tap coughs once and gives you nothing.");
   }
+  if (light_on && (said("look", "notice", "board"))) {
+    print("The week's rota. Somebody called D. has Thursday underlined twice. Nobody is"
+        " coming in on Thursday.");
+  }
   if ((said("look", "notice") ||
        said("look", "rota") ||
-       said("look", "paper"))) {
+       said("look", "paper") ||
+       said("look", "board"))) {
     print("The week's rota. Somebody called D. has Thursday underlined twice. Nobody is"
         " coming in on Thursday.");
   }

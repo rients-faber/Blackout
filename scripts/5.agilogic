@@ -231,6 +231,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("look", "door"))) {
     print("Things dropped and left. People were in a hurry to be somewhere else.");
   }
+  if ((said("wait") ||
+       said("wait", "rol"))) {
+    print("You watch a while. Nothing down there gets any better. BACK steps away.");
+  }
   if ((said("hint") ||
        said("help") ||
        said("think"))) {
