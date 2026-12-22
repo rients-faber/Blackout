@@ -358,3 +358,7 @@ Een man die aan het begin van het verhaal nauwelijks voor zichzelf kan zorgen, l
 Aan het begin probeert Mitchell zijn oude leven terug te krijgen. Aan het einde heeft hij een nieuw leven opgebouwd.
 
 En ergens onderweg is de hond van zijn buurman zijn beste vriend geworden.
+
+## Aanvulling van de auteur: het introfilmpje (22-12-2026, letterlijk)
+
+Ik wil als intro filmpje voor Blackout de wereld van aan afstand gezien met overal licht (stroom nog beschikbaar) dan langzaam inzoomen naar de aarde, naar de fictieve stad, naar de straat, naar het raam van het Appartement van Mitchell. Dan Mischel in de keuken. In de vroege ochtend (het is nog donker) hij heeft het licht aan, koffie staat te prusttelen, broodrooster staat oon, eitje op de electrische kookplaat. Dan gaat alle sroom uit. en dan zoom je weer (andersom uit) en dan zie je op de hele aarde het licht stuk voor stuk uit gaan tot je een volledig donkeren planeet hebt... en dan moeten de letters BLACKOUT in beeld komen alsof de letters individuele lampen zijn die even haperen, tot de volledige titel er staat.

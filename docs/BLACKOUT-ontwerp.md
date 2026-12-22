@@ -85,15 +85,16 @@ total, the hand-over state at the end.
 
 ### Chapter 0: The Last Morning / It'll Be Back Soon (rooms 1-6, 30 points)
 
-- 1 title: BLACKOUT (a city skyline at night with every window lit; the
-  lights go out block by block; then the title alone in the dark).
-- 2 film, the prologue exactly as the story tells it: the Earth at night
-  from space, lights on the continents; a city; a street; an apartment
-  building; apartment 3A, 06:12, Mitchell in purple T-shirt, pajama pants
-  and yellow slippers, coffee machine, an egg on the electric stove. Then
-  everything goes off. Back out through the kitchen window: the building
-  dark, the street, the city, the Earth: the lights go out everywhere.
-  BLACKOUT. (Pictures 2, 102, 202... as needed.)
+- 1-2 the intro film, after the author's own description (the addition at
+  the end of the story file): the game opens straight into it. The Earth
+  from far away, lit everywhere; a slow zoom in steps: the Earth closer,
+  the city at night, the street, the lit window of 3A, the kitchen. 06:12,
+  still dark outside; the light is on, the coffee bubbles, the toaster
+  glows, an egg on the electric hot plate, Mitchell in pajamas. All power
+  goes out. The same steps back out, dark; on the Earth the lights go out
+  piece by piece until the planet is black. Then BLACKOUT: every letter a
+  lamp that falters before it holds, until the whole title stands. The
+  builder divides this over rooms 1 and 2.
 - 3 apartment 3A, kitchen and living room in one screen (walking, pajamas):
   the dead light, the coffee machine, the half-fried egg, the fridge, the
   tap, the desk with the game PC and the wireless mouse, the couch, the
