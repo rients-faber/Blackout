@@ -134,7 +134,7 @@ if (wait_timer > 0) {
 if (ego_edge_code == bottom_edge && cut_step == 0) {
   new.room(15);
 }
-if (tx > 136 && ty > 130 && ty < 154 && cut_step == 0) {
+if (tx > 136 && ty > 130 && cut_step == 0) {
   new.room(17);
 }
 // the scene at the cars, the first time
@@ -216,13 +216,14 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("give", "chocolate", "family") ||
        said("give", "chocolate", "child") ||
        said("give", "chocolate", "mother") ||
+       said("give", "chocolate", "woman") ||
        said("give", "family", "chocolate") ||
        said("give", "child", "chocolate") ||
-       said("share", "chocolate") ||
-       said("show", "chocolate"))) {
+       said("share", "chocolate"))) {
     temp = 1;
   }
-  if (has("chocolate") && (said("give", "chocolate", "rol") ||
+  if (has("chocolate") && (said("show", "chocolate") ||
+       said("give", "chocolate", "rol") ||
        said("share", "chocolate", "rol") ||
        said("feed", "child") ||
        said("feed", "family"))) {
@@ -261,9 +262,14 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("give", "bottle", "rol") ||
        said("give", "anyword", "family"))) {
     if (tx < 90 && ty > 120) {
-      print("The father shakes his head. \"You'll need that yourself. Everybody will.\" The"
+      if (choc_given) {
+        print("The father shakes his head. \"You've done enough. You'll need that yourself.\"");
+      }
+      else {
+        print("The father shakes his head. \"You'll need that yourself. Everybody will.\" The"
         " girl is looking at the chocolate sticking out of your pack, and then, "
         "quickly, at her shoes.");
+      }
     }
     else {
       print("The family stands by the left rail, down the road. Walk over to them.");
@@ -275,7 +281,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("talk", "child") ||
        said("talk", "family", "rol") ||
        said("talk", "mother", "rol") ||
-       said("talk"))) {
+       said("talk") ||
+       said("talk", "woman"))) {
     if (tx < 90 && ty > 120) {
       fam_n++;
       if (fam_n == 3) {
@@ -298,7 +305,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("look", "family") ||
        said("look", "mother") ||
        said("look", "child") ||
-       said("look", "man"))) {
+       said("look", "man") ||
+       said("look", "woman"))) {
     if (choc_given) {
       print("They stand by the rail, deciding where to go that isn't here. The girl holds"
         " the chocolate in both hands and takes very small bites.");
@@ -329,7 +337,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if ((said("look", "gunmen") ||
        said("look", "car") ||
-       said("look", "gun"))) {
+       said("look", "gun") ||
+       said("look", "men"))) {
     print("Six or seven men, rifles, a heap of other people's bags between the cars. No"
         " uniforms, no speeches. They just got here first. And down here on the "
         "right, an abandoned blue car with its doors open.");
@@ -360,7 +369,11 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("NO ENTRY: SERVICE STAIRS. They go down through a gap in the right rail, "
         "under the bridge. Murphy has his nose pointed at them.");
   }
-  if ((said("go", "steps") ||
+  if ((said("go", "down", "steps") ||
+       said("climb", "down", "steps") ||
+       said("climb", "down") ||
+       said("go", "down") ||
+       said("go", "steps") ||
        said("climb", "steps") ||
        said("use", "steps") ||
        said("follow", "murphy"))) {
@@ -381,7 +394,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("The sun is down behind the far bank. Behind you the smoke over the city has "
         "gone black against the red.");
   }
-  if ((said("look", "railing"))) {
+  if ((said("look", "railing") ||
+       said("look", "rails"))) {
     print("Steel guard rails on both sides of the road. On the right, a gap.");
   }
   if ((said("look", "cable") ||
@@ -394,7 +408,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("look", "town"))) {
     print("The far bank is a black line under the last of the light. So close.");
   }
-  if ((said("look", "floor"))) {
+  if ((said("look", "floor") ||
+       said("look", "road") ||
+       said("look", "line"))) {
     print("Asphalt, with a yellow line up the middle that leads straight to the rifles.");
   }
   if ((said("drink") ||

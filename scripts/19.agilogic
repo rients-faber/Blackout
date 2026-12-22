@@ -78,13 +78,23 @@ if (cut_step == 6 && wait_timer == 0) {
 }
 
 if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
+  temp = 0;
   if ((said("look") ||
        said("look", "boat") ||
        said("look", "hole") ||
        said("look", "hull") ||
        said("look", "patch") ||
        said("look", "canvas") ||
-       said("look", "plank"))) {
+       said("look", "plank") ||
+       said("look", "rivets"))) {
+    temp = 1;
+  }
+  if ((said("look", "wood") ||
+       said("look", "splinters") ||
+       said("look", "bow"))) {
+    temp = 1;
+  }
+  if (temp == 1) {
     if (hull_tarred) {
       print("A square of canvas, tacked down and black with tar, where the hole was. It "
         "isn't pretty. It doesn't have to be pretty.");

@@ -194,7 +194,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("talk", "ana") ||
        said("talk", "ana", "rol") ||
        said("hello", "ana") ||
-       said("talk"))) {
+       said("talk") ||
+       said("talk", "woman"))) {
     if (tx > 14 && tx < 78 && ty < 150) {
       if (!ana_met) {
         set(ana_met);
@@ -254,7 +255,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("give", "batteries", "rol") ||
        said("use", "batteries", "ana") ||
        said("swap", "batteries") ||
-       said("swap", "batteries", "rol"))) {
+       said("swap", "batteries", "rol") ||
+       said("give", "batteries", "woman"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -294,7 +296,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("Ana shakes her head. \"Keep it. You'll need it more.\"");
   }
   if ((said("look", "ana") ||
-       said("look", "radio"))) {
+       said("look", "radio") ||
+       said("look", "badge") ||
+       said("look", "woman"))) {
     if (ana_helped) {
       print("Ana: teal scrubs, a grey cardigan, hair in a bun that gave up yesterday. The"
         " radio is alive again, and she is writing names on her arm.");
@@ -385,7 +389,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     }
   }
   if ((said("look", "volunteer") ||
-       said("look", "man"))) {
+       said("look", "man") ||
+       said("look", "cap"))) {
     print("A big man in a yellow vest and a red cap, one hand on the valve. He has said"
         " \"back of the line\" so often today it has worn smooth.");
   }
@@ -409,13 +414,15 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         "tap. Two men are arguing about a place in the line; a woman is telling them "
         "both where to put it. Nobody is in charge.");
   }
-  if ((said("look", "child"))) {
+  if ((said("look", "child") ||
+       said("look", "girl"))) {
     print("A little girl in the queue, holding her father's hand, holding a bucket "
         "bigger than her head.");
   }
   if ((said("look", "tanker") ||
        said("look", "tap") ||
-       said("look", "fill"))) {
+       said("look", "fill") ||
+       said("look", "valve"))) {
     print("A water tanker, DRINKING WATER on its side in letters a foot high. One of "
         "the last ones, people say. The tap at the back drips into a puddle that "
         "nobody has given up on yet.");
@@ -430,7 +437,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if ((said("look", "tent") ||
        said("look", "post") ||
-       said("look", "table"))) {
+       said("look", "table") ||
+       said("look", "canopy") ||
+       said("look", "carton"))) {
     print("The aid post: a canopy against the warehouse wall, a table, a carton of "
         "dressings, three bottles of water for people who faint. Ana's whole "
         "hospital.");
@@ -446,17 +455,20 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("look", "window"))) {
     print("Dark, like every window in the city. One is broken.");
   }
-  if ((said("look", "cranes"))) {
+  if ((said("look", "cranes") ||
+       said("look", "crane"))) {
     print("Dock cranes, stopped mid-reach two days ago. They look like they're waiting "
         "for someone to say go.");
   }
   if ((said("look", "freighter") ||
-       said("look", "ship"))) {
+       said("look", "ship") ||
+       said("look", "container"))) {
     print("A rusty freighter at the far quay, containers still on deck. Nobody aboard. "
         "Nobody unloading.");
   }
   if ((said("look", "river") ||
-       said("look", "water"))) {
+       said("look", "water") ||
+       said("look", "basin"))) {
     print("The harbour basin. Flat, grey-green, and not for drinking.");
   }
   if ((said("look", "smoke") ||
@@ -467,7 +479,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("look", "bollard"))) {
     print("Yellow bollards along the edge of the quay.");
   }
-  if ((said("look", "floor"))) {
+  if ((said("look", "floor") ||
+       said("look", "dock"))) {
     print("Concrete, with dock markings worn down to a rumour.");
   }
   if ((said("look", "can") ||

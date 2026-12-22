@@ -166,7 +166,7 @@ if (cut_step == 1 && wait_timer == 0) {
 
 if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("look") ||
-       said("look", "ferry", "rol"))) {
+       said("look", "boathouse"))) {
     print("The ferry's boathouse: a workbench under a shelf of tins, a toolbox, coils "
         "of rope, a life ring. Under the roof, tie beams. In the middle the rowing "
         "boat TUESDAY on her cradle, on rails that slope into the wet dock on the "
@@ -279,11 +279,22 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
       print("The workbench stands against the back wall, on the left. Walk over to it.");
     }
   }
+  if (has("boat hook") && !has("oars") && (said("get", "pole") ||
+       said("get", "pole", "rol"))) {
+    erase(oars);
+    get("oars");
+    score += 2;
+    sound(5, sound_done);
+    print("You reach up with the boat hook and fish the oars off the beams, one after "
+        "the other. The first comes down into your hand. The second comes down on "
+        "your shoulder.");
+  }
   if ((said("get", "hook") ||
        said("get", "boat", "hook") ||
        said("get", "pole") ||
        said("look", "hook") ||
-       said("get", "hook", "rol"))) {
+       said("get", "hook", "rol") ||
+       said("look", "pole"))) {
     if (has("boat hook")) {
       print("You're holding it. Eight feet of it.");
     }
@@ -451,7 +462,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("look", "ferry") ||
        said("use", "ferry") ||
        said("enter", "ferry") ||
-       said("get", "ferry"))) {
+       said("get", "ferry") ||
+       said("look", "chain"))) {
     print("The river ferry, laid up at its pontoon with a chain through the rail. Forty"
         " tons of steel and a diesel that needs a battery to start. It's going "
         "nowhere.");
@@ -484,13 +496,15 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if ((said("look", "workbench") ||
        said("look", "shelf") ||
-       said("look", "vice"))) {
+       said("look", "vice") ||
+       said("look", "bench"))) {
     print("A workbench with a vice, a toolbox on it, and a shelf of tins above.");
   }
   if ((said("look", "ring"))) {
     print("A life ring, white and red, FERRY stencilled on it.");
   }
-  if ((said("look", "rope"))) {
+  if ((said("look", "rope") ||
+       said("look", "peg"))) {
     print("A coil of tarred rope on a peg.");
   }
   if ((said("look", "rafters"))) {
@@ -499,14 +513,19 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("look", "door") ||
        said("look", "river") ||
        said("look", "water") ||
-       said("look", "sky"))) {
+       said("look", "sky") ||
+       said("look", "window") ||
+       said("look", "dock"))) {
     print("The big doors stand open on the river at dusk: the ferry at its pontoon, the"
         " far bank a black line, the last red going out of the sky.");
   }
   if ((said("look", "cradle") ||
        said("look", "plank") ||
        said("look", "rail") ||
-       said("look", "slip"))) {
+       said("look", "rails") ||
+       said("look", "ramp") ||
+       said("look", "slip") ||
+       said("look", "bow"))) {
     print("The boat sits on a cradle on two greased rails that slope into the wet dock."
         " Knock out the chocks and she'd go.");
   }
@@ -515,7 +534,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("The far bank. A few hundred yards of river. It looks further in the dark.");
   }
   if ((said("look", "wall") ||
-       said("look", "floor"))) {
+       said("look", "floor") ||
+       said("look", "boards"))) {
     print("Boards, weathered grey. The floor has a century of tar and varnish in it.");
   }
   if ((said("drink") ||

@@ -100,7 +100,7 @@ if (cut_step == 1 && wait_timer == 0) {
   ignore.blocks(murphy);
   reset(move2_done);
   start.cycling(murphy);
-  move.obj(murphy, 100, 119, 1, move2_done);
+  move.obj(murphy, 100, 119, 2, move2_done);
   cut_step = 2;
 }
 if (cut_step == 2 && isset(move2_done)) {
@@ -252,24 +252,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("Teach him what, and how? You can't even teach yourself to cook. You can "
         "whistle, though. Two notes of it.");
   }
-  temp = 0;
   if ((said("drink", "river") ||
        said("drink", "water", "river") ||
-       said("fill", "bottle", "river") ||
-       said("get", "water", "river") ||
-       said("fill", "bottle") ||
-       said("get", "water") ||
-       said("fill") ||
-       said("drink", "river", "water"))) {
-    temp = 1;
-  }
-  if ((said("use", "bottle", "river") ||
-       said("put", "bottle", "river") ||
-       said("fill", "bottle", "water") ||
+       said("drink", "river", "water") ||
        said("taste", "river"))) {
-    temp = 1;
-  }
-  if (temp == 1) {
     if (tour_on || !river_warned) {
       set(river_warned);
       print("You get as far as the top step. The smell comes up to meet you. The sewage "
@@ -280,18 +266,33 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
       death_type = death_river;
     }
   }
+  if ((said("fill", "bottle", "river") ||
+       said("get", "water", "river") ||
+       said("fill", "bottle") ||
+       said("get", "water") ||
+       said("fill") ||
+       said("use", "bottle", "river") ||
+       said("put", "bottle", "river") ||
+       said("fill", "bottle", "water"))) {
+    print("Put that in your bottle and you'd never trust the bottle again. No. Not from"
+        " this river.");
+  }
   temp = 0;
-  if ((said("go", "steps") ||
+  if ((said("go", "down", "steps") ||
+       said("climb", "down", "steps") ||
+       said("climb", "down") ||
+       said("go", "down") ||
+       said("go", "steps") ||
        said("climb", "steps") ||
        said("use", "steps") ||
-       said("climb") ||
-       said("swim") ||
-       said("swim", "river") ||
-       said("enter", "river") ||
-       said("jump", "river"))) {
+       said("climb"))) {
     temp = 1;
   }
-  if ((said("wash") ||
+  if ((said("swim") ||
+       said("swim", "river") ||
+       said("enter", "river") ||
+       said("jump", "river") ||
+       said("wash") ||
        said("wash", "rol"))) {
     temp = 1;
   }
@@ -303,7 +304,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("look", "water") ||
        said("smell", "river") ||
        said("smell") ||
-       said("smell", "water"))) {
+       said("smell", "water") ||
+       said("look", "sheen"))) {
     print("The river is wide here, and along this bank it has turned brown, with a "
         "sheen on it and a smell like a blocked drain the size of a city. The sewage "
         "pumps have stopped. Further out it still looks like water.");
@@ -332,7 +334,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("fix", "pump"))) {
     temp = 1;
   }
-  if ((said("use", "pump"))) {
+  if ((said("look", "plate") ||
+       said("look", "lock") ||
+       said("use", "pump"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -359,7 +363,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("A public drinking fountain. You press the button. It gives one dry cough of "
         "air, like a smoker being polite.");
   }
-  if ((said("look", "bridge"))) {
+  if ((said("look", "bridge") ||
+       said("look", "tower") ||
+       said("look", "cable"))) {
     print("The great bridge, far to the right: two towers and a mile of cable, crossing"
         " to the country. From here it looks like the way out.");
   }
@@ -367,7 +373,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("Stone steps down through a gap in the railing to the water. The bottom ones "
         "are brown.");
   }
-  if ((said("look", "railing"))) {
+  if ((said("look", "railing") ||
+       said("look", "rails"))) {
     print("An iron railing along the edge, with a gap for the steps.");
   }
   if ((said("look", "bollard"))) {
@@ -387,7 +394,11 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if ((said("look", "bank") ||
        said("look", "shore") ||
-       said("look", "town"))) {
+       said("look", "town") ||
+       said("look", "country") ||
+       said("look", "silo") ||
+       said("look", "trees") ||
+       said("look", "field"))) {
     print("The far bank: fields, a few trees, a silo. It looks like a country where the"
         " taps work. They don't, of course.");
   }

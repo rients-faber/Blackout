@@ -211,7 +211,7 @@ def card_pic():
         for d in range(-28, 29):
             v.px(x0 + d, 93 + round(22 * (abs(d) / 28) ** 1.5), LGREY if d % 2 else DGREY)
     big(v, 60, 34, "DAY 3", LGREY, 2)
-    big(v, 30, 62, "NO WAY OUT", WHITE, 2 + 0)
+    big(v, 41, 62, "NO WAY OUT", WHITE, 2 + 0)
     v.rect(30, 56, 129, 56, DGREY)
     return p
 
@@ -632,9 +632,10 @@ def bridge_pic():
                 yy = round(ya + (yb - ya) * i / n)
                 l.vline(xx, yy - 10, yy, BLACK)
     piece(p, rail)
-    v.rect(144, g1 - 18, 159, g1 - 8, BLACK)
-    v.rect(145, g1 - 17, 159, g1 - 9, YELLOW)
-    text(v, 147, g1 - 16, "NO", BLACK)
+    v.rect(138, g1 - 24, 159, g1 - 8, BLACK)
+    v.rect(139, g1 - 23, 159, g1 - 9, YELLOW)
+    text(v, 145, g1 - 22, "NO", BLACK)
+    text(v, 140, g1 - 15, "ENTRY", BLACK)
     v.rect(150, g1 - 8, 151, g1, BLACK)
     v.poly([(142, g1), (159, g1), (159, g2), (147, g2)], BLACK)   # the stairs down
     for i, y in enumerate(range(g1 + 3, g2, 4)):
@@ -862,11 +863,11 @@ def boathouse_pic():
     v.rect(d1 - 16, 33, 159, 35, BLACK)                      # the door rail
     v.hline(d1 - 16, 159, 34, LGREY)
     # a notice by the door
-    v.rect(64, 44, 80, 62, BLACK)
-    v.rect(65, 45, 79, 61, WHITE)
+    v.rect(60, 44, 81, 62, BLACK)
+    v.rect(61, 45, 80, 61, WHITE)
     text(v, 67, 47, "NO", RED)
-    text(v, 67, 54, "FERRY"[:3], BLACK)
-    v.hline(67, 77, 60, BLACK)
+    text(v, 61, 54, "FERRY", BLACK)
+    v.hline(65, 76, 60, BLACK)
     # the workbench under a shelf, on the left
     v.rect(22, 62, 58, 64, BLACK)                            # the shelf
     v.rect(23, 63, 57, 63, BROWN)
@@ -1188,14 +1189,14 @@ def rowing_cels(still=False):
         def draw(l, k=k):
             paste(l, bow[k % len(bow)], 43, base - 13)
             m = row[k].mirrored()
-            mx, mb = 20, base - 9
+            mx, mb = 20, base - 13
             paste(l, m, mx, mb)
             rowboat(l, 0, base - 1, 60)
             fx, fy = mx + m.w - 1 - fists[k][0], mb - m.h + 1 + fists[k][1]
             lx, ly = 30, base - 13                           # the oarlock on the gunwale
             l.rect(lx, ly - 1, lx + 1, ly, BLACK)
             if still:
-                ex, ey = lx + 16, ly - 5
+                ex, ey = lx + 16, ly - 1
             else:
                 ex, ey = lx + (lx - fx) * 14 // 10 + 4, (base, base - 1, base - 7, base - 6)[k]
             l.line(fx, fy, lx, ly, BROWN)

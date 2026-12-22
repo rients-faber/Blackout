@@ -99,6 +99,7 @@ if (new_room) {
         "Murphy stands in the bow like a figurehead with opinions.");
   print("Behind you the city is dark from end to end, except where it burns. The far "
         "bank is somewhere ahead, in the black. (ROW.)");
+  accept.input();           // closeup_in clears the prompt line: draw it again
 }
 
 if (wait_timer > 0) {
@@ -112,7 +113,7 @@ if (row_stage == 1 && isset(move_done)) {
   anim_speed = 6;
   cycle.time(wreck, anim_speed);
   start.cycling(wreck);
-  anim_speed = 3;
+  anim_speed = 4;
   step.time(wreck, anim_speed);
   reset(move2_done);
   move.obj(wreck, 106, 132, 1, move2_done);
@@ -125,7 +126,7 @@ if (row_stage == 1 && isset(move_done)) {
 }
 if (row_stage == 2) {
   wreck_t++;
-  if (wreck_t == 90) {
+  if (wreck_t == 80) {
     print("The wreck is close enough to read its name, if it still had one. Do "
         "something, Mitchell. Push it off, or pull out of its way!");
   }

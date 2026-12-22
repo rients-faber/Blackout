@@ -287,7 +287,24 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("send", "murphy", "duct") ||
        said("send", "murphy", "hole") ||
        said("point", "duct") ||
-       said("point", "hole"))) {
+       said("point", "hole") ||
+       said("tell", "murphy", "go"))) {
+    temp = 1;
+  }
+  if ((said("tell", "murphy", "go", "gap") ||
+       said("tell", "murphy", "crawl", "gap") ||
+       said("tell", "murphy", "enter", "gap") ||
+       said("tell", "murphy", "gap") ||
+       said("tell", "murphy", "go", "duct") ||
+       said("tell", "murphy", "go", "hole") ||
+       said("tell", "murphy", "crawl", "duct") ||
+       said("tell", "murphy", "crawl", "hole"))) {
+    temp = 1;
+  }
+  if ((said("tell", "murphy", "enter", "duct") ||
+       said("tell", "murphy", "enter", "hole") ||
+       said("tell", "murphy", "duct") ||
+       said("tell", "murphy", "hole"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -312,7 +329,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("whistle") ||
        said("whistle", "rol") ||
        said("call", "murphy") ||
-       said("murphy", "come"))) {
+       said("murphy", "come") ||
+       said("tell", "murphy", "come"))) {
     if (murphy_through && !gate_open) {
       if (whistle_known) {
         stop.motion(ego);
@@ -352,7 +370,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if (murphy_through && !gate_open && (said("talk", "murphy", "get", "strap") ||
        said("talk", "murphy", "open") ||
        said("talk", "murphy", "rol") ||
-       said("talk", "murphy"))) {
+       said("talk", "murphy") ||
+       said("tell", "murphy") ||
+       said("tell", "murphy", "rol") ||
+       said("tell", "murphy", "pull", "strap"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -382,7 +403,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if ((said("push", "latch") ||
        said("look", "mesh") ||
-       said("pull", "latch"))) {
+       said("pull", "latch") ||
+       said("look", "hinge") ||
+       said("look", "lock"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -394,6 +417,13 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         " a box on the far side, and the mesh is too fine to get a finger through. A "
         "red strap hangs from the latch, for pulling it up. From over there.");
     }
+  }
+  if ((said("climb", "down") ||
+       said("go", "down") ||
+       said("climb", "down", "steps") ||
+       said("go", "down", "steps"))) {
+    print("You're as far down as the stairs go. The river is the next step, and you're "
+        "not taking it.");
   }
   if ((said("climb", "gate") ||
        said("climb") ||
@@ -461,11 +491,14 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("The river slides past below the walkway, black, with red in it from the sky.");
   }
   if ((said("look", "rafters") ||
-       said("look", "bridge"))) {
+       said("look", "bridge") ||
+       said("look", "rivets"))) {
     print("The underside of the bridge: girders, rivets, forty thousand cars a day of "
         "nothing going over.");
   }
-  if ((said("look", "wall"))) {
+  if ((said("look", "wall") ||
+       said("look", "tray") ||
+       said("look", "abutment"))) {
     print("The abutment: poured concrete, water stains, a dead cable tray.");
   }
   if ((said("look", "sign"))) {
@@ -476,7 +509,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if ((said("look", "boat") ||
        said("look", "shore") ||
-       said("look", "sky"))) {
+       said("look", "sky") ||
+       said("look", "boathouse") ||
+       said("look", "roof"))) {
     print("Beyond the gate the walkway runs on to a boathouse on the bank. Its roof "
         "shows black against the sky.");
   }
@@ -484,7 +519,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("look", "wire"))) {
     print("Dead cables in a tray along the wall.");
   }
-  if ((said("look", "floor"))) {
+  if ((said("look", "floor") ||
+       said("look", "walkway"))) {
     print("A concrete walkway, a yard above the river.");
   }
   if ((said("drink") ||

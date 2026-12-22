@@ -83,6 +83,12 @@ DEFINES = """
 
 WORDS = {
     0: "hard north upstream",
+    43: "concrete asphalt",
+    44: "tray abutment",
+    326: "boathouse",
+    477: "container containers",
+    551: "quay",
+    569: "chocks",
     339: "wreckage cruiser hulk",
     204: "taste",
     352: "grating",
@@ -90,18 +96,18 @@ WORDS = {
     740: "ana nurse woman",
     741: "batteries battery",
     742: "tanker truck lorry",
-    743: "river harbour basin",
+    743: "river harbour basin sheen",
     744: "chocolate candy",
     745: "volunteer luis vest",
     746: "queue line",
     747: "tent canopy aid",
     748: "fountain",
     749: "barrel drum barrels drums",
-    750: "gunmen gunman men soldiers robbers rifles rifle barricade",
-    751: "mother father parents girl daughter",
-    752: "latch lock padlock",
+    750: "gunmen gunman soldiers robbers rifles rifle barricade toll roofs",
+    751: "mother father parents girl daughter sweater",
+    752: "latch lock padlock hinge",
     753: "canvas sailcloth cloth",
-    754: "tar pitch tin",
+    754: "tar pitch tin varnish",
     755: "tacks nails nail tack",
     756: "oars oar",
     757: "toolbox",
@@ -125,7 +131,7 @@ WORDS = {
     775: "skyline buildings",
     776: "kneel crouch",
     777: "back away",
-    778: "bow stern thwart",
+    778: "bow stern thwart side",
     779: "shot",
 }
 
@@ -395,7 +401,7 @@ if (cut_step == 20 && wait_timer == 0) {
               "queue behind barriers, a water tanker with a man in a yellow vest at "
               "its tap. Dead cranes and a moored freighter across the basin. The quay "
               "runs on to the right, towards the river.")
-    r += said_if([["talk", "ana"], ["talk", "ana", "rol"], ["hello", "ana"], ["talk"]],
+    r += said_if([["talk", "ana"], ["talk", "ana", "rol"], ["hello", "ana"], ["talk"], ["talk", "woman"]],
                  near(near_ana, far_ana, """      if (!ana_met) {
         set(ana_met);
         """ + P("ana", 2) + """
@@ -436,7 +442,7 @@ if (cut_step == 20 && wait_timer == 0) {
                   ["put", "batteries", "radio"], ["use", "batteries"], ["use", "batteries", "radio"],
                   ["show", "batteries"], ["show", "batteries", "ana"], ["fix", "radio"],
                   ["give", "batteries", "rol"], ["use", "batteries", "ana"],
-                  ["swap", "batteries"], ["swap", "batteries", "rol"]],
+                  ["swap", "batteries"], ["swap", "batteries", "rol"], ["give", "batteries", "woman"]],
                  near(near_ana, far_ana, """      if (ana_helped) {
 """ + pr("She has them, and the radio is talking. Best thing those batteries ever "
          "did.", "        ") + """      }
@@ -460,7 +466,7 @@ if (cut_step == 20 && wait_timer == 0) {
                "ANA: \"Keep it. Where you're going there won't be a me.\"")
     r += reply([["give", "anyword", "ana"], ["give", "ana", "anyword"]],
                "Ana shakes her head. \"Keep it. You'll need it more.\"")
-    r += said_if([["look", "ana"], ["look", "radio"]],
+    r += said_if([["look", "ana"], ["look", "radio"], ["look", "badge"], ["look", "woman"]],
                  """    if (ana_helped) {
 """ + pr("Ana: teal scrubs, a grey cardigan, hair in a bun that gave up yesterday. "
          "The radio is alive again, and she is writing names on her arm.", "      ") + """    }
@@ -513,7 +519,7 @@ if (cut_step == 20 && wait_timer == 0) {
         cut_step = 5;
       }
 """))
-    r += reply([["look", "volunteer"], ["look", "man"]],
+    r += reply([["look", "volunteer"], ["look", "man"], ["look", "cap"]],
                "A big man in a yellow vest and a red cap, one hand on the valve. He "
                "has said \"back of the line\" so often today it has worn smooth.")
     r += reply([["wait"], ["wait", "queue"], ["enter", "queue"], ["stand", "queue"],
@@ -525,10 +531,10 @@ if (cut_step == 20 && wait_timer == 0) {
                "Hundreds of people with cans, buckets and soda bottles, four hours "
                "from the tap. Two men are arguing about a place in the line; a woman "
                "is telling them both where to put it. Nobody is in charge.")
-    r += reply([["look", "child"]],
+    r += reply([["look", "child"], ["look", "girl"]],
                "A little girl in the queue, holding her father's hand, holding a "
                "bucket bigger than her head.")
-    r += reply([["look", "tanker"], ["look", "tap"], ["look", "fill"]],
+    r += reply([["look", "tanker"], ["look", "tap"], ["look", "fill"], ["look", "valve"]],
                "A water tanker, DRINKING WATER on its side in letters a foot high. "
                "One of the last ones, people say. The tap at the back drips into a "
                "puddle that nobody has given up on yet.")
@@ -536,22 +542,22 @@ if (cut_step == 20 && wait_timer == 0) {
                "Murphy has already tried it and looks sorry. No.")
     r += looks({
         "puddle": "A puddle under the tap, with a film of diesel on it.",
-        "tent|post|table": "The aid post: a canopy against the warehouse wall, a "
+        "tent|post|table|canopy|carton": "The aid post: a canopy against the warehouse wall, a "
                            "table, a carton of dressings, three bottles of water "
                            "for people who faint. Ana's whole hospital.",
         "warehouse|wall": "A brick warehouse, NORTH PIER 9. Somebody has put a "
                           "brick through one window, for old times' sake.",
         "sign": "NORTH PIER 9. And on the tanker: DRINKING WATER.",
         "window": "Dark, like every window in the city. One is broken.",
-        "cranes": "Dock cranes, stopped mid-reach two days ago. They look like "
+        "cranes|crane": "Dock cranes, stopped mid-reach two days ago. They look like "
                   "they're waiting for someone to say go.",
-        "freighter|ship": "A rusty freighter at the far quay, containers still on "
+        "freighter|ship|container": "A rusty freighter at the far quay, containers still on "
                           "deck. Nobody aboard. Nobody unloading.",
-        "river|water": "The harbour basin. Flat, grey-green, and not for drinking.",
+        "river|water|basin": "The harbour basin. Flat, grey-green, and not for drinking.",
         "smoke|sky|city": "Smoke over the city in three places. Nobody is coming "
                           "to put them out.",
         "bollard": "Yellow bollards along the edge of the quay.",
-        "floor": "Concrete, with dock markings worn down to a rumour.",
+        "floor|dock": "Concrete, with dock markings worn down to a rumour.",
         "can|bucket": "Everything that holds water has come out today.",
     })
     doc_ = ("Logic 14: the north harbour (pic 14), and before it, once, the DAY 3 card "
@@ -615,7 +621,7 @@ if (cut_step == 1 && wait_timer == 0) {{
   ignore.blocks(murphy);
   reset(move2_done);
   start.cycling(murphy);
-  move.obj(murphy, {sx}, {sy}, 1, move2_done);
+  move.obj(murphy, {sx}, {sy}, 2, move2_done);
   cut_step = 2;
 }}
 if (cut_step == 2 && isset(move2_done)) {{
@@ -728,18 +734,21 @@ if (cut_step == 6 && isset(move2_done)) {{
          "held is in that water. Don't. Really don't.", "      ") + """    }
     else {
 """ + die("death_river", "      ") + "    }\n"
-    r += said_if([["drink", "river"], ["drink", "water", "river"], ["fill", "bottle", "river"],
-                  ["get", "water", "river"], ["fill", "bottle"], ["get", "water"],
-                  ["fill"], ["drink", "river", "water"], ["use", "bottle", "river"],
-                  ["put", "bottle", "river"], ["fill", "bottle", "water"], ["taste", "river"]],
-                 drink)
-    r += reply([["go", "steps"], ["climb", "steps"], ["use", "steps"], ["climb"],
+    r += said_if([["drink", "river"], ["drink", "water", "river"], ["drink", "river", "water"],
+                  ["taste", "river"]], drink)
+    r += reply([["fill", "bottle", "river"], ["get", "water", "river"], ["fill", "bottle"],
+                ["get", "water"], ["fill"], ["use", "bottle", "river"],
+                ["put", "bottle", "river"], ["fill", "bottle", "water"]],
+               "Put that in your bottle and you'd never trust the bottle again. No. Not "
+               "from this river.")
+    r += reply([["go", "down", "steps"], ["climb", "down", "steps"], ["climb", "down"],
+                ["go", "down"], ["go", "steps"], ["climb", "steps"], ["use", "steps"], ["climb"],
                 ["swim"], ["swim", "river"], ["enter", "river"], ["jump", "river"],
                 ["wash"], ["wash", "rol"]],
                "Down there is the river. You'd come out of it dirtier than you went "
                "in, and possibly sicker than you've ever been. No.")
     r += reply([["look", "river"], ["look", "water"], ["smell", "river"], ["smell"],
-                ["smell", "water"]],
+                ["smell", "water"], ["look", "sheen"]],
                "The river is wide here, and along this bank it has turned brown, with "
                "a sheen on it and a smell like a blocked drain the size of a city. "
                "The sewage pumps have stopped. Further out it still looks like water.")
@@ -753,6 +762,7 @@ if (cut_step == 6 && isset(move2_done)) {{
                "for.")
     r += reply([["open", "door"], ["knock", "door"], ["enter", "station"], ["unlock", "door"],
                 ["look", "door"], ["enter", "door"], ["open", "station"], ["fix", "pump"],
+                ["look", "plate"], ["look", "lock"],
                 ["use", "pump"]],
                "A steel door with a DANGER plate and a lock the size of your fist. "
                "Behind it: pumps that need three thousand volts and a staff of six. "
@@ -767,18 +777,18 @@ if (cut_step == 6 && isset(move2_done)) {{
                "A public drinking fountain. You press the button. It gives one dry "
                "cough of air, like a smoker being polite.")
     r += looks({
-        "bridge": "The great bridge, far to the right: two towers and a mile of "
+        "bridge|tower|cable": "The great bridge, far to the right: two towers and a mile of "
                   "cable, crossing to the country. From here it looks like the way "
                   "out.",
         "steps": "Stone steps down through a gap in the railing to the water. "
                  "The bottom ones are brown.",
-        "railing": "An iron railing along the edge, with a gap for the steps.",
+        "railing|rails": "An iron railing along the edge, with a gap for the steps.",
         "bollard": "Iron mooring bollards. Nothing is moored.",
         "sign": "PUMP STATION 4. On the door: a yellow DANGER plate.",
         "sun|sky": "A low sun behind the haze. Smoke over the city, one more plume "
                    "than this morning.",
         "smoke|city": "Smoke over the city, one more plume than this morning.",
-        "bank|shore|town": "The far bank: fields, a few trees, a silo. It looks "
+        "bank|shore|town|country|silo|trees|field": "The far bank: fields, a few trees, a silo. It looks "
                            "like a country where the taps work. They don't, of "
                            "course.",
         "pipe": "A fat green pipe from the pump station down into the quay. "
@@ -827,7 +837,7 @@ def logic16():
     cycle = f"""if (ego_edge_code == bottom_edge && cut_step == 0) {{
   new.room(15);
 }}
-if (tx > 136 && ty > {g1 - 2} && ty < {g2 + 4} && cut_step == 0) {{
+if (tx > 136 && ty > {g1 - 2} && cut_step == 0) {{
   new.room(17);
 }}
 // the scene at the cars, the first time
@@ -895,7 +905,7 @@ if (ty < {fl} && cut_step == 0) {{
               "where service stairs go down, with a NO ENTRY sign. The quay is back "
               "the way you came.")
     r += said_if([["give", "chocolate"], ["give", "chocolate", "family"],
-                  ["give", "chocolate", "child"], ["give", "chocolate", "mother"],
+                  ["give", "chocolate", "child"], ["give", "chocolate", "mother"], ["give", "chocolate", "woman"],
                   ["give", "family", "chocolate"], ["give", "child", "chocolate"],
                   ["share", "chocolate"], ["show", "chocolate"], ["give", "chocolate", "rol"],
                   ["share", "chocolate", "rol"], ["feed", "child"], ["feed", "family"]],
@@ -924,13 +934,16 @@ if (ty < {fl} && cut_step == 0) {{
     r += said_if([["give", "can"], ["give", "can", "rol"], ["give", "food"],
                   ["give", "food", "rol"], ["give", "water"], ["give", "water", "rol"],
                   ["give", "bottle", "rol"], ["give", "anyword", "family"]],
-                 near(near_fam, far_fam,
-                      pr("The father shakes his head. \"You'll need that yourself. "
-                         "Everybody will.\" The girl is looking at the chocolate "
-                         "sticking out of your pack, and then, quickly, at her "
-                         "shoes.", "      ")))
+                 near(near_fam, far_fam, """      if (choc_given) {
+""" + pr("The father shakes his head. \"You've done enough. You'll need that "
+         "yourself.\"", "        ") + """      }
+      else {
+""" + pr("The father shakes his head. \"You'll need that yourself. Everybody "
+         "will.\" The girl is looking at the chocolate sticking out of your pack, "
+         "and then, quickly, at her shoes.", "        ") + """      }
+"""))
     r += said_if([["talk", "family"], ["talk", "mother"], ["talk", "man"], ["talk", "child"],
-                  ["talk", "family", "rol"], ["talk", "mother", "rol"], ["talk"]],
+                  ["talk", "family", "rol"], ["talk", "mother", "rol"], ["talk"], ["talk", "woman"]],
                  near(near_fam, far_fam, """      fam_n++;
       if (fam_n == 3) {
         fam_n = 1;
@@ -944,7 +957,7 @@ if (ty < {fl} && cut_step == 0) {{
          "underneath, he said, along to the old ferry. But it's gated. It was "
          "always locked.\"", "        ") + """      }
 """))
-    r += said_if([["look", "family"], ["look", "mother"], ["look", "child"], ["look", "man"]],
+    r += said_if([["look", "family"], ["look", "mother"], ["look", "child"], ["look", "man"], ["look", "woman"]],
                  """    if (choc_given) {
 """ + pr("They stand by the rail, deciding where to go that isn't here. The girl "
          "holds the chocolate in both hands and takes very small bites.",
@@ -957,7 +970,7 @@ if (ty < {fl} && cut_step == 0) {{
                 ["bridge"], ["enter", "bridge"], ["bridge", "river"]],
                "Everything you own, down to Murphy's bandana, and then maybe a walk "
                "across, if they feel like it. And you heard the shot. Not this way.")
-    r += reply([["look", "gunmen"], ["look", "car"], ["look", "gun"]],
+    r += reply([["look", "gunmen"], ["look", "car"], ["look", "gun"], ["look", "men"]],
                "Six or seven men, rifles, a heap of other people's bags between the "
                "cars. No uniforms, no speeches. They just got here first. And down "
                "here on the right, an abandoned blue car with its doors open.")
@@ -973,7 +986,9 @@ if (ty < {fl} && cut_step == 0) {{
     r += reply([["look", "sign"], ["read", "sign"], ["look", "steps"], ["look", "gap"]],
                "NO ENTRY: SERVICE STAIRS. They go down through a gap in the right "
                "rail, under the bridge. Murphy has his nose pointed at them.")
-    r += reply([["go", "steps"], ["climb", "steps"], ["use", "steps"], ["follow", "murphy"]],
+    r += reply([["go", "down", "steps"], ["climb", "down", "steps"], ["climb", "down"],
+                ["go", "down"], ["go", "steps"], ["climb", "steps"], ["use", "steps"],
+                ["follow", "murphy"]],
                "The service stairs are at the gap in the right-hand rail, behind the "
                "blue car. Just walk down them.")
     r += looks({
@@ -983,14 +998,14 @@ if (ty < {fl} && cut_step == 0) {{
                        "catches the sky.",
         "sky|sun|smoke": "The sun is down behind the far bank. Behind you the "
                          "smoke over the city has gone black against the red.",
-        "railing": "Steel guard rails on both sides of the road. On the right, a "
+        "railing|rails": "Steel guard rails on both sides of the road. On the right, a "
                    "gap.",
         "cable|tower": "Two towers and their cables, black against the sky. It was "
                        "built to carry forty thousand cars a day. Tonight it "
                        "carries seven men.",
         "bank|shore|town": "The far bank is a black line under the last of the "
                            "light. So close.",
-        "floor": "Asphalt, with a yellow line up the middle that leads straight "
+        "floor|road|line": "Asphalt, with a yellow line up the middle that leads straight "
                  "to the rifles.",
     })
     doc_ = ("Logic 16: the bridge at dusk (pic 16). o1/o2 the drum fires, o3 the "
@@ -1165,8 +1180,12 @@ if (cut_step == 13 && wait_timer == 0) {{
                   ["talk", "murphy", "enter"], ["murphy", "go", "gate"],
                   ["talk", "murphy", "search", "gap"], ["send", "murphy", "gap"],
                   ["talk", "murphy", "open", "gate"], ["murphy", "open", "gate"],
-                  ["point", "gap"]], "gap", ["duct", "hole"]), send)
-    r += said_if([["whistle"], ["whistle", "rol"], ["call", "murphy"], ["murphy", "come"]],
+                  ["point", "gap"]], "gap", ["duct", "hole"]) + alts(
+                  [["tell", "murphy", "go"], ["tell", "murphy", "go", "gap"],
+                   ["tell", "murphy", "crawl", "gap"], ["tell", "murphy", "enter", "gap"],
+                   ["tell", "murphy", "gap"]], "gap", ["duct", "hole"]), send)
+    r += said_if([["whistle"], ["whistle", "rol"], ["call", "murphy"], ["murphy", "come"],
+                  ["tell", "murphy", "come"]],
                  """    if (murphy_through && !gate_open) {
       if (whistle_known) {
         stop.motion(ego);
@@ -1193,7 +1212,8 @@ if (cut_step == 13 && wait_timer == 0) {{
                 ["murphy", "pull"], ["talk", "murphy", "pull"], ["murphy", "get", "strap"],
                 ["talk", "murphy", "strap"], ["murphy", "strap"], ["murphy", "open"],
                 ["talk", "murphy", "get", "strap"], ["talk", "murphy", "open"],
-                ["talk", "murphy", "rol"], ["talk", "murphy"]],
+                ["talk", "murphy", "rol"], ["talk", "murphy"], ["tell", "murphy"],
+                ["tell", "murphy", "rol"], ["tell", "murphy", "pull", "strap"]],
                "Murphy tilts his head at every word. He doesn't know \"strap\", or "
                "\"pull\", or \"latch\". He knows one thing you've taught him.",
                pre="murphy_through && !gate_open && ")
@@ -1201,7 +1221,7 @@ if (cut_step == 13 && wait_timer == 0) {{
                   ["open", "latch"], ["use", "latch"], ["pull", "strap"], ["get", "strap"],
                   ["lift", "latch"], ["look", "gate"], ["look", "latch"], ["look", "strap"],
                   ["use", "strap"], ["kick", "gate"], ["hit", "gate"], ["use", "gate"],
-                  ["push", "latch"], ["look", "mesh"], ["pull", "latch"]],
+                  ["push", "latch"], ["look", "mesh"], ["pull", "latch"], ["look", "hinge"], ["look", "lock"]],
                  """    if (gate_open) {
 """ + pr("The gate stands open against the wall. The strap did it. And a "
          "terrier.", "      ") + """    }
@@ -1210,6 +1230,10 @@ if (cut_step == 13 && wait_timer == 0) {{
          "is in a box on the far side, and the mesh is too fine to get a finger "
          "through. A red strap hangs from the latch, for pulling it up. From over "
          "there.", "      ") + "    }\n")
+    r += reply([["climb", "down"], ["go", "down"], ["climb", "down", "steps"],
+                ["go", "down", "steps"]],
+               "You're as far down as the stairs go. The river is the next step, and "
+               "you're not taking it.")
     r += reply([["climb", "gate"], ["climb"], ["climb", "mesh"], ["jump", "gate"],
                 ["look", "wire"], ["climb", "wire"]],
                "Razor wire along the top, right up against the girders. Somebody "
@@ -1229,15 +1253,15 @@ if (cut_step == 13 && wait_timer == 0) {{
     r += looks({
         "river|water": "The river slides past below the walkway, black, with red "
                        "in it from the sky.",
-        "rafters|bridge": "The underside of the bridge: girders, rivets, forty "
+        "rafters|bridge|rivets": "The underside of the bridge: girders, rivets, forty "
                           "thousand cars a day of nothing going over.",
-        "wall": "The abutment: poured concrete, water stains, a dead cable tray.",
+        "wall|tray|abutment": "The abutment: poured concrete, water stains, a dead cable tray.",
         "sign": "STAFF ONLY, on the wall. And on the gate: NO.",
         "steps": "The service stairs back up to the road.",
-        "boat|shore|sky": "Beyond the gate the walkway runs on to a boathouse on "
+        "boat|shore|sky|boathouse|roof": "Beyond the gate the walkway runs on to a boathouse on "
                           "the bank. Its roof shows black against the sky.",
         "cable|wire": "Dead cables in a tray along the wall.",
-        "floor": "A concrete walkway, a yard above the river.",
+        "floor|walkway": "A concrete walkway, a yard above the river.",
     })
     doc_ = ("Logic 17: under the bridge (pic 17). o1 the gate (view 44 loop 0: shut / "
             "open), o2 the strap (loop 1: slack / pulled). send murphy through the "
@@ -1310,7 +1334,7 @@ if (cut_step == 1 && wait_timer == 0) {
     far_bench = "The workbench stands against the back wall, on the left. Walk over to it."
     near_boat = f"tx > {boat_x - 26} && tx < {boat_x + w + 10}"
     far_boat = "The rowing boat sits on her cradle in the middle of the floor. Walk over to her."
-    r = reply([["look"], ["look", "ferry", "rol"]],
+    r = reply([["look"], ["look", "boathouse"]],
               "The ferry's boathouse: a workbench under a shelf of tins, a toolbox, "
               "coils of rope, a life ring. Under the roof, tie beams. In the middle "
               "the rowing boat TUESDAY on her cradle, on rails that slope into the "
@@ -1376,8 +1400,15 @@ if (cut_step == 1 && wait_timer == 0) {
          "          ") + """        }
       }
 """))
+    r += said_if([["get", "pole"], ["get", "pole", "rol"]], """    erase(oars);
+    get("oars");
+    """ + P("oars", 2) + """
+    sound(5, sound_done);
+""" + pr("You reach up with the boat hook and fish the oars off the beams, one "
+         "after the other. The first comes down into your hand. The second comes "
+         "down on your shoulder.", "    "), pre='has("boat hook") && !has("oars") && ')
     r += said_if([["get", "hook"], ["get", "boat", "hook"], ["get", "pole"], ["look", "hook"],
-                  ["get", "hook", "rol"]],
+                  ["get", "hook", "rol"], ["look", "pole"]],
                  """    if (has("boat hook")) {
 """ + pr("You're holding it. Eight feet of it.", "      ") + """    }
     else {
@@ -1451,7 +1482,8 @@ if (cut_step == 1 && wait_timer == 0) {
                   ["put", "oars", "boat"], ["use", "oars"], ["leave"], ["bridge"],
                   ["launch", "boat", "rol"], ["push", "boat", "rol"]],
                  near(near_boat, far_boat, launch))
-    r += reply([["look", "ferry"], ["use", "ferry"], ["enter", "ferry"], ["get", "ferry"]],
+    r += reply([["look", "ferry"], ["use", "ferry"], ["enter", "ferry"], ["get", "ferry"],
+                ["look", "chain"]],
                "The river ferry, laid up at its pontoon with a chain through the "
                "rail. Forty tons of steel and a diesel that needs a battery to "
                "start. It's going nowhere.")
@@ -1469,20 +1501,20 @@ if (cut_step == 1 && wait_timer == 0) {
                "The wet dock is black and cold, and it's the same river as at the "
                "quay. You stay out of it and it stays out of you.")
     r += looks({
-        "workbench|shelf|vice": "A workbench with a vice, a toolbox on it, and a "
+        "workbench|shelf|vice|bench": "A workbench with a vice, a toolbox on it, and a "
                                 "shelf of tins above.",
         "ring": "A life ring, white and red, FERRY stencilled on it.",
-        "rope": "A coil of tarred rope on a peg.",
+        "rope|peg": "A coil of tarred rope on a peg.",
         "rafters": "Tie beams under the roof.",
-        "door|river|water|sky": "The big doors stand open on the river at dusk: "
+        "door|river|water|sky|window|dock": "The big doors stand open on the river at dusk: "
                                 "the ferry at its pontoon, the far bank a black "
                                 "line, the last red going out of the sky.",
-        "cradle|plank|rail|slip": "The boat sits on a cradle on two greased rails "
+        "cradle|plank|rail|rails|ramp|slip|bow": "The boat sits on a cradle on two greased rails "
                                   "that slope into the wet dock. Knock out the "
                                   "chocks and she'd go.",
         "bank|shore": "The far bank. A few hundred yards of river. It looks "
                       "further in the dark.",
-        "wall|floor": "Boards, weathered grey. The floor has a century of tar and "
+        "wall|floor|boards": "Boards, weathered grey. The floor has a century of tar and "
                       "varnish in it.",
     })
     doc_ = ("Logic 18: the boathouse (pic 18). o1 canvas, o2 tar, o3 boat hook, o4 "
@@ -1567,7 +1599,8 @@ if (cut_step == 6 && wait_timer == 0) {
     }
 """
     r = said_if([["look"], ["look", "boat"], ["look", "hole"], ["look", "hull"],
-                 ["look", "patch"], ["look", "canvas"], ["look", "plank"]],
+                 ["look", "patch"], ["look", "canvas"], ["look", "plank"],
+                 ["look", "rivets"], ["look", "wood"], ["look", "splinters"], ["look", "bow"]],
                 """    if (hull_tarred) {
 """ + pr("A square of canvas, tacked down and black with tar, where the hole was. "
          "It isn't pretty. It doesn't have to be pretty.", "      ") + """    }
@@ -1660,7 +1693,8 @@ def logic20():
 """ + pr("The river takes TUESDAY the moment she's clear of the dock. It's night "
          "now. Murphy stands in the bow like a figurehead with opinions.", "  ") \
         + pr("Behind you the city is dark from end to end, except where it burns. "
-             "The far bank is somewhere ahead, in the black. (ROW.)", "  ")
+             "The far bank is somewhere ahead, in the black. (ROW.)", "  ") \
+        + "  accept.input();           // closeup_in clears the prompt line: draw it again\n"
     cycle = f"""// stage 1: out to the middle
 if (row_stage == 1 && isset(move_done)) {{
   set.loop(boat, 2);
@@ -1669,7 +1703,7 @@ if (row_stage == 1 && isset(move_done)) {{
   anim_speed = 6;
   cycle.time(wreck, anim_speed);
   start.cycling(wreck);
-  anim_speed = 3;
+  anim_speed = 4;
   step.time(wreck, anim_speed);
   reset(move2_done);
   move.obj(wreck, {x1 + 52}, {wy}, 1, move2_done);
@@ -1681,7 +1715,7 @@ if (row_stage == 1 && isset(move_done)) {{
         + pr("It's coming straight for you, and it isn't going to steer.", "  ") + f"""}}
 if (row_stage == 2) {{
   wreck_t++;
-  if (wreck_t == 90) {{
+  if (wreck_t == 80) {{
 """ + pr("The wreck is close enough to read its name, if it still had one. Do "
          "something, Mitchell. Push it off, or pull out of its way!", "    ") + f"""  }}
   if (isset(move2_done)) {{

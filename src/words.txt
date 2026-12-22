@@ -31,8 +31,8 @@
 40: talk speak ask call
 41: computer pc
 42: search find
-43: floor ground deck platform
-44: wall walls
+43: floor ground deck platform concrete asphalt
+44: wall walls tray abutment
 45: exit door doorway doors
 46: mitchell self myself mitch
 51: sit
@@ -143,7 +143,7 @@
 321: market stall stalls fruit
 323: tell
 324: where
-326: shed hut workshop huts
+326: shed hut workshop huts boathouse
 327: junk scrap mop mops bucket buckets tyre tyres tire duck ducks magazine magazines pail
 328: skwee vendor seller merchant mama orange goggles
 329: cage cages
@@ -248,7 +248,7 @@
 474: radio
 475: airlock
 476: cabinet cabinets cupboard cupboards
-477: freighter
+477: freighter container containers
 478: bumper bumpers
 479: squeeze slip crawl
 480: gap crack
@@ -322,7 +322,7 @@
 548: reeds reed bulrush bulrushes rushes
 549: swamp marsh bog
 550: granny ribbet grandma grandmother elder eldest banya nana gran
-551: pad jetty pier
+551: pad jetty pier quay
 552: deliver delivery
 553: blowpipe blowpipes
 554: shout yell
@@ -340,7 +340,7 @@
 566: chain
 567: plopp plopps papa parents
 568: paint paints painting
-569: nest nursery hatchery cradle
+569: nest nursery hatchery cradle chocks
 570: carry
 571: jump leap pounce
 572: net
@@ -492,17 +492,17 @@
 739: bury pray
 740: ana nurse
 742: tanker lorry
-743: river harbour
+743: river harbour sheen
 745: volunteer luis vest
 746: queue line
 747: tent
 748: fountain
 749: barrel drum barrels drums
-750: gunmen gunman soldiers robbers rifles rifle barricade
-751: mother father girl daughter
-752: latch
+750: gunmen gunman soldiers robbers rifles rifle barricade toll roofs
+751: mother father girl daughter sweater
+752: latch hinge
 753: canvas sailcloth cloth
-754: tar pitch
+754: tar pitch varnish
 755: tacks nails nail tack
 756: oars
 757: toolbox
@@ -524,7 +524,7 @@
 773: mesh razor
 774: suitcase shoe
 775: skyline buildings
-778: bow stern thwart
+778: bow stern thwart side
 779: shot
 781: ambulance
 782: foil
