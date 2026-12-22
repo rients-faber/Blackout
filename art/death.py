@@ -1,71 +1,72 @@
-"""VIEW 85: the picture shown next to the message when Stanley dies: a
-little framed scene with a tombstone (R.I.P.) on a mound, and Stanley's
-ghost with a halo floating above it, looking rather surprised."""
+"""VIEW 85: the picture shown beside the message when Mitchell dies (logic
+94: object o15 at (6,66), the text beside it). Sober: evening, the dark
+city without a single light, Mitchell's backpack left on the ground and
+Murphy sitting beside it, waiting. 34 x 46, one cel."""
 
-from agi import *
-from droid import G
+from agi import *                                    # noqa: F401,F403
+import heroes
 
-CMAP = {"k": BLACK, "w": WHITE, "W": WHITE, "g": LGREY, "d": DGREY, "b": BLUE,
-        "B": LBLUE, "h": BROWN, "y": YELLOW, "G": GREEN, "c": LCYAN}
+W_, H_ = 34, 46
+
+PACK = [                   # the backpack, standing on the ground
+    "...kkkk....",
+    "..knnnnk...",
+    ".knnnnnnk..",
+    "knnnnnnnnk.",
+    "knyyyyyynk.",
+    "knnnnnnnnk.",
+    "kndddddnnkk",
+    "kndnnndnnnk",
+    "kndddddnnnk",
+    "knnnnnnnnk.",
+    ".kkkkkkkk..",
+]
 
 
 def portrait():
-    g = G(34, 46)
-    g.rect(0, 0, 33, 45, "k")
-    g.rect(1, 1, 32, 44, "W")
-    g.rect(3, 3, 30, 42, "b")
-    # a few stars
-    for x, y in ((6, 6), (25, 8), (28, 18), (8, 20), (16, 5)):
-        g.px(x, y, "w")
-    # the ghost: a pale round head with a tuft of hair, a wispy tail,
-    # surprised eyes, a halo
-    g.rect(13, 4, 20, 4, "y")
-    g.px(12, 5, "y")
-    g.px(21, 5, "y")
-    g.rect(13, 6, 20, 6, "y")
-    g.rect(12, 8, 21, 16, "c")
-    g.rect(13, 7, 20, 7, "c")
-    g.rect(13, 8, 19, 9, "h")                 # his hair, still messy
-    g.px(20, 8, "h")
-    g.px(14, 11, "k")
-    g.px(18, 11, "k")
-    g.rect(15, 14, 16, 15, "k")               # "oh!"
-    g.rect(11, 17, 22, 21, "c")
-    g.rect(12, 22, 21, 23, "c")
-    g.rect(14, 24, 19, 25, "c")
-    g.px(16, 26, "c")
-    g.px(17, 27, "c")
-    g.px(9, 18, "c")                          # little waving arms
-    g.px(10, 17, "c")
-    g.px(23, 18, "c")
-    g.px(24, 17, "c")
-    # the mound and the stone
-    g.rect(3, 38, 30, 42, "G")
-    g.rect(6, 36, 27, 37, "G")
-    g.rect(11, 27, 22, 37, "g")
-    g.rect(12, 26, 21, 26, "g")
-    g.rect(14, 25, 19, 25, "g")
-    for x in (11, 22):
-        g.rect(x, 27, x, 37, "d")
-    g.rect(13, 29, 13, 33, "k")               # R
-    g.px(14, 29, "k")
-    g.px(15, 30, "k")
-    g.px(14, 31, "k")
-    g.px(15, 32, "k")
-    g.px(15, 33, "k")
-    g.rect(17, 29, 17, 33, "k")               # I
-    g.rect(19, 29, 19, 33, "k")               # P
-    g.px(20, 29, "k")
-    g.px(21, 30, "k")
-    g.px(20, 31, "k")
+    g = heroes.Fig(W_, H_)
+    for y in range(H_):
+        for x in range(W_):
+            edge = x in (0, W_ - 1) or y in (0, H_ - 1)
+            inner = x in (1, W_ - 2) or y in (1, H_ - 2)
+            if edge:
+                ch = "k"
+            elif inner:
+                ch = "d"
+            elif y < 30:
+                ch = "b"                             # the evening sky
+            else:
+                ch = "l"                             # the pavement
+            g.a[y][x] = ch
+    # the city against the evening sky: not one light
+    sky = [(2, 20, 4), (7, 14, 3), (11, 22, 2), (14, 17, 4), (19, 23, 3),
+           (23, 12, 3), (27, 19, 2), (30, 24, 2)]
+    for x0, top, w in sky:
+        for y in range(top, 30):
+            for x in range(x0, min(W_ - 2, x0 + w)):
+                g.a[y][x] = "k"
+    for x, y in ((5, 6), (16, 5), (27, 7), (20, 9), (9, 10), (30, 13)):
+        g.a[y][x] = "l"                              # stars: the only lights
+    for x in range(2, W_ - 2):                       # the kerb
+        g.a[30][x] = "k"
+    for x in range(4, 30):                           # their shadow
+        g.a[41][x] = "d"
+    for j, row in enumerate(PACK):
+        for i, ch in enumerate(row):
+            if ch != ".":
+                g.a[30 + j][4 + i] = ch
+    dog = heroes.murphy_poses()[0][0]
+    inv = {v: k for k, v in heroes.CMAP.items() if k != "k"}
+    inv[BLACK] = "k"
+    for j, row in enumerate(dog.pix):
+        for i, p in enumerate(row):
+            if p is not None:
+                g.a[41 - dog.h + j][18 + i] = inv[p]
     return g.rows()
 
 
 def build(out_dir, preview_dir=None):
-    loops = [[Cel(portrait(), CMAP)]]
-    import figs3
-    if figs3.ON:
-        loops = [[figs3.rip_cel()]]
+    loops = [[Cel(portrait(), heroes.CMAP)]]
     open(f"{out_dir}/view/85.agiview", "wb").write(build_view(loops))
     if preview_dir:
         preview_cels(loops[0], f"{preview_dir}/view85.png", scale=8)
