@@ -9,6 +9,317 @@
 #include "defines.agilogic"
 
 if (input_recieved && !input_parsed && unknown_word_no == 0) {
+  if (has("backpack") &&
+      (said("look", "backpack") ||
+       said("read", "backpack"))) {
+    inv_item = 1;
+    call(89);
+  }
+  if (has("water bottle") &&
+      (said("look", "bottle") ||
+       said("read", "bottle"))) {
+    inv_item = 2;
+    call(89);
+  }
+  if (has("crackers") &&
+      (said("look", "crackers") ||
+       said("read", "crackers"))) {
+    inv_item = 3;
+    call(89);
+  }
+  if (has("flashlight") &&
+      (said("look", "flashlight") ||
+       said("read", "flashlight"))) {
+    inv_item = 4;
+    call(89);
+  }
+  if (has("phone") &&
+      (said("look", "phone") ||
+       said("read", "phone"))) {
+    inv_item = 5;
+    call(89);
+  }
+  if (has("first aid kit") &&
+      (said("look", "kit") ||
+       said("read", "kit"))) {
+    inv_item = 6;
+    call(89);
+  }
+  if (has("radio") &&
+      (said("look", "radio") ||
+       said("read", "radio"))) {
+    inv_item = 7;
+    call(89);
+  }
+  if (has("mouse batteries") &&
+      (said("look", "batteries") ||
+       said("read", "batteries"))) {
+    inv_item = 8;
+    call(89);
+  }
+  if (has("canned food") &&
+      (said("look", "cans") ||
+       said("read", "cans"))) {
+    inv_item = 10;
+    call(89);
+  }
+  if (has("dog food") &&
+      (said("look", "murphy", "food") ||
+       said("read", "murphy", "food"))) {
+    inv_item = 11;
+    call(89);
+  }
+  if (has("chocolate") &&
+      (said("look", "chocolate") ||
+       said("read", "chocolate"))) {
+    inv_item = 12;
+    call(89);
+  }
+  if (has("spare batteries") &&
+      (said("look", "batteries") ||
+       said("read", "batteries"))) {
+    inv_item = 13;
+    call(89);
+  }
+  if (has("sealed water") &&
+      (said("look", "sealed") ||
+       said("look", "sealed", "water") ||
+       said("look", "sealed", "bottle") ||
+       said("read", "sealed"))) {
+    inv_item = 14;
+    call(89);
+  }
+  if (has("broom") &&
+      (said("look", "broom") ||
+       said("read", "broom"))) {
+    inv_item = 15;
+    call(89);
+  }
+  if (has("canvas") &&
+      (said("look", "canvas") ||
+       said("look", "sail") ||
+       said("read", "canvas"))) {
+    inv_item = 16;
+    call(89);
+  }
+  if (has("hammer") &&
+      (said("look", "hammer") ||
+       said("look", "tacks") ||
+       said("read", "hammer"))) {
+    inv_item = 17;
+    call(89);
+  }
+  if (has("tin of tar") &&
+      (said("look", "tar") ||
+       said("read", "tar"))) {
+    inv_item = 18;
+    call(89);
+  }
+  if (has("boat hook") &&
+      (said("look", "hook") ||
+       said("read", "hook"))) {
+    inv_item = 19;
+    call(89);
+  }
+  if (has("oars") &&
+      (said("look", "oars") ||
+       said("read", "oars"))) {
+    inv_item = 20;
+    call(89);
+  }
+  if (has("emergency blanket") &&
+      (said("look", "blanket") ||
+       said("read", "blanket"))) {
+    inv_item = 22;
+    call(89);
+  }
+  if (has("chalk") &&
+      (said("look", "chalk") ||
+       said("read", "chalk"))) {
+    inv_item = 23;
+    call(89);
+  }
+  if (has("mill key") &&
+      (said("look", "key") ||
+       said("look", "mill") ||
+       said("read", "key"))) {
+    inv_item = 27;
+    call(89);
+  }
+  if (has("bread") &&
+      (said("look", "bread") ||
+       said("read", "bread"))) {
+    inv_item = 28;
+    call(89);
+  }
+  if (has("bucket") &&
+      (said("look", "bucket") ||
+       said("read", "bucket"))) {
+    inv_item = 29;
+    call(89);
+  }
+  if (has("seeds") &&
+      (said("look", "seeds") ||
+       said("read", "seeds"))) {
+    inv_item = 32;
+    call(89);
+  }
+  if (has("oats") &&
+      (said("look", "oats") ||
+       said("look", "bag") ||
+       said("read", "oats"))) {
+    inv_item = 33;
+    call(89);
+  }
+  if (has("wooden cog") &&
+      (said("look", "cog") ||
+       said("read", "cog"))) {
+    inv_item = 34;
+    call(89);
+  }
+  if (has("note") &&
+      (said("look", "note") ||
+       said("read", "note"))) {
+    inv_item = 35;
+    call(89);
+  }
+  if (has("trowel") &&
+      (said("look", "trowel") ||
+       said("read", "trowel"))) {
+    inv_item = 36;
+    call(89);
+  }
+  if (has("photo") &&
+      (said("look", "photo") ||
+       said("read", "photo"))) {
+    inv_item = 37;
+    call(89);
+  }
+  if (has("dog bowl") &&
+      (said("look", "bowl") ||
+       said("read", "bowl"))) {
+    inv_item = 38;
+    call(89);
+  }
+  if (has("mallet") &&
+      (said("look", "mallet") ||
+       said("look", "hammer") ||
+       said("read", "mallet"))) {
+    inv_item = 39;
+    call(89);
+  }
+  if (has("pot of grease") &&
+      (said("look", "grease") ||
+       said("look", "pot") ||
+       said("read", "grease"))) {
+    inv_item = 40;
+    call(89);
+  }
+  if (has("matches") &&
+      (said("look", "matches") ||
+       said("read", "matches"))) {
+    inv_item = 41;
+    call(89);
+  }
+  if (has("phone") && room_no > 6 && (said("use", "phone") ||
+       said("talk", "rol") ||
+       said("look", "network") ||
+       said("switch", "phone"))) {
+    print("No service. The phone shows the time and a photo of a pizza you once liked.");
+  }
+  if (has("radio") && room_no > 6 && (said("use", "radio") ||
+       said("listen", "radio") ||
+       said("switch", "radio") ||
+       said("tune", "radio") ||
+       said("listen"))) {
+    print("Static from one end of the dial to the other.");
+  }
+  if (has("flashlight") && (said("use", "flashlight") ||
+       said("switch", "flashlight"))) {
+    print("You click the flashlight on and off. Still works. You save it for the dark.");
+  }
+  if (has("crackers") && (said("eat", "crackers") ||
+       said("eat"))) {
+    print("One cracker. You make it last, which is new.");
+  }
+  if (has("water bottle") && bottle_full && room_no > 6 && (said("drink", "water") ||
+       said("drink") ||
+       said("drink", "bottle") ||
+       said("use", "bottle"))) {
+    print("One mouthful. You screw the cap back on like a man closing a safe.");
+  }
+  if (has("backpack") && (said("look", "backpack") ||
+       said("open", "backpack") ||
+       said("search", "backpack"))) {
+    print("Everything you own that matters, apparently. It isn't heavy.");
+  }
+  if (has("chocolate") && (said("eat", "chocolate") ||
+       said("open", "chocolate") ||
+       said("use", "chocolate"))) {
+    print("Not yet. That's for when things get worse. They will.");
+  }
+  if (has("canned food") && (said("eat", "cans") ||
+       said("open", "cans") ||
+       said("use", "cans") ||
+       said("eat", "can") ||
+       said("open", "can"))) {
+    print("No can opener. One problem at a time; you have a queue of them.");
+  }
+  if (has("dog food") && (said("give", "murphy", "food") ||
+       said("give", "food", "murphy") ||
+       said("food", "murphy") ||
+       said("give", "kibble") ||
+       said("open", "murphy", "food") ||
+       said("use", "murphy", "food") ||
+       said("give", "murphy", "food", "murphy") ||
+       said("eat", "murphy", "food"))) {
+    print("You shake a handful into your palm. Murphy eats it politely, then checks the"
+        " palm for more.");
+  }
+  if (has("sealed water") && (said("drink", "sealed") ||
+       said("drink", "sealed", "water") ||
+       said("open", "sealed") ||
+       said("open", "sealed", "water") ||
+       said("open", "sealed", "bottle") ||
+       said("drink", "sealed", "bottle"))) {
+    print("Not while the other bottle lasts. Sealed stays sealed.");
+  }
+  if (has("spare batteries") && (said("use", "batteries") ||
+       said("put", "batteries", "rol") ||
+       said("open", "batteries") ||
+       said("use", "batteries", "rol"))) {
+    print("The ones you have still work. These stay in their plastic until they're "
+        "needed.");
+  }
+  temp = 0;
+  if (murphy_with && (said("murphy", "search") ||
+       said("talk", "murphy", "search") ||
+       said("follow", "murphy") ||
+       said("murphy", "sniff") ||
+       said("talk", "murphy", "sniff") ||
+       said("murphy", "search", "food") ||
+       said("talk", "murphy", "search", "food") ||
+       said("talk", "murphy", "search", "rol"))) {
+    temp = 1;
+  }
+  if (murphy_with && (said("murphy", "search", "rol") ||
+       said("talk", "murphy", "sniff", "rol") ||
+       said("search", "murphy") ||
+       said("use", "murphy") ||
+       said("talk", "murphy", "food") ||
+       said("murphy", "food") ||
+       said("talk", "murphy", "get", "food") ||
+       said("murphy", "get", "food"))) {
+    temp = 1;
+  }
+  if (temp == 1) {
+    print("Murphy sniffs the air, sneezes, and looks at you. Nothing here for a nose.");
+  }
+  if (has("bread") && (said("eat", "bread") ||
+       said("get", "bread", "eat"))) {
+    print("Not yet. Bread like that is for when you've earned it or when you're "
+        "desperate, and you are somewhere in between.");
+  }
   if ((said("look", "mitchell"))) {
     if (pajamas_on) {
       print("Mitchell, 35. Purple T-shirt, checked pajama pants, yellow slippers. "

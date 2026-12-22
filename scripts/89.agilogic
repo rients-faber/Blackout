@@ -3,4 +3,165 @@
 
 #include "defines.agilogic"
 
+if (inv_item == 1) {
+  print("Your old backpack, last used for a festival you'd rather not discuss. "
+        "Everything you carry goes in it.");
+}
+
+if (inv_item == 2) {
+  print("A plastic sports bottle from a gym you went to twice. It holds what you put "
+        "in it.");
+}
+
+if (inv_item == 3) {
+  print("A sleeve of crackers. Best before: a date that used to matter.");
+}
+
+if (inv_item == 4) {
+  print("A yellow flashlight from the kitchen drawer. It works. Something does.");
+}
+
+if (inv_item == 5) {
+  print("Your phone. A very expensive clock now, and it won't be that for long.");
+}
+
+if (inv_item == 6) {
+  print("A red first aid kit: bandages, tape, disinfectant, small scissors. Never "
+        "opened. You were planning to keep it that way.");
+}
+
+if (inv_item == 7) {
+  print("An old portable radio with a pull-out aerial. Two AA batteries. It was your "
+        "father's; it outlived three phones.");
+}
+
+if (inv_item == 8) {
+  print("Two AA batteries out of your wireless mouse. The mouse has retired.");
+}
+
+if (inv_item == 10) {
+  print("Four cans: beans, beans, peaches, and one whose label is gone. Dinner, and a"
+        " small lottery.");
+}
+
+if (inv_item == 11) {
+  print("A bag of dry dog food, unopened. Murphy knows exactly which pocket it's in.");
+}
+
+if (inv_item == 12) {
+  print("A big bar of chocolate from somebody's locker. For when things get worse.");
+}
+
+if (inv_item == 13) {
+  print("Four batteries, still in their plastic. They were for the market's price "
+        "scanners.");
+}
+
+if (inv_item == 14) {
+  print("A bottle of water, the cap still sealed. The safest thing you own.");
+}
+
+if (inv_item == 15) {
+  print("A shop broom with a long wooden handle. Longer than your arm, which is the "
+        "point.");
+}
+
+if (inv_item == 16) {
+  print("A piece of old sailcloth, stiff with salt. Big enough to cover a hole the "
+        "size of a dinner plate.");
+}
+
+if (inv_item == 17) {
+  print("A claw hammer and a tobacco tin of tacks. The tin says the tobacco was mild.");
+}
+
+if (inv_item == 18) {
+  print("Half a tin of roofing tar, still soft under its skin. It smells like a road "
+        "in August.");
+}
+
+if (inv_item == 19) {
+  print("A boat hook: eight feet of ash pole with a brass hook on the end. For "
+        "reaching things, and for keeping things at a distance.");
+}
+
+if (inv_item == 20) {
+  print("A pair of oars. One blade is red. The other used to be.");
+}
+
+if (inv_item == 22) {
+  print("An emergency blanket: a square of silver foil that unfolds to the size of a "
+        "bed sheet and weighs nothing. It crackles. It would hold more than warmth.");
+}
+
+if (inv_item == 23) {
+  print("A stub of white chalk, the kind somebody has been marking doors with.");
+}
+
+if (inv_item == 27) {
+  print("A heavy iron key, worn smooth, on a loop of baling twine. Stamped into the "
+        "bow: A. M. Alder Mill.");
+}
+
+if (inv_item == 28) {
+  print("A loaf of Doctor Vale's bread in a clean cloth. Still a little warm. It "
+        "smells like a world with ovens in it.");
+}
+
+if (inv_item == 29) {
+  print("A galvanised bucket, dented, with a wire handle. It has carried more water "
+        "than you ever have.");
+}
+
+if (inv_item == 32) {
+  print("Paper seed packets from the shed, saved and labelled by hand: runner beans, "
+        "winter kale, carrots, squash. Next spring, if somebody is there to see it.");
+}
+
+if (inv_item == 33) {
+  print("A cloth bag of dried oats, stencilled by hand. A couple of pounds, dry as "
+        "the day it went into the tin.");
+}
+
+if (inv_item == 34) {
+  print("A cog cut from apple wood, a square eye in the middle, the teeth rubbed with"
+        " grease. It was made for one machine and it has been waiting for it.");
+}
+
+if (inv_item == 35) {
+  print("In pencil, in a steady hand: \"For Alder Mill. The pit wheel's pinion is "
+        "going and this is its spare: apple wood, the old way. If I don't get down "
+        "the valley myself, whoever you are: take it. The oats are for your trouble. "
+        "Plant something.\"");
+}
+
+if (inv_item == 36) {
+  print("A garden trowel, the handle worn to the shape of somebody else's hand.");
+}
+
+if (inv_item == 37) {
+  print("A photograph gone soft at the corners. The water wheel; Doctor Vale, "
+        "younger; your neighbour Eli; and a puppy that is all ears and feet. Murphy.");
+}
+
+if (inv_item == 38) {
+  print("An enamel dog bowl, white with a blue rim, chipped where it has been pushed "
+        "round a kitchen floor. It was waiting in the cupboard.");
+}
+
+if (inv_item == 39) {
+  print("A miller's wooden mallet. The head is worn round on both faces. It has only "
+        "ever hit wood.");
+}
+
+if (inv_item == 40) {
+  print("A tin pot of tallow, yellow and stiff. It smells of sheep and of things that"
+        " turn.");
+}
+
+if (inv_item == 41) {
+  print("A box of kitchen matches, kept dry on a shelf by somebody who meant to come "
+        "back.");
+}
+
 return();

@@ -31,6 +31,68 @@ if (death_type != 255) {   // if death_type = 255, the death message has
   position(o15, 6, 66);
   draw(o15);
 
+  if (death_type == death_knife) {
+    print.at("You step in with both hands up and a reasonable voice. The man in red "
+        "doesn't hear a voice. He sees a third person after his cart. It is over very"
+        " quickly. You were right, for what that's worth.",
+             3, 12, 27);
+  }
+
+  if (death_type == death_poison) {
+    print.at("It tastes almost all right. By evening you know better. By morning you can't"
+        " stand, in a city with no doctors and no clean water. It takes four days. "
+        "Murphy stays the whole time. The carton did say 'best before'.",
+             3, 12, 27);
+  }
+
+  if (death_type == death_river) {
+    print.at("You drink. It tastes of pennies and worse. By midnight you know exactly what"
+        " the sewage pumps were for. Murphy stays with you to the end, which is not "
+        "long.",
+             3, 12, 27);
+  }
+
+  if (death_type == death_bridge) {
+    print.at("You walk up to the cars with your hands open. They wanted the bag. Then they"
+        " wanted you to stop arguing about the bag. One shot; nobody on the bridge "
+        "turns round.",
+             3, 12, 27);
+  }
+
+  if (death_type == death_drowned) {
+    print.at("The river is colder than anything has a right to be, and it is going "
+        "somewhere in a hurry. You were never much of a swimmer. Murphy is. He looks "
+        "for you a long time.",
+             3, 12, 27);
+  }
+
+  if (death_type == death_flood) {
+    print.at("Four steps in, the road isn't there: a storm drain with its cover floated "
+        "off. The brown water closes over you without a sound. Murphy barked. For the"
+        " record.",
+             3, 12, 27);
+  }
+
+  if (death_type == death_pump) {
+    print.at("The water is cold and tastes of nothing at all. That's the trouble with it. "
+        "Three days later there is one more chalk cross in Pump Lane. The log book "
+        "did say.",
+             3, 12, 27);
+  }
+
+  if (death_type == death_barrel) {
+    print.at("You drink. By evening your stomach has left the union; by morning the fever "
+        "has the rest of you. The world ended, and what got you was a rain barrel.",
+             3, 12, 27);
+  }
+
+  if (death_type == ch6_death_river) {
+    print.at("The bank is undercut. It goes, and you go with it. The river is cold, fast "
+        "and not interested, and a backpack is a poor swimmer. Seven days, and it was"
+        " the water after all.",
+             3, 12, 27);
+  }
+
 
   death_type = 255;  // shown: don't show the message again
 }

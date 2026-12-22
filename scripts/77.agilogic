@@ -168,6 +168,321 @@ temp2++;
 if (temp2 > 48) {
   temp2 = 1;
 }
+if (temp2 > 1) {
+  set(pajamas_on);
+  day_time = 0;
+}
+if (temp2 > 2) {
+  set(day1_seen);
+  set(power_checked);
+  get("phone");
+  set(phone_tried);
+  day_time = 1;
+  set(worried);
+  set(window_seen);
+  get("water bottle");
+  set(bottle_full);
+  get("crackers");
+  get("flashlight");
+  get("mouse batteries");
+  score = 11;
+}
+if (temp2 > 3) {
+  set(bed_seen);
+  get("backpack");
+  get("first aid kit");
+  get("radio");
+  drop("mouse batteries");
+  set(batt_in);
+  set(heard_news);
+  day_time = 2;
+  reset(pajamas_on);
+  score = 24;
+}
+if (temp2 > 4) {
+  set(saw_fire);
+  score = 30;
+}
+if (temp2 > 5) {
+  score = 30;
+}
+if (temp2 > 6) {
+  set(card_seen);
+  seen7 = 1;
+}
+if (temp2 > 7) {
+  set(eli_seen);
+  set(murphy_with);
+  set(blanket_got);
+  set(eli_covered);
+  score = 43;
+}
+if (temp2 > 8) {
+  set(seen9);
+}
+if (temp2 > 9) {
+  set(seen10);
+  set(cop_talked);
+  score = 45;
+}
+if (temp2 > 10) {
+  set(seen11);
+  set(cans_found);
+  set(food_found);
+  set(cool_warned);
+  get("dog food");
+  score = 51;
+}
+if (temp2 > 11) {
+  set(seen12);
+  set(light_on);
+  set(broom_got);
+  set(locker_open);
+  set(drawer_open);
+  set(cup_open);
+  get("canned food");
+  get("chocolate");
+  get("spare batteries");
+  get("sealed water");
+  score = 65;
+}
+if (temp2 > 12) {
+  score = 65;
+}
+if (temp2 > 13) {
+  set(card_done);
+  set(ana_met);
+  set(ana_helped);
+  drop("spare batteries");
+  set(ch2_bottle_full);
+  score = 75;
+}
+if (temp2 > 14) {
+  set(murphy_drank);
+  set(whistle_known);
+  score = 83;
+}
+if (temp2 > 15) {
+  set(bridge_seen);
+  set(choc_given);
+  drop("chocolate");
+  score = 87;
+}
+if (temp2 > 16) {
+  set(murphy_through);
+  set(gate_open);
+  score = 95;
+}
+if (temp2 > 17) {
+  get("canvas");
+  get("hammer");
+  get("tin of tar");
+  get("boat hook");
+  get("oars");
+  set(box_open);
+  score = 100;
+}
+if (temp2 > 18) {
+  set(hull_patched);
+  set(hull_tarred);
+  drop("canvas");
+  drop("hammer");
+  drop("tin of tar");
+  score = 107;
+}
+if (temp2 > 19) {
+  set(wreck_passed);
+  set(boat_bailed);
+  score = 110;
+}
+if (temp2 > 20) {
+  drop("oars");
+  drop("boat hook");
+  drop("canned food");
+  drop("sealed water");
+  drop("chocolate");
+  drop("spare batteries");
+  score = 110;
+}
+if (temp2 > 21) {
+  set(day4_card);
+  drop("crackers");
+  set(murphy_hurt);
+  set(prints_seen);
+  set(paw_seen);
+  score = 114;
+}
+if (temp2 > 22) {
+  set(car_tried);
+  set(cars_ok);
+  score = 119;
+}
+if (temp2 > 23) {
+  set(amb_open);
+  set(log_read);
+  get("emergency blanket");
+  score = 125;
+}
+if (temp2 > 24) {
+  set(man_met);
+  set(man_warned);
+  set(man_water);
+  set(chalk_got);
+  set(pump_marked);
+  score = 133;
+}
+if (temp2 > 25) {
+  set(sign_read);
+  set(murphy_carried);
+  drop("emergency blanket");
+  score = 140;
+}
+if (temp2 > 26) {
+  drop("chalk");
+  score = 140;
+}
+if (temp2 > 27) {
+  set(day5_seen);
+  set(vale_met);
+  score = 142;
+}
+if (temp2 > 28) {
+  set(on_table);
+  set(paw_done);
+  set(kit_given);
+  set(bed_made);
+  reset(murphy_carried);
+  reset(murphy_hurt);
+  seen29 = 1;
+  score = 156;
+}
+if (temp2 > 29) {
+  set(bucket_got);
+  get("bucket");
+  set(pump_primed);
+  set(pumped_once);
+  bucket_w = 2;
+  bucket_at = 0;
+  seen30 = 1;
+  score = 163;
+}
+if (temp2 > 30) {
+  set(dogs_watered);
+  set(goats_watered);
+  set(goats_fed);
+  set(shy_calm);
+  drop("bucket");
+  bucket_w = 0;
+  chores_told = 1;
+  seen31 = 1;
+  score = 172;
+}
+if (temp2 > 31) {
+  set(bread_got);
+  get("bread");
+  set(mill_told);
+  get("mill key");
+  seen32 = 1;
+  score = 175;
+}
+if (temp2 > 32) {
+  score = 175;
+  set(murphy_with);
+  set(whistle_known);
+  reset(murphy_hurt);
+  reset(murphy_carried);
+  reset(pajamas_on);
+}
+if (temp2 > 33) {
+  set(ch5_card_seen);
+  set(listened);
+  set(ch5_sign_read);
+  score = 178;
+}
+if (temp2 > 34) {
+  set(seen35);
+  set(board_read);
+  set(ch5_gate_open);
+  score = 181;
+}
+if (temp2 > 35) {
+  set(seen36);
+  set(shed_open);
+  set(seeds_got);
+  get("seeds");
+  set(trowel_got);
+  get("trowel");
+  set(share_taken);
+  set(planted);
+  set(watered);
+  score = 195;
+}
+if (temp2 > 36) {
+  set(seen37);
+  set(crates_moved);
+  set(dug);
+  set(tin_open);
+  get("oats");
+  get("wooden cog");
+  get("note");
+  drop("trowel");
+  score = 207;
+}
+if (temp2 > 37) {
+  set(seen38);
+  set(plank_down);
+  score = 210;
+}
+if (temp2 > 38) {
+  score = 210;
+}
+if (temp2 > 39) {
+  set(mill_seen);
+  set(mill_open);
+  score = 212;
+}
+if (temp2 > 40) {
+  set(inside_seen);
+  set(notes_read);
+  get("mallet");
+  get("pot of grease");
+  set(cog_out);
+  set(cog_fitted);
+  drop(34);
+  set(brake_off);
+  score = 224;
+}
+if (temp2 > 41) {
+  race_seen = 1;
+  set(race_clear);
+  set(sluice_free);
+  drop("pot of grease");
+  set(wheel_turns);
+  score = 237;
+}
+if (temp2 > 42) {
+  house_seen = 1;
+  set(ch6_cup_open);
+  get("dog bowl");
+  get("photo");
+  set(photo_seen);
+  get("matches");
+  set(stove_lit);
+  set(oats_cooked);
+  drop(33);
+  set(ch6_bed_made);
+  set(message_read);
+  set(murphy_fed);
+  score = 252;
+}
+if (temp2 > 44) {
+  set(chosen);
+  reset(ending_b);
+  score = 255;
+}
+if (temp2 > 45) {
+  set(ending_b);
+}
 if (temp2 == 1) {
   new.room(2);
 }

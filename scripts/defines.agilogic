@@ -197,22 +197,189 @@
 #define murphy               o12   // the follower (logic 81)
 
 // --- chapter 0 (tools/gen_ch0.py) ---
-
+#define power_checked       f113  // tried something electric: nothing
+#define phone_tried         f114
+#define window_seen         f115
+#define saw_fire            f116  // the evening from the window
+#define bottle_full         f117
+#define heard_news          f118  // the emergency broadcast
+#define batt_in             f119  // the mouse's batteries are in the radio
+#define day1_seen           f120  // room 3's first text
+#define yoghurt_eaten       f121
+#define bed_seen            f122  // room 4's first text
+#define worried             f123  // the afternoon has begun
+#define music_heard         f124
+#define takeaway_sniffed    f125
+#define day_time            v120  // 0 morning, 1 afternoon, 2 evening
+#define wait_n              v121
+#define ov_t                v122  // cycles an opened door stays open
+#define ov_n                v123  // which one (room 3: 1 fridge 2 cupboard 3 drawer 4 water)
+#define zone_in             v124  // ego stands in the front door's zone (told once)
 
 // --- chapter 1 (tools/gen_ch1.py) ---
-
+#define card_seen           f130  // the day's title card has been shown
+#define eli_seen            f131  // Mitchell has been inside 3B
+#define knelt               f132  // he is on one knee (room 8)
+#define eli_covered         f133
+#define blanket_got         f134  // he holds Eli's blanket
+#define cop_talked          f135
+#define fight_warned        f136
+#define cans_found          f137  // Murphy has found the cans under the shelf
+#define food_found          f138  // ... and the dog food behind the pet shelf
+#define cool_warned         f139  // the coolers: Mitchell knows better now
+#define light_on            f140  // the flashlight is on in the staff room
+#define broom_got           f141
+#define locker_open         f142
+#define drawer_open         f143
+#define cup_open            f144
+#define seen9               f145  // first looks
+#define seen10              f146
+#define seen11              f147
+#define seen12              f148
+#define look_back           f149  // Murphy has looked back at Eli from the door
+#define call_n              v130  // times Murphy was called standing up
+#define seen7               v131
+#define stairs_n            v132
+#define cop_n               v133
+#define sniff_n             v134
+#define death_knife 10
+#define death_poison 11
 
 // --- chapter 2 (tools/gen_ch2.py) ---
-
+#define card_done           f150  // the DAY 3 card has been shown
+#define ana_met             f151
+#define ana_helped          f152  // she has the batteries: the tanker is open to you
+#define ch2_bottle_full         f153
+#define river_warned        f154
+#define murphy_drank        f155
+#define bridge_seen         f156  // the family at the cars, the shot
+#define bridge_warned       f157
+#define choc_given          f158
+#define murphy_through      f159  // he is beyond the gate
+#define gate_open           f160
+#define box_open            f161
+#define hull_patched        f162
+#define hull_tarred         f163
+#define stand_warned        f164
+#define wreck_passed        f165
+#define boat_bailed         f166
+#define murphy_sniff        f167  // 15: he has trotted off to the river steps
+#define gate_told           f168
+#define sniff_told          f169
+#define seen14              v140  // first looks (0/1)
+#define seen15              v141
+#define seen16              v142
+#define seen17              v143
+#define seen18              v144
+#define seen19              v145
+#define row_stage           v146  // the crossing: 0 .. 5
+#define wreck_t             v147
+#define ana_n               v148  // what Ana says next
+#define fam_n               v149
+#define death_river 20
+#define death_bridge 21
+#define death_drowned 22
 
 // --- chapter 3 (tools/gen_ch3.py) ---
-
+#define day4_card           f170  // the title card of day 4 has been shown
+#define prints_seen         f171
+#define paw_seen            f172
+#define flood_warned        f173
+#define car_tried           f174  // Murphy could not jump onto the car
+#define cars_ok             f175  // they have been over the cars once
+#define amb_open            f176
+#define log_read            f177
+#define pump_warned         f178
+#define man_met             f179
+#define man_warned          f180  // Mitchell told him about the pump (the jug is down)
+#define man_water           f181
+#define pump_marked         f182
+#define sign_read           f183
+#define chalk_got           f184
+#define seen23              v150  // first looks (0/1)
+#define seen24              v151
+#define seen25              v152
+#define seen26              v153
+#define kit_n               v154
+#define death_flood 30
+#define death_pump 31
 
 // --- chapter 4 (tools/gen_ch4.py) ---
-
+#define day5_seen           f185  // the title card and the first look
+#define vale_met            f186  // she has opened the door
+#define on_table            f187  // Murphy lies on the examination table
+#define paw_done            f188  // the thorn is out
+#define kit_given           f189  // half the first aid kit: the paw is dressed
+#define bed_made            f190  // Murphy sleeps on Mitchell's jacket
+#define bucket_got          f191
+#define pump_primed         f192
+#define pumped_once         f193  // the first full bucket
+#define dogs_watered        f194
+#define goats_watered       f195
+#define goats_fed           f196
+#define shy_calm            f197  // the grey dog trusts him
+#define bread_got           f198
+#define mill_told           f199  // Vale has told about Alder Mill: the key lies on the table
+#define bucket_w            v160  // 0 empty, 1 barrel water, 2 clean water
+#define bucket_at           v161  // 1: it stands under the spout
+#define barrel_warn         v162
+#define seen29              v163
+#define seen30              v164
+#define seen31              v165
+#define seen32              v166
+#define shy_n               v167  // how long he has sat with the grey dog
+#define chores_told         v168  // 1: Vale has called him in (all the work done)
+#define pump_tried          v169
+#define death_barrel 40
 
 // --- chapter 5 (tools/gen_ch5.py) ---
-
+#define ch5_card_seen           f200  // the day's title card has been shown
+#define listened            f201
+#define ch5_sign_read           f202
+#define board_read          f203
+#define ch5_gate_open           f204
+#define shed_open           f205
+#define seeds_got           f206
+#define trowel_got          f207
+#define share_taken         f208
+#define planted             f209
+#define watered             f210
+#define crates_moved        f211
+#define dug                 f212
+#define tin_open            f213
+#define plank_down          f214
+#define waved               f215
+#define seen35              f216  // first looks
+#define seen36              f217
+#define seen37              f218
+#define seen38              f219
+#define car_n               v170  // how often the car has been searched
+#define crossed_n           v171  // times over the plank
 
 // --- chapter 6 (tools/gen_ch6.py) ---
-
+#define mill_seen           f220  // the card, the arrival, Murphy ran ahead
+#define mill_open           f221  // the mill's door unlocked
+#define notes_read          f222
+#define cog_out             f223  // the broken cog knocked out of the pit wheel
+#define cog_fitted          f224  // the wooden cog from the allotments is in
+#define brake_off           f225
+#define race_clear          f226  // the branches are out of the race
+#define sluice_free         f227  // the sluice screw greased
+#define wheel_turns         f228  // the heart of it
+#define ch6_river_warned        f229
+#define ch6_cup_open            f230  // the cupboard: the photograph fell out
+#define photo_seen          f231
+#define stove_lit           f232
+#define oats_cooked         f233
+#define ch6_bed_made            f234
+#define murphy_fed          f235
+#define message_read        f236
+#define ending_b            f237  // A Seat at the Table (else A Place Called Home)
+#define chosen              f238
+#define inside_seen         f239
+#define race_seen           v180
+#define house_seen          v181
+#define brake_tried         v182
+#define door_told           v183
+#define turn_n              v184
+#define ch6_death_river 60

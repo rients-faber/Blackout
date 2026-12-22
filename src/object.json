@@ -4,6 +4,170 @@
     {
       "name": "?",
       "startingRoomNumber": 0
+    },
+    {
+      "name": "backpack",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "water bottle",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "crackers",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "flashlight",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "phone",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "first aid kit",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "radio",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "mouse batteries",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "?",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "canned food",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "dog food",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "chocolate",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "spare batteries",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "sealed water",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "broom",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "canvas",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "hammer",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "tin of tar",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "boat hook",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "oars",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "?",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "emergency blanket",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "chalk",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "?",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "?",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "?",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "mill key",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "bread",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "bucket",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "?",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "?",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "seeds",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "oats",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "wooden cog",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "note",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "trowel",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "photo",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "dog bowl",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "mallet",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "pot of grease",
+      "startingRoomNumber": 0
+    },
+    {
+      "name": "matches",
+      "startingRoomNumber": 0
     }
   ]
 }
