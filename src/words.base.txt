@@ -1,4 +1,4 @@
-0: a all an another at for from i in inside into is it me now of off out some that the these this those through to under up will with you my on onto around pink fat ripe purple big little old box nicely politely kindly about peace his her mini tiny together both and house double outside business golden
+0: a all an another at for from i in inside into is it me now of off out some that the these this those through to under up will with you my on onto around pink fat ripe purple big little old box nicely politely kindly about peace his her mini tiny together both and double outside business golden
 1: anyword
 2: quit
 3: restart
@@ -26,7 +26,7 @@
 28: display screen monitor readout
 30: window porthole
 34: lamp light lights beacon
-40: talk speak ask call
+40: talk speak ask call tell
 42: search find
 38: room quarters
 43: floor ground deck platform
@@ -158,9 +158,8 @@
 317: leave
 318: grabbarium fuzzbol
 319: stranger
-320: crane claw
+320: claw
 321: market stall stalls fruit
-323: tell
 324: where
 326: shed hut workshop huts
 327: junk scrap mop mops bucket buckets tyre tyres tire duck ducks magazine magazines
@@ -352,7 +351,7 @@
 557: lily lilypad lilypads leaf leaves waterlily
 558: mud muck bank
 559: raft
-560: pole branch staff oar rod stake cane bamboo twig pike
+560: pole branch staff rod stake cane bamboo twig pike
 561: spawn frogspawn eggs egg tadpoles babies
 562: sandwich sarnie
 563: snapper
@@ -439,3 +438,4 @@
 644: floating islet
 650: whistle
 9999: rol
+950: house

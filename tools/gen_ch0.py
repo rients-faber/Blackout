@@ -1327,7 +1327,7 @@ def logic5():
 """ + pr("Left where they stopped, some with the doors open. A fortune in cars, and "
          "not one of them going anywhere.", "      ") + "    }\n")
     r += said_if(star(["look people", "look man", "look crowd", "talk people", "shout",
-                       "shout rol", "talk rol", "hello"]),
+                       "shout rol", "hello"]),
                  """    if (day_time == 2) {
 """ + pr("One figure, running, keeping close to the wall. You don't call out. You "
          "notice that you don't.", "      ") + """    }

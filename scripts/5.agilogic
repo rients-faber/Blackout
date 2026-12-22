@@ -165,7 +165,6 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("talk", "people") ||
        said("shout") ||
        said("shout", "rol") ||
-       said("talk", "rol") ||
        said("hello"))) {
     if (day_time == 2) {
       print("One figure, running, keeping close to the wall. You don't call out. You "

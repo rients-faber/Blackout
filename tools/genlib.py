@@ -208,6 +208,7 @@ def closeup_in(pic, views=(), sounds=()):
   set(murphy_hidden);
   clear.lines(22, 24, 0);
   show.pic();
+  accept.input();
   cut_step = 0;
   wait_timer = 0;
 """

@@ -33,6 +33,7 @@ if (new_room) {
   set(murphy_hidden);
   clear.lines(22, 24, 0);
   show.pic();
+  accept.input();
   cut_step = 0;
   wait_timer = 0;
   animate.obj(boat);

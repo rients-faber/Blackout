@@ -195,8 +195,7 @@ if (!disable_game_functions) {
     restart.game();
   }
 
-  if ((controller(menu_help) ||
-       said("help"))) {
+  if (controller(menu_help)) {
     call(92);
   }
 

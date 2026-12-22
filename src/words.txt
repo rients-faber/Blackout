@@ -1,4 +1,4 @@
-0: a all an another at for from i in inside into is it me now of off out some that the these this those through to under up will with you my on onto around pink fat ripe purple big little old box nicely politely kindly about peace his her mini tiny together both and house double outside business golden first front while face print let spare canned him over good only hard north upstream rear dead emergency silver flooded abandoned freight chalked bad rain softly gently slowly quietly them here there again more private grey gray question watering dried wooden storage two choose carefully further bit broken new enamel rusty dry last its own small large full hot cold warm dirty
+0: a all an another at for from i in inside into is it me now of off out some that the these this those through to under up will with you my on onto around pink fat ripe purple big little old box nicely politely kindly about peace his her mini tiny together both and double outside business golden first front while face print let spare canned him over good only hard north upstream rear dead emergency silver flooded abandoned freight chalked bad rain softly gently slowly quietly them here there again more private grey gray question watering dried wooden storage two choose carefully further bit broken new enamel rusty dry last its own small large full hot cold warm dirty
 1: anyword
 2: quit
 3: restart
@@ -28,7 +28,7 @@
 32: broom
 34: lamp light lights beacon strip pendant
 38: room quarters
-40: talk speak ask call
+40: talk speak ask call tell
 41: computer pc
 42: search find
 43: floor ground deck platform concrete asphalt
@@ -139,9 +139,8 @@
 317: leave
 318: grabbarium fuzzbol
 319: stranger
-320: crane claw
+320: claw
 321: market stall stalls fruit
-323: tell
 324: where
 326: shed hut workshop huts boathouse
 327: junk scrap mop mops bucket buckets tyre tyres tire duck ducks magazine magazines pail
@@ -331,7 +330,7 @@
 557: lily lilypad lilypads leaf leaves waterlily
 558: mud muck bank
 559: raft
-560: pole branch staff oar rod stake cane bamboo twig pike poles
+560: pole branch staff rod stake cane bamboo twig pike poles
 561: spawn frogspawn eggs egg tadpoles babies
 562: sandwich sarnie
 563: snapper
@@ -504,14 +503,14 @@
 753: canvas sailcloth cloth
 754: tar pitch varnish
 755: tacks nails nail tack
-756: oars
+756: oars oar
 757: toolbox
 758: seal smear caulk waterproof spread apply daub
 759: row
 760: bail scoop
 761: teach train
 762: share
-763: cranes
+763: cranes crane
 764: warehouse
 765: valve
 766: rails
@@ -652,6 +651,7 @@
 935: flour
 936: ivy
 939: chute hopper
+950: house
 1000: sp
 1001: tp
 1002: pos position

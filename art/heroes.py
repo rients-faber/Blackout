@@ -796,39 +796,39 @@ TROT = [
     [(0, 1, 1), (5, 4, 0), (1, -1, 0), (4, 6, 1)],
 ]
 
-_MF = [
-    ".k...k.",
-    "knk.knk",
-    "knnnnnk",
-    "knknknk",
-    "knnnnnk",
-    ".knknk.",
-    ".knnnk.",
-    "krrrrrk",
-    "kKnrnKk",
+_MF = [                    # 9 wide: ears, eyes, nose, beard, bandana
+    ".k.....k.",
+    "knk...knk",
+    "knnkkknnk",
+    ".knnnnnk.",
+    ".knknknk.",
+    ".kKnknKk.",
+    "..knrnk..",
+    ".krrrrrk.",
+    ".kKnrnKk.",
 ]
 M_FRONT = [                # walking towards us: complete, with outline
-    _MF + [".knknk.", ".knknk."],
-    _MF + [".knkkk.", ".knk..."],
-    _MF + [".knknk.", ".knknk."],
-    _MF + [".kkknk.", "...knk."],
+    _MF + ["..knknk..", "..knknk.."],
+    _MF + ["..knkkk..", "..knk...."],
+    _MF + ["..knknk..", "..knknk.."],
+    _MF + ["..kkknk..", "....knk.."],
 ]
-_MB = [
-    ".k...k.",
-    "knk.knk",
-    "knnnnnk",
-    "knnKnnk",
-    "krrKrrk",
-    "kKKKKKk",
-    "kKKKKKk",
-    "kKKnKKk",
-    ".knknk.",
+_MB = [                    # ears, collar, black back, the tail up
+    ".k.....k.",
+    "knk...knk",
+    "knnkkknnk",
+    ".knnnnnk.",
+    "..krnrk..",
+    ".kKKnKKk.",
+    "kKKknkKKk",
+    "kKKknkKKk",
+    ".knKKKnk.",
 ]
 M_BACK = [                 # walking away: rump, tail up
-    _MB + [".knknk.", ".knknk."],
-    _MB + [".knkkk.", ".knk..."],
-    _MB + [".knknk.", ".knknk."],
-    _MB + [".kkknk.", "...knk."],
+    _MB + ["..knknk..", "..knknk.."],
+    _MB + ["..knkkk..", "..knk...."],
+    _MB + ["..knknk..", "..knknk.."],
+    _MB + ["..kkknk..", "....knk.."],
 ]
 
 

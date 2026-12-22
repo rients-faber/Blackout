@@ -7,8 +7,9 @@ export SDL_AUDIODRIVER=dummy DISPLAY=:${XDISP:-99}
 Xvfb :${XDISP:-99} -screen 0 1024x768x24 >/dev/null 2>&1 &
 XPID=$!
 sleep 1
+SAVES=${SAVES:-/tmp/scummvm-saves-${XDISP:-99}}; mkdir -p "$SAVES"
 /usr/games/scummvm --gfx-mode=opengl --no-fullscreen --window-size=640,400 \
-  --path="$GAME" --auto-detect >/tmp/scummvm-run-${XDISP:-99}.log 2>&1 &
+  --savepath="$SAVES" --path="$GAME" --auto-detect >/tmp/scummvm-run-${XDISP:-99}.log 2>&1 &
 SPID=$!
 WIN=""
 for i in $(seq 1 30); do
