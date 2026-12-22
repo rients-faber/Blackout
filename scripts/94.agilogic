@@ -1,0 +1,83 @@
+// ****************************************************************************
+//
+// Logic 94: Death handler
+// This logic is run when the player dies.
+// The death message displayed depends on the value of death_type; it
+// appears beside a little R.I.P. picture (view 85, object o15).
+//
+// ****************************************************************************
+
+#include "defines.agilogic"
+
+if (death_type != 255) {   // if death_type = 255, the death message has
+                           // already been displayed
+  accept.input();
+  cancel.line();
+  program.control();
+  clear.lines(23, 24, 0);
+  thankyou_timer = 12;
+
+  // the little R.I.P. picture beside the message (o15 is free by now)
+  load.view(85);
+  animate.obj(o15);
+  set.view(o15, 85);
+  set.loop(o15, 0);
+  set.cel(o15, 0);
+  stop.cycling(o15);
+  ignore.objs(o15);
+  ignore.blocks(o15);
+  ignore.horizon(o15);
+  set.priority(o15, 15);
+  position(o15, 6, 66);
+  draw(o15);
+
+
+  death_type = 255;  // shown: don't show the message again
+}
+
+thankyou_timer--;
+
+if (thankyou_timer == 1) {
+  print.at("Thank you for playing Blackout. Restore, restart or "
+           "quit: your choice.", 3, 12, 27);
+}
+
+if (controller(key_activiate_menu)) {
+  menu.input();
+}
+
+if ((controller(menu_help) ||
+     said("help"))) {
+  call(92);
+}
+
+if ((controller(menu_restore) ||
+     said("restore", "game") ||
+     said("restore"))) {
+  restore.game();
+}
+
+if ((controller(menu_restart) ||
+     said("restart", "game") ||
+     said("restart"))) {
+  restart.game();
+}
+
+if ((controller(menu_inventory) ||
+     said("inventory"))) {
+  status();
+}
+
+if ((controller(menu_quit) ||
+     said("quit"))) {
+  stop.sound();
+  quit(0);
+}
+
+if (input_recieved &&
+    !input_parsed) {
+  print.at("You are dead! You can only restore, restart, quit the game"
+        " or view your inventory.", 3, 12, 27);
+}
+
+return();

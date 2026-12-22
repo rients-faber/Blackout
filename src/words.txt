@@ -1,0 +1,441 @@
+0: a all an another at for from i in inside into is it me now of off out some that the these this those through to under up will with you my on onto around pink fat ripe purple big little old box nicely politely kindly about peace his her mini tiny together both and house double outside business golden
+1: anyword
+2: quit
+3: restart
+4: restore
+5: save
+6: game
+7: pause
+8: help
+9: slow
+10: normal
+11: fast
+12: fastest
+13: speed
+14: y yes
+15: n no
+18: clock
+19: inv inventory
+20: examine look check inspect l
+21: get take grab pick catch steal
+22: use
+23: open
+24: close shut lock
+25: push press hit
+26: pull yank
+28: display screen monitor readout
+30: window porthole
+32: broom
+34: lamp light lights beacon
+38: room quarters
+40: talk speak ask call
+41: computer pc
+42: search find
+43: floor ground deck platform
+44: wall walls
+45: exit door doorway doors
+46: mitchell self myself mitch
+51: sit
+52: stand
+53: smell sniff
+58: poster picture photo photograph
+61: chair seat stool stools
+64: plant
+67: basket trash bin
+68: shelf shelves table
+72: rug carpet mat doormat
+73: cup mug
+74: put insert pour stick attach place jam plug
+77: read
+94: sign signs
+97: clean wipe scrub polish descale wash do
+101: ladder stairs hatch ramp gangway steps
+102: climb descend ascend
+103: go walk move
+116: eat
+123: warp
+136: panel console dashboard controls cover
+146: ship spaceship starship rocket keepers rust
+151: trees tree trunk
+152: wait stay
+158: bushes bush undergrowth hedge
+159: listen
+160: sky
+163: moon moons
+178: give offer serve
+181: can soda cola glurpo
+183: town city village
+185: flat flats building apartment
+189: monkey ape plum
+191: buy purchase
+196: money buckaroos cash credits credit
+197: enter board
+198: follow come
+204: drink sip drinks
+210: droid robot android bot
+221: fix repair mend replace change
+237: machine machines
+250: coffee espresso latte cappuccino
+251: murgle owner shopkeeper alien man
+252: pump fuel petrol gas hose nozzle
+253: shop store diner kiosk cafe dome bar xnorbar pub
+254: till register
+255: space stars star
+256: planet planets
+257: job work
+258: hull
+259: bug tracker device transmitter
+260: hello hi
+261: pay
+262: fill refuel tank
+263: fuse fuses fusebox
+264: ring ringpull tab rings
+265: fridge refrigerator icebox
+266: pickles pickle jar vinegar gherkins gherkin
+267: please
+268: say
+269: dishes dish plates plate cups washing
+270: make brew
+271: antenna
+272: beneath
+274: hint hints clue think
+275: earth world
+276: grass meadow field
+277: camera cameras footage recording recordings video images tape cctv
+278: car cars vehicle
+279: play watch replay
+280: park parking lot
+281: mailbox mailboxes mail letterbox letterboxes postbox
+282: bag bags rubbish garbage
+283: bottle bottles
+284: cap hat
+285: ticket fine fines
+286: desk
+287: bed
+288: wardrobe closet
+289: kitchen bedroom living
+290: name names
+291: ploxx spaceport
+292: banana bananas bowl
+293: shirt shirts
+294: van acadiane citroen
+295: shit fuck fucking fucker damn dammit crap bastard bitch piss pissed arse ass asshole wanker bollocks bugger idiot moron stupid dumb sucks suck jerk hell bloody kut klote lul eikel sukkel kak verdomme godverdomme tering
+296: drive
+297: paper note notes sticker notice
+300: gorp
+301: chip registration
+302: smelter furnace oven fire
+303: coat hood cloak jacket disguise
+304: vex hunter malloc
+305: barman bartender barkeeper waiter
+306: rients writer author
+307: grabbz vendo
+308: wear dress
+309: remove unplug extract
+311: order send
+313: empty clear tidy
+314: glass sour cocktail supernova
+315: trade swap deal exchange
+317: leave
+318: grabbarium fuzzbol
+319: stranger
+320: crane claw
+321: market stall stalls fruit
+323: tell
+324: where
+326: shed hut workshop huts
+327: junk scrap mop mops bucket buckets tyre tyres tire duck ducks magazine magazines
+328: skwee vendor seller merchant mama orange goggles
+329: cage cages
+330: blip
+331: beast animal rat rats bugs insects
+332: neck longneck giraffe
+333: snail shell
+334: lizard
+335: monk jedi knight
+336: patrons guests customers crowd
+337: bus coach
+338: tourist tourists
+339: sabotage wreck
+340: button buttons
+341: switch turn
+344: gate fence laser
+345: guard guards sentry
+346: hook
+347: lift elevator
+348: keycard card key pass
+349: slot reader
+350: uniform overall overalls clothes
+351: locker lockers
+352: vent grille duct
+353: kibble food feed snack
+354: keeper chief snork
+355: crate crates cart trolley
+356: lid unscrew twist
+359: nibbles
+360: creature creatures prisoners collection
+361: wake
+400: church steeple spire spires tower towers
+401: windmill mill
+402: eyes eye
+403: street streets
+404: hall hallway corridor
+405: canyon cliff cliffs rock rocks boulder boulders
+406: wrench spanner
+407: cables cable wires wire
+408: highway traffic
+410: ball sphere bubble
+411: plaza square
+412: jukebox music song
+413: arrowhead
+414: canopy cockpit
+415: engine engines pods pod exhaust nozzles
+416: pools pool puddle puddles
+417: mountain mountains
+418: path road trail
+419: searchlight searchlights
+420: tunnel
+421: track tracks
+422: conveyor belt
+423: bench benches
+424: label labels
+425: boxes
+426: counter
+427: sink
+428: fog mist
+429: flowers flower
+430: rope
+431: smoke steam
+432: crystals crystal
+433: walkway walkways tiers tier
+434: booth
+435: tendrils tentacles tentacle
+436: sand dust
+439: legs leg
+440: straw
+442: dartboard darts dart
+443: sofa couch settee
+444: rivets rivet ceiling
+445: marks tally scratches
+446: kitten
+447: juggle juggling
+448: lounge
+449: pipe pipes
+450: red
+451: yellow
+452: blue
+453: green
+454: white
+455: connect join splice link combine cross hotwire short touch bridge
+456: headset earpiece earphone headphones headphone earplug
+457: postbot postbots courier couriers postman postmen
+458: murphy murph dog terrier mutt
+459: parcel parcels package packages packet
+460: letter letters envelope envelopes post
+461: postcard postcards
+462: tag badge id nametag
+463: pry prise lever force
+464: tool multitool frother crowbar gadget dripomatic tools crowbars
+465: pigeonhole pigeonholes rack racks cubbyhole cubbyholes
+466: sack sacks heap heaps pile piles stack stacks
+467: snorbax
+468: blistervale
+469: gibbonia
+470: railing rail railings handrail
+471: pillar pillars column columns
+472: stripes stripe hazard
+473: signal distress sos
+474: radio
+475: airlock
+476: cabinet cabinets cupboard cupboards
+477: freighter
+478: bumper bumpers
+479: squeeze slip crawl
+480: gap crack
+481: kick
+482: tube
+483: logo emblem band
+484: postal gps
+485: colour colours color colors
+486: hair
+487: supervisor boss foreman
+488: charger charging alcove alcoves charge station stations
+489: chart map route course
+490: reboot boot boots
+491: sorter sorting
+492: port socket
+493: baby
+494: pouch strap
+495: guide guidebook plaque
+496: meteorite meteor meteorites bean pebble stone lump
+497: relay breaker
+498: hole holes
+499: shutter shutters
+500: hammer hammers pliers pegboard
+501: bulkhead bulkheads frame frames
+502: control
+503: down downstairs upstairs
+504: extinguisher
+505: spray squirt foam blast freeze extinguish
+506: glurb glurbs octopus squid squids monster monsters
+507: manual book instructions handbook leaflet
+508: airbag airbags cushion cushions
+509: retro retros thruster thrusters brake brakes
+510: launch fly takeoff
+511: fold
+512: pidge
+513: altimeter altitude gauge meter dial
+514: nebula bruise cloud clouds
+515: wind breeze
+516: land landing
+517: asteroid asteroids
+518: inflate
+519: dune dunes desert
+520: break smash
+521: start ignite
+522: helmet helmets visor hud
+523: scanner sensor
+524: foot feet footplate
+525: intake intakes inlet inlets
+526: command commander captain
+527: helm wheel pilot steering steer driver
+528: gun guns blaster blasters weapon weapons cannon cannons turret
+529: nav navigation navigator
+530: shield shields
+531: shoot
+532: sandgulp gulp jaws teeth maw
+533: scarlax scarlaxian scarlaxians aliens
+534: cave caves cavern grotto
+535: bone bones
+536: storm sandstorm
+537: arrow
+538: swirl swirls whirl drain quicksand
+539: raise activate
+540: dig
+541: footprints
+542: thunder scarlet
+543: lower
+544: squiggles squiggle glyphs writing
+545: translate translation
+546: hand hands
+547: frog frogs toad toads blistervaler blistervalers villagers villager
+548: reeds reed bulrush bulrushes rushes
+549: swamp marsh bog
+550: granny ribbet grandma grandmother elder eldest banya nana gran
+551: pad jetty pier
+552: deliver delivery
+553: blowpipe blowpipes
+554: shout yell
+555: sun
+556: water pond
+557: lily lilypad lilypads leaf leaves waterlily
+558: mud muck bank
+559: raft
+560: pole branch staff oar rod stake cane bamboo twig pike
+561: spawn frogspawn eggs egg tadpoles babies
+562: sandwich sarnie
+563: snapper
+564: skeevo brinks poacher
+565: boat houseboat
+566: chain
+567: plopp plopps papa parents
+568: paint paints painting
+569: nest nursery hatchery cradle
+570: carry
+571: jump leap pounce
+572: net
+573: thank thanks
+574: camp island
+575: pot pots tins
+576: plank planks boardwalk gangplank
+577: wade swim
+578: return
+579: sail
+580: distract lure decoy
+581: kill attack
+582: pet stroke pat
+583: krill inspector officer glimmorian glimmorians customs official
+584: stamp stamps postage
+585: papers licence license form forms document documents permit
+586: patch scratch scrape
+587: barrier boom
+588: hangar dock bay
+589: gossip trader ears gossiper fez
+590: bouncer doorman
+591: auction auctions sale
+592: mango
+593: gloat collector maximilian
+594: auctioneer
+595: catalogue catalog brochure
+596: bid bidding paddle
+597: stage
+598: curtains curtain velvet
+599: bidders audience
+600: law article rule
+601: hack
+602: yacht
+603: fleet navy warships
+604: wallet
+605: sell
+606: chandelier chandeliers
+607: seven lots
+608: globe
+609: gallery shoppers
+610: balcony balconies
+611: holo price
+612: trap traps snare
+613: bait
+614: sunfruit sunfruits
+615: nopefruit nopefruits lantern lanterns
+616: tide tides
+617: lake lakes
+618: sandbank sandbar
+619: cousins cousin kids kid children child
+620: pip
+621: beach shore coast lagoon sea ocean
+622: palm palms coconut coconuts
+623: gibbonian gibbonians people family
+624: hug cuddle kiss
+625: goodbye bye farewell
+626: grove forest woods wood jungle
+627: fern ferns mushroom mushrooms
+628: fish fishes
+629: stop
+630: sender
+631: knock knocks rap bang
+632: peephole spyhole eyehole
+633: stitching stitches embroidery
+634: lollipop lollipops
+635: fuzz fluff
+636: hold hoist boost
+637: stink stinks
+638: waterfall waterfalls falls
+639: arch archway
+640: jellyfish jelly
+641: parasol sunshade umbrella
+642: lounger deckchair sunbed
+643: spiral fiddlehead curl curls
+644: floating islet
+650: whistle
+1000: sp
+1001: tp
+1002: pos position
+1003: object
+1004: flag
+1005: mem
+1006: pri priority
+1007: var
+1010: reset
+1011: set
+1012: show
+1013: trace
+1014: debug
+1015: rm
+1016: drop throw toss chuck
+1017: gimme
+1018: release free unlock
+1019: hide
+1020: coords
+1021: dance
+1022: sleep snooze
+9999: rol

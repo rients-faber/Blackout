@@ -1,0 +1,9 @@
+{
+  "maxAnimatedObjects": 16,
+  "objects": [
+    {
+      "name": "?",
+      "startingRoomNumber": 0
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+// ****************************************************************************
+//
+// Logic 81: Murphy goes along with Mitchell. Called by every walking room
+// right after its new_room block (genlib.room does it). Murphy (o12, view
+// 74: four loops, the interpreter turns him) follows with follow.ego and
+// only moves his legs when he moves. He is only there once murphy_with is
+// set (day 2), and not while murphy_carried (the sling: ego is view 2). A
+// room without Murphy sets murphy_hidden in its new_room block; a cut scene
+// sets follow_off, moves him itself and gives him back with
+// reset(follow_off); set(murphy_done).
+//
+// ****************************************************************************
+#include "defines.agilogic"
+if (new_room) {
+  load.view(74);
+  get.posn(ego, tx, ty);
+  f_px = tx;
+  if (tx > 80) {
+    f_px -= 12;
+  }
+  else {
+    f_px += 12;
+  }
+  animate.obj(murphy);
+  set.view(murphy, 74);
+  set.loop(murphy, 2);
+  ignore.objs(murphy);
+  position.v(murphy, f_px, ty);
+  if (!murphy_with) {
+    set(murphy_hidden);
+  }
+  if (murphy_carried) {
+    set(murphy_hidden);
+  }
+  if (!murphy_hidden) {
+    draw(murphy);
+  }
+  stop.cycling(murphy);
+  set(murphy_done);
+  f_lastx = f_px;
+  f_lasty = ty;
+}
+if (!follow_off && !murphy_hidden) {
+  if (isset(murphy_done)) {
+    stop.cycling(murphy);
+  }
+  distance(murphy, ego, f_dist);
+  if (f_dist > 18 && isset(murphy_done)) {
+    reset(murphy_done);
+    follow.ego(murphy, 12, murphy_done);
+  }
+  get.posn(murphy, f_nowx, f_nowy);
+  if (f_nowx == f_lastx && f_nowy == f_lasty) {
+    stop.cycling(murphy);
+  }
+  else {
+    start.cycling(murphy);
+  }
+  f_lastx = f_nowx;
+  f_lasty = f_nowy;
+}
+return();

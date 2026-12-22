@@ -1,0 +1,16 @@
+BLACKOUT
+The grid never came back.
+Met Mitchell en Murphy
+Versie @VERSION@
+
+Zo speel je het:
+1. Installeer ScummVM (gratis): https://www.scummvm.org
+2. Pak deze zip uit.
+3. Start ScummVM, klik "Add Game..." en kies de map BLACKOUT.
+4. Klik "Start".
+
+Tips: typ HINT (of THINK) als je vastzit. Bewaar vaak (F5).
+Voor de muziek met drie stemmen kies je in ScummVM bij
+"Game Options" -> "Audio" -> Music device: "IBM PCjr".
+
+(c) 2026 Rients. Alle rechten voorbehouden.
