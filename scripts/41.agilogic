@@ -240,7 +240,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("look", "helm") ||
        said("look", "cog") ||
        said("look", "axle") ||
-       said("look", "lantern"))) {
+       said("look", "cage", "cog") ||
+       said("look", "cage"))) {
     if (wheel_turns) {
       print("Wood on wood, turning. The new cog comes round with the others; you can't "
         "tell which it is any more. That seems right.");
@@ -479,7 +480,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("look", "window"))) {
     print("A small window, the evening going red and green in it.");
   }
-  if ((said("look", "lamp"))) {
+  if ((said("look", "lamp") ||
+       said("look", "lantern"))) {
     print("A lantern on a hook. No oil. Day seven: you no longer even reach for the "
         "switch.");
   }
@@ -494,9 +496,15 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("use", "grease") ||
        said("grease", "cog") ||
        said("grease", "axle") ||
-       said("put", "grease"))) {
+       said("put", "grease") ||
+       said("grease", "sluice") ||
+       said("grease", "crank"))) {
     print("The notes say what wants grease: the sluice screw, out at the race. Wooden "
         "teeth run dry.");
+  }
+  if (murphy_with && (said("talk", "murphy") ||
+       said("talk", "murphy", "rol"))) {
+    print("Murphy sneezes: flour. He has nothing to add.");
   }
   if ((said("climb") ||
        said("climb", "ladder") ||

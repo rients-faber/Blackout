@@ -250,6 +250,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         "the miller's house; a path goes right, round to the mill race.");
     }
   }
+  if (murphy_with && (said("talk", "murphy") ||
+       said("talk", "murphy", "rol"))) {
+    print("Murphy tilts his head. He's a good listener. He has to be.");
+  }
   if ((said("look", "helm") ||
        said("look", "water", "helm") ||
        said("turn", "helm") ||
@@ -297,16 +301,15 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("A dirt path: to the mill door, to the house door, and off to the right along"
         " the mill race.");
   }
-  if ((said("look", "chimney") ||
-       said("look", "smoke"))) {
-    print("The chimney of the miller's house. Cold.");
-  }
   if ((said("look", "ivy"))) {
     print("Ivy. Nobody has told it the house is empty; it would not care.");
   }
   if ((said("look", "sky") ||
-       said("look", "sun"))) {
-    print("The sun is down in the trees. An hour of light, perhaps.");
+       said("look", "sun") ||
+       said("look", "chimney") ||
+       said("look", "smoke"))) {
+    print("The sun is down in the trees: an hour of light, perhaps. The chimney of the "
+        "miller's house is cold.");
   }
   if ((said("look", "hatch"))) {
     print("A loading door upstairs, and a beam with a hook to hoist sacks. Nothing on "
@@ -323,6 +326,21 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     else {
       print("The mill door has a padlock, newer than anything else here. The house door, "
         "the green one, has only a latch.");
+    }
+  }
+  if (tx < 39 && ty < 140 && (said("look"))) {
+    print("The miller's house: whitewash, a red roof, a green door on the latch. "
+        "Somebody shut the windows properly before leaving.");
+  }
+  if (tx < 39 && ty < 140 && (said("open", "door") ||
+       said("enter") ||
+       said("open"))) {
+    if (wheel_turns) {
+      new.room(43);
+    }
+    else {
+      print("The miller's house. The door isn't even locked. But there is an hour of "
+        "light left, and the mill is what you came for: first the wheel.");
     }
   }
   temp = 0;

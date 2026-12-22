@@ -179,6 +179,8 @@ if (cut_step == 0 && ty > 157) {
     }
   }
   else {
+    erase(ego);
+    stop.motion(murphy);
     death_type = ch6_death_river;
   }
 }
@@ -321,7 +323,7 @@ if (cut_step == 50 && wait_timer == 0) {
   cut_step = 51;
 }
 if (cut_step == 51 && wait_timer == 0) {
-  print.at("You put both hands on the crank. A hand's width, the notes said. Gently.", 17, 2, 36);
+  print.at("You put both hands on the crank. A hand's width, the notes said. Gently.", 16, 2, 36);
   wait_timer = 3;
   cut_step = 52;
 }
@@ -373,7 +375,7 @@ if (cut_step == 57 && wait_timer == 0) {
   cut_step = 58;
 }
 if (cut_step == 58 && wait_timer == 0) {
-  print.at("Water in the buckets. The wooden wheel creaks.", 17, 2, 36);
+  print.at("Water in the buckets. The wooden wheel creaks.", 16, 2, 36);
   wait_timer = 4;
   cut_step = 59;
 }
@@ -451,7 +453,7 @@ if (cut_step == 70 && wait_timer == 0) {
   cut_step = 71;
 }
 if (cut_step == 71 && wait_timer == 0) {
-  print.at("Slowly, it begins to turn.", 17, 2, 36);
+  print.at("Slowly, it begins to turn.", 16, 2, 36);
   anim_speed = 3;
   cycle.time(wheel, anim_speed);
   sound(51, sound_done);
@@ -474,14 +476,14 @@ if (cut_step == 72 && wait_timer == 0) {
 if (cut_step == 73 && wait_timer == 0) {
   print.at("All week you have watched things stop. Lights, taps, engines, phones, a "
         "city. This evening, with a wooden tooth and a pot of grease, you made one "
-        "thing go.", 17, 2, 36);
+        "thing go.", 14, 2, 36);
   set(wheel_turns);
   score += 8;
   wait_timer = 20;
   cut_step = 74;
 }
 if (cut_step == 74 && wait_timer == 0) {
-  print.at("Murphy barks at the wheel until he is sure it has understood.", 17, 2, 36);
+  print.at("Murphy barks at the wheel until he is sure it has understood.", 16, 2, 36);
   if (murphy_with) {
     release.loop(murphy);
     set.view(murphy, 74);
@@ -774,6 +776,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("pull", "helm"))) {
     print("You set your shoulder to a spoke. The wheel weighs what a small car weighs "
         "and has the same opinion of being pushed. Water turns it, or nothing does.");
+  }
+  if (murphy_with && (said("talk", "murphy") ||
+       said("talk", "murphy", "rol"))) {
+    print("Murphy looks at you, then at the wheel. He's waiting for the good part.");
   }
   if ((said("hint") ||
        said("help") ||

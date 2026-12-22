@@ -217,13 +217,24 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         "moon's phases ringed in pencil. Somebody's whole quiet system.");
     }
   }
+  if ((!shed_open || tx > 90) && (said("look", "beans"))) {
+    print("Bean poles, the vines dry and rattling. Every pod has been picked.");
+  }
+  temp = 0;
   if ((said("get", "seeds") ||
        said("get", "tin") ||
        said("search", "tin") ||
        said("open", "tin") ||
        said("look", "seeds") ||
        said("look", "tin") ||
-       said("get", "pot"))) {
+       said("get", "pot") ||
+       said("get", "seeds", "seeds"))) {
+    temp = 1;
+  }
+  if ((said("look", "seeds", "seeds"))) {
+    temp = 1;
+  }
+  if (temp == 1) {
     if (seeds_got) {
       print("You have the packets. The biscuit tin is back on the shelf, with two packets"
         " left in it for the next visitor. It felt wrong to take them all.");
@@ -282,6 +293,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
       }
     }
   }
+  if (share_taken && (said("give", "vegetables", "murphy") ||
+       said("feed", "murphy"))) {
+    print("Murphy has had his carrot. He is looking at yours.");
+  }
   if ((said("close", "shed") ||
        said("close", "door"))) {
     print("You leave it the way the board would: open.");
@@ -334,7 +349,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("put", "seeds"))) {
     temp = 1;
   }
-  if ((said("sow", "rol"))) {
+  if ((said("sow", "rol") ||
+       said("plant", "seeds", "seeds"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -386,7 +402,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("put", "water", "seeds") ||
        said("use", "can", "bed") ||
        said("use", "can", "seeds") ||
-       said("get", "water"))) {
+       said("get", "water") ||
+       said("water", "plant") ||
+       said("water", "vegetables"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -445,7 +463,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("A blue rain barrel under the shed's gutter, full to the brim, and a dented "
         "watering can beside the shed.");
   }
-  if ((said("look", "beans"))) {
+  if ((said("look", "beans") ||
+       said("look", "bean", "poles") ||
+       said("look", "vines"))) {
     print("Bean poles, the vines dry and rattling. Every pod has been picked.");
   }
   if ((said("look", "sunflower"))) {
@@ -518,6 +538,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("follow", "murphy"))) {
     print("Murphy sniffs the wind, sneezes, and looks at you. Nothing here worth a "
         "dog's time.");
+  }
+  if (murphy_with && (said("talk", "murphy") ||
+       said("talk", "murphy", "rol"))) {
+    print("Murphy tilts his head. He's a good listener. He has to be.");
   }
   if ((said("look", "sky") ||
        said("look", "cloud"))) {

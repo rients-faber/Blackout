@@ -247,6 +247,7 @@ if (cut_step == 21 && wait_timer == 0) {
 if (cut_step == 22 && wait_timer == 0) {
   cut_step = 0;
   v71 = 120;
+  accept.input();
   print("For a while, nothing. Then the door opens and somebody steps out on the "
         "porch, small with distance, an apron, a hand shading the eyes. The hand goes"
         " up.");
@@ -289,7 +290,11 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("drop", "plank", "rol") ||
        said("lift", "plank") ||
        said("go", "plank", "rol") ||
-       said("get", "plank", "rol"))) {
+       said("get", "plank", "rol") ||
+       said("fix", "bridge"))) {
+    temp = 1;
+  }
+  if ((said("make", "bridge"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -376,6 +381,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     else {
       set(waved);
       stop.motion(ego);
+      prevent.input();
       wait_timer = 10;
       cut_step = 20;
       print("You stop and raise an arm towards the farm, high, the way you'd hail a boat.");
@@ -395,15 +401,16 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         "too cold to like.");
   }
   if ((said("look", "farm") ||
-       said("look", "farmer"))) {
+       said("look", "farmer") ||
+       said("look", "barn"))) {
     print("A white farmhouse with a porch, a red barn, a silo. Smoke from the chimney: "
         "a wood stove, lit. Whoever lives there is still living there, and keeping "
         "their distance.");
   }
   if ((said("look", "smoke") ||
        said("look", "chimney"))) {
-    print("Woodsmoke, thin and straight. The only chimney smoking in the whole valley, "
-        "and the best thing you've seen today.");
+    print("A fair-weather sky without one white line in it, and one thin thread of "
+        "woodsmoke from the farm chimney: the best thing you've seen today.");
   }
   if ((said("look", "scarecrow"))) {
     print("A scarecrow in the stubble with three crows sitting on it. It's doing about "
@@ -420,7 +427,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("Stubble on the far side; on this side a meadow nobody has mown.");
   }
   if ((said("look", "pole") ||
-       said("look", "gate"))) {
+       said("look", "gate") ||
+       said("look", "post") ||
+       said("look", "bridge"))) {
     print("Four oak posts, two on each bank, and one beam hanging by a bolt. The floods"
         " took the rest, some other year.");
   }
@@ -476,6 +485,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("follow", "murphy"))) {
     print("Murphy sniffs the wind, sneezes, and looks at you. Nothing here worth a "
         "dog's time.");
+  }
+  if (murphy_with && (said("talk", "murphy") ||
+       said("talk", "murphy", "rol"))) {
+    print("Murphy tilts his head. He's a good listener. He has to be.");
   }
   if ((said("look", "sky") ||
        said("look", "cloud"))) {

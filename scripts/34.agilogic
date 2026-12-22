@@ -260,6 +260,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("Murphy sniffs the wind, sneezes, and looks at you. Nothing here worth a "
         "dog's time.");
   }
+  if (murphy_with && (said("talk", "murphy") ||
+       said("talk", "murphy", "rol"))) {
+    print("Murphy tilts his head. He's a good listener. He has to be.");
+  }
   if ((said("look", "sky") ||
        said("look", "cloud"))) {
     print("Fair-weather clouds and not one white line drawn across the blue. You hadn't"

@@ -230,6 +230,17 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
       }
     }
   }
+  if ((said("look", "crate") ||
+       said("look", "apple", "crate"))) {
+    if (crates_moved) {
+      print("Three old apple crates, pulled aside. Empty. They were only ever there to "
+        "sit on something.");
+    }
+    else {
+      print("A stack of old apple crates against the hedge, left of the tree. Murphy is "
+        "very interested in what's underneath.");
+    }
+  }
   temp = 0;
   if ((said("go", "crate") ||
        said("push", "crate") ||
@@ -237,13 +248,11 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("get", "crate") ||
        said("lift", "crate") ||
        said("search", "crate") ||
-       said("look", "crate") ||
-       said("drag", "crate"))) {
+       said("drag", "crate") ||
+       said("open", "crate"))) {
     temp = 1;
   }
-  if ((said("open", "crate") ||
-       said("drop", "crate") ||
-       said("look", "apple", "crate") ||
+  if ((said("drop", "crate") ||
        said("go", "apple", "crate") ||
        said("get", "apple", "crate") ||
        said("search", "apple", "crate") ||
@@ -477,6 +486,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("follow", "murphy"))) {
     print("Murphy sniffs the wind, sneezes, and looks at you. Nothing here worth a "
         "dog's time.");
+  }
+  if (murphy_with && (said("talk", "murphy") ||
+       said("talk", "murphy", "rol"))) {
+    print("Murphy tilts his head. He's a good listener. He has to be.");
   }
   if ((said("look", "sky") ||
        said("look", "cloud"))) {

@@ -60,7 +60,7 @@ if (cut_step == 1 && wait_timer == 0) {
   set.text.attribute(14, 0);
   display(23, 5, "Thank you for playing BLACKOUT.");
   set.text.attribute(7, 0);
-  display(24, 3, "Esc: the menu (restore, restart, quit)");
+  display(24, 1, "Esc: the menu (restore, restart, quit)");
   set.text.attribute(15, 0);
   cut_step = 2;
 }

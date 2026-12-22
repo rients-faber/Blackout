@@ -313,7 +313,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
       }
     }
     else {
-      if (tx > 90 && ty < 142) {
+      if (tx > 86) {
         set(ch6_cup_open);
         cut_step = 10;
         wait_timer = 2;
@@ -335,7 +335,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         print("You see no bowl. Kitchens keep such things in cupboards.");
       }
       else {
-        if (tx > 90 && ty < 142) {
+        if (tx > 86) {
           set.cel(cup, 1);
           get("dog bowl");
           score += 2;
@@ -485,7 +485,6 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
       wait_timer = 2;
     }
   }
-  temp = 0;
   if ((said("read", "message") ||
        said("look", "message") ||
        said("read", "paper") ||
@@ -494,12 +493,6 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("get", "paper") ||
        said("read", "letter") ||
        said("look", "letter"))) {
-    temp = 1;
-  }
-  if ((said("look", "table"))) {
-    temp = 1;
-  }
-  if (temp == 1) {
     print("A sheet from a prescription pad, held down by the lamp. Doctor Vale's "
         "handwriting, the same as on the label of the key: \"Can you mill for the "
         "families downriver?\"");
@@ -596,9 +589,14 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("Checked curtains, and the evening going down behind the alders. From outside"
         " comes a sound you made: the wheel.");
   }
-  if ((said("look", "jar") ||
-       said("look", "shelf"))) {
-    print("Two jars and a matchbox's worth of shelf.");
+  if ((said("look", "jar"))) {
+    print("Two jars on the shelf, and a box of matches between them, or the gap where "
+        "it was.");
+  }
+  if ((said("look", "shelf") ||
+       said("look", "table"))) {
+    print("The table: four chairs, the lamp, and a sheet of paper under it. The shelf "
+        "over the chest: two jars and a box of matches.");
   }
   if ((said("look", "rug") ||
        said("look", "door"))) {
@@ -607,6 +605,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("look", "floor") ||
        said("look", "wall"))) {
     print("Stone flags, white plaster, beams you will learn to duck.");
+  }
+  if (murphy_with && (said("talk", "murphy") ||
+       said("talk", "murphy", "rol"))) {
+    print("Murphy looks from you to the pot and back. He has made his point.");
   }
   if ((said("hint") ||
        said("help") ||

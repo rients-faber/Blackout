@@ -133,6 +133,7 @@ if (cut_step == 1 && wait_timer == 0) {
         " for their help. Or SHARE: open this kitchen, with Doctor Vale and Ana if "
         "they will come, and lay the table for whoever needs it.");
   cut_step = 0;
+  accept.input();     // the prompt comes back under the picture
 }
 if (cut_step == 5 && wait_timer == 0) {
   if (ending_b) {
@@ -224,6 +225,17 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("look", "room"))) {
     print("The kitchen by lamplight. The stove, the dog, the table, the message. Four "
         "chairs. TRADE or SHARE: the mill can do either. Only you can't do nothing.");
+  }
+  if ((said("help", "families"))) {
+    print("You will. Both answers do that; the question is how: TRADE, or SHARE.");
+  }
+  if ((said("look", "stove") ||
+       said("look", "fire"))) {
+    print("The stove ticks as it cools. Somebody will have to split more wood: "
+        "somebody, or a few somebodies.");
+  }
+  if ((said("look", "window"))) {
+    print("Black glass and a few stars. Under them the wheel goes round.");
   }
   if ((said("look", "chair") ||
        said("look", "chairs") ||

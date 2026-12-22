@@ -76,7 +76,11 @@ DEFINES = """
 """
 
 WORDS = {
-    0: "watering rain dried wooden storage garden seed",
+    0: "watering rain dried wooden storage garden two",
+    64: "plants",
+    460: "posts",
+    809: "berries blackberries",
+    850: "ridge country landscape",
     159: "hear",
     276: "fields stubble",
     287: "beds",
@@ -89,11 +93,11 @@ WORDS = {
     861: "bird birds flock crow crows",
     862: "river",
     863: "tractor",
-    864: "valley hill hills ridge country landscape",
-    865: "seeds packets sachets",
+    864: "valley hill hills",
+    865: "seeds seed packets packet sachets",
     866: "trowel spade shovel",
     867: "vegetables vegetable carrot carrots chard veg greens",
-    868: "beans beanpoles teepee vines",
+    868: "vines beanpoles teepee",
     869: "pumpkin pumpkins",
     870: "sunflower sunflowers",
     871: "wheelbarrow barrow",
@@ -105,7 +109,7 @@ WORDS = {
     877: "compost",
     878: "fork pitchfork",
     879: "bathtub tub bath herbs",
-    880: "brambles bramble blackberries blackberry berries",
+    880: "brambles bramble blackberry",
     881: "stream brook creek",
     882: "farm farmhouse barn silo porch",
     883: "scarecrow",
@@ -224,6 +228,9 @@ def common():
                 ["murphy", "smell"], ["follow", "murphy"]],
                "Murphy sniffs the wind, sneezes, and looks at you. Nothing here worth a "
                "dog's time.")
+    r += reply([["talk", "murphy"], ["talk", "murphy", "rol"]],
+               "Murphy tilts his head. He's a good listener. He has to be.",
+               pre="murphy_with && ")
     r += reply([["look", "sky"], ["look", "cloud"]],
                "Fair-weather clouds and not one white line drawn across the blue. You "
                "hadn't known how much of the sky was aircraft.")
@@ -477,7 +484,7 @@ if (cut_step == 10 && wait_timer == 0) {
                 "hundred weekends of work, each.",
         "sunflower": "Sunflowers gone to seed, heads hanging. The birds have started on "
                      "them.",
-        "beans": "Bean poles tied into teepees, the vines drying on them.",
+        "beans|bean poles|vines": "Bean poles tied into teepees, the vines drying on them.",
         "grass|hill": "The valley goes on beyond the gardens, green and yellow, quiet as "
                       "a photograph.",
         "leaves": "Leaves on the road. Nobody will drive them flat.",
@@ -599,8 +606,14 @@ if (cut_step == 30 && wait_timer == 0) {
          "phases ringed in pencil. Somebody's whole quiet system.", "      ") + "    }\n"
     r += said_if([["look", "shed"], ["search", "shed"], ["look", "door"], ["look", "shelf"],
                   ["look", "window"], ["search", "shelf"], ["look", "pot"]], shed_look)
+    # "beans" is the same word as "tin" (chapter 1): at the bean poles, or with
+    # the shed still shut, LOOK BEANS means the plants
+    r += reply([["look", "beans"]],
+               "Bean poles, the vines dry and rattling. Every pod has been picked.",
+               pre="(!shed_open || tx > 90) && ")
     r += said_if([["get", "seeds"], ["get", "tin"], ["search", "tin"], ["open", "tin"],
-                  ["look", "seeds"], ["look", "tin"], ["get", "pot"]],
+                  ["look", "seeds"], ["look", "tin"], ["get", "pot"], ["get", "seeds", "seeds"],
+                  ["look", "seeds", "seeds"]],
                  """    if (seeds_got) {
 """ + pr("You have the packets. The biscuit tin is back on the shelf, with two "
          "packets left in it for the next visitor. It felt wrong to take them all.",
@@ -641,6 +654,9 @@ if (cut_step == 30 && wait_timer == 0) {
           set.cel.v(door, v70);
 """ + pr("You take the trowel off its nail. Borrowed, you tell the shed.", "          "),
            "        ") + "      }\n    }\n")
+    r += reply([["give", "vegetables", "murphy"], ["feed", "murphy"]],
+               "Murphy has had his carrot. He is looking at yours.",
+               pre="share_taken && ")
     r += reply([["close", "shed"], ["close", "door"]],
                "You leave it the way the board would: open.")
     r += said_if([["get", "vegetables"], ["eat", "vegetables"], ["get", "share"],
@@ -688,11 +704,13 @@ if (cut_step == 30 && wait_timer == 0) {
                   ["put", "seeds", "bed"], ["put", "seeds", "soil"], ["put", "seeds", "ground"],
                   ["use", "seeds"], ["plant", "seeds", "bed"], ["use", "seeds", "bed"],
                   ["plant", "rol"], ["dig", "bed"], ["dig"], ["use", "trowel"],
-                  ["use", "trowel", "bed"], ["put", "seeds"], ["sow", "rol"]], plant)
+                  ["use", "trowel", "bed"], ["put", "seeds"], ["sow", "rol"],
+                  ["plant", "seeds", "seeds"]], plant)
     r += said_if([["water", "seeds"], ["water", "bed"], ["water"], ["water", "rol"],
                   ["use", "can"], ["get", "can"], ["fill", "can"], ["use", "barrel"],
                   ["use", "water"], ["put", "water", "bed"], ["put", "water", "seeds"],
-                  ["use", "can", "bed"], ["use", "can", "seeds"], ["get", "water"]],
+                  ["use", "can", "bed"], ["use", "can", "seeds"], ["get", "water"],
+                  ["water", "plant"], ["water", "vegetables"]],
                  """    if (!planted) {
 """ + pr("The watering can stands by the shed, the barrel is full. But there is "
          "nothing in the empty bed to water yet, and the weeds are managing.", "      ") + """    }
@@ -732,7 +750,8 @@ if (cut_step == 30 && wait_timer == 0) {
     r += looks({
         "barrel|can": "A blue rain barrel under the shed's gutter, full to the brim, and a "
                       "dented watering can beside the shed.",
-        "beans": "Bean poles, the vines dry and rattling. Every pod has been picked.",
+        "beans|bean poles|vines": "Bean poles, the vines dry and rattling. Every pod has been "
+                            "picked.",
         "sunflower": "Sunflowers with their heads down, like a row of people reading the "
                      "ground.",
         "pumpkin": "Two pumpkins, left to finish ripening. Somebody trusted that they'd "
@@ -888,10 +907,17 @@ if (cut_step == 31 && wait_timer == 0) {
 """ + pr("Murphy is nose down at the apple crates, tail stiff, scratching at the "
          "bottom one. There is something under there, and he'd like the crates moved.",
          "          ") + "        }\n      }\n    }\n", pre="murphy_with && ")
+    r += said_if([["look", "crate"], ["look", "apple", "crate"]],
+                 """    if (crates_moved) {
+""" + pr("Three old apple crates, pulled aside. Empty. They were only ever there to "
+         "sit on something.", "      ") + """    }
+    else {
+""" + pr("A stack of old apple crates against the hedge, left of the tree. Murphy is "
+         "very interested in what's underneath.", "      ") + "    }\n")
     r += said_if([["go", "crate"], ["push", "crate"], ["pull", "crate"], ["get", "crate"],
-                  ["lift", "crate"], ["search", "crate"], ["look", "crate"],
+                  ["lift", "crate"], ["search", "crate"],
                   ["drag", "crate"], ["open", "crate"], ["drop", "crate"],
-                  ["look", "apple", "crate"], ["go", "apple", "crate"],
+                  ["go", "apple", "crate"],
                   ["get", "apple", "crate"], ["search", "apple", "crate"],
                   ["push", "apple", "crate"], ["pull", "apple", "crate"]],
                  """    if (crates_moved) {
@@ -1164,6 +1190,7 @@ if (cut_step == 21 && wait_timer == 0) {
 if (cut_step == 22 && wait_timer == 0) {
   cut_step = 0;
   v71 = 120;
+  accept.input();
 """ + pr("For a while, nothing. Then the door opens and somebody steps out on the "
          "porch, small with distance, an apron, a hand shading the eyes. The hand goes "
          "up.", "  ") + pr("Nobody comes any closer. Nobody needs to. It's the first "
@@ -1202,7 +1229,8 @@ if (v71 > 0) {
                   ["use", "plank", "rol"], ["get", "plank"], ["go", "plank"],
                   ["push", "plank"], ["pull", "plank"], ["drag", "plank"],
                   ["drag", "plank", "rol"], ["drop", "plank"], ["drop", "plank", "rol"],
-                  ["lift", "plank"], ["go", "plank", "rol"], ["get", "plank", "rol"]], place)
+                  ["lift", "plank"], ["go", "plank", "rol"], ["get", "plank", "rol"],
+                  ["fix", "bridge"], ["make", "bridge"]], place)
     r += said_if([["cross", "stream"], ["cross"], ["cross", "rol"], ["wade"],
                   ["wade", "rol"], ["jump", "stream"], ["jump"], ["go", "stream"],
                   ["enter", "stream"], ["jump", "rol"], ["enter", "water"]],
@@ -1228,6 +1256,7 @@ if (v71 > 0) {
     else {
       set(waved);
       stop.motion(ego);
+      prevent.input();
       wait_timer = 10;
       cut_step = 20;
 """ + pr("You stop and raise an arm towards the farm, high, the way you'd hail a boat.",
@@ -1239,18 +1268,19 @@ if (v71 > 0) {
     r += looks({
         "stream|water": "Clear, quick water over stones, straight off the hills. Too "
                         "wide to step, too cold to like.",
-        "farm|farmer": "A white farmhouse with a porch, a red barn, a silo. Smoke from "
+        "farm|farmer|barn": "A white farmhouse with a porch, a red barn, a silo. Smoke from "
                        "the chimney: a wood stove, lit. Whoever lives there is still "
                        "living there, and keeping their distance.",
-        "smoke|chimney": "Woodsmoke, thin and straight. The only chimney smoking in the "
-                         "whole valley, and the best thing you've seen today.",
+        "smoke|chimney": "A fair-weather sky without one white line in it, and one thin "
+                         "thread of woodsmoke from the farm chimney: the best thing "
+                         "you've seen today.",
         "scarecrow": "A scarecrow in the stubble with three crows sitting on it. It's "
                      "doing about as well as the rest of us.",
         "heron": "A heron in the shallows, grey and white, perfectly still. Fishing. "
                  "It was doing this before the lights and it's doing it after.",
         "bird": "Crows on the scarecrow. A heron in the stream.",
         "grass": "Stubble on the far side; on this side a meadow nobody has mown.",
-        "pole|gate": "Four oak posts, two on each bank, and one beam hanging by a bolt. "
+        "pole|gate|post|bridge": "Four oak posts, two on each bank, and one beam hanging by a bolt. "
                      "The floods took the rest, some other year.",
         "reeds": "Reeds at the water's edge.",
         "stones": "Stones in the stream, round and slick. Not stepping stones. "

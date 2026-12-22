@@ -218,7 +218,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("look", "sunflower"))) {
     print("Sunflowers gone to seed, heads hanging. The birds have started on them.");
   }
-  if ((said("look", "beans"))) {
+  if ((said("look", "beans") ||
+       said("look", "bean", "poles") ||
+       said("look", "vines"))) {
     print("Bean poles tied into teepees, the vines drying on them.");
   }
   if ((said("look", "grass") ||
@@ -256,6 +258,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("follow", "murphy"))) {
     print("Murphy sniffs the wind, sneezes, and looks at you. Nothing here worth a "
         "dog's time.");
+  }
+  if (murphy_with && (said("talk", "murphy") ||
+       said("talk", "murphy", "rol"))) {
+    print("Murphy tilts his head. He's a good listener. He has to be.");
   }
   if ((said("look", "sky") ||
        said("look", "cloud"))) {

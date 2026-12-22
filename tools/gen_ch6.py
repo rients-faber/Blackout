@@ -35,6 +35,7 @@ Other chapters' items are used by NUMBER (27 mill key, 33 oats, 34 wooden
 cog: the contract's numbers), so this chapter also builds while their
 owners are still placeholders.
 """
+import textwrap
 import os
 import sys
 
@@ -81,7 +82,8 @@ DEFINES = """
 """
 
 WORDS = {
-    0: "carefully slowly gently again more further bit broken new wooden enamel rusty dry last him its own small large full hot cold warm dirty",
+    266: "jars",
+    0: "choose carefully slowly gently again more further bit broken new wooden enamel rusty dry last him its own small large full hot cold warm dirty",
     900: "cog tooth peg cogs stub",
     901: "gear gears machinery mechanism pitwheel works",
     902: "sluice sluicegate floodgate",
@@ -182,8 +184,11 @@ def seq(lst, start):
     return steps(lst, start) + f"if (cut_step == {start + len(lst)}) {{\n  cut_step = 0;\n}}\n"
 
 
-def pat(s, row=17):
-    """A message low on the screen, so the wheel stays in sight."""
+def pat(s):
+    """A message low on the screen, so the wheel stays in sight. A box that
+    reaches below the picture (row 21) is left behind on screen, so the longer
+    the text, the higher it starts."""
+    row = min(16, 19 - len(textwrap.wrap(s, 36)))
     return f"  print.at({wrap(s)}, {row}, 2, 36);"
 
 
@@ -337,6 +342,9 @@ if (cut_step == 0 && tx < 2) {
 """ + pr("Alder Mill: stone below, boards above, slates on top with holes you could post a "
          "cat through. The big wheel on the end wall stands still. On the left the "
          "miller's house; a path goes right, round to the mill race.", "      ") + "    }\n")
+    r += reply([["talk", "murphy"], ["talk", "murphy", "rol"]],
+               "Murphy tilts his head. He's a good listener. He has to be.",
+               pre="murphy_with && ")
     r += said_if([["look", "helm"], ["look", "water", "helm"], ["turn", "helm"],
                   ["push", "helm"], ["pull", "helm"], ["start", "helm"]], """    if (wheel_turns) {
 """ + pr("It turns. You did that. You keep checking.", "      ") + """    }
@@ -358,9 +366,9 @@ if (cut_step == 0 && tx < 2) {
                       "top of the wheel. The path to the right follows it back.",
         "path|ground|grass": "A dirt path: to the mill door, to the house door, and off to "
                              "the right along the mill race.",
-        "chimney|smoke": "The chimney of the miller's house. Cold.",
         "ivy": "Ivy. Nobody has told it the house is empty; it would not care.",
-        "sky|sun": "The sun is down in the trees. An hour of light, perhaps.",
+        "sky|sun|chimney|smoke": "The sun is down in the trees: an hour of light, perhaps. "
+                                 "The chimney of the miller's house is cold.",
         "hatch": "A loading door upstairs, and a beam with a hook to hoist sacks. Nothing "
                  "on the hook.",
         "pit": "The stone pit under the wheel, where the water leaves again.",
@@ -371,6 +379,20 @@ if (cut_step == 0 && tx < 2) {
     else {
 """ + pr("The mill door has a padlock, newer than anything else here. The house door, "
          "the green one, has only a latch.", "      ") + "    }\n")
+    # "house" is a group-0 word (words.base), so LOOK HOUSE is a bare LOOK:
+    # at the green door it describes the house
+    r += reply([["look"]],
+               "The miller's house: whitewash, a red roof, a green door on the latch. "
+               "Somebody shut the windows properly before leaving.",
+               pre=f"tx < {hd2 + 10} && ty < 140 && ")
+    # at the green door, "open door" means the house
+    r += said_if([["open", "door"], ["enter"], ["open"]], f"""    if (wheel_turns) {{
+      new.room(43);
+    }}
+    else {{
+""" + pr("The miller's house. The door isn't even locked. But there is an hour of light "
+         "left, and the mill is what you came for: first the wheel.", "      ")
+                 + "    }\n", pre=f"tx < {hd2 + 10} && ty < 140 && ")
     r += said_if([["unlock", "door"], ["unlock", "mill"], ["use", "key"], ["use", "key", "door"],
                   ["open", "door"], ["open", "mill"], ["unlock", "door", "key"],
                   ["open", "door", "key"], ["put", "key", "door"], ["put", "key", "lock"],
@@ -508,7 +530,7 @@ def logic41():
     }
 """)
     r += said_if([["look", "gear"], ["look", "helm"], ["look", "cog"], ["look", "axle"],
-                  ["look", "lantern"]], """    if (wheel_turns) {
+                  ["look", "cage", "cog"], ["look", "cage"]], """    if (wheel_turns) {
 """ + pr("Wood on wood, turning. The new cog comes round with the others; you can't tell "
          "which it is any more. That seems right.", "      ") + """    }
     else {
@@ -636,15 +658,18 @@ def logic41():
                             "stood.",
         "mallet|hammer": "A wooden mallet, on its nail or in your hand.",
         "window": "A small window, the evening going red and green in it.",
-        "lamp": "A lantern on a hook. No oil. Day seven: you no longer even reach for "
+        "lamp|lantern": "A lantern on a hook. No oil. Day seven: you no longer even reach for "
                 "the switch.",
         "floor|wall": "Stone walls a yard thick, a board floor worn into paths: door to "
                       "bin, bin to stones, stones to door.",
         "door": "The door back out to the yard, behind you.",
     })
-    r += reply([["use", "grease"], ["grease", "cog"], ["grease", "axle"], ["put", "grease"]],
+    r += reply([["use", "grease"], ["grease", "cog"], ["grease", "axle"], ["put", "grease"],
+                ["grease", "sluice"], ["grease", "crank"]],
                "The notes say what wants grease: the sluice screw, out at the race. "
                "Wooden teeth run dry.")
+    r += reply([["talk", "murphy"], ["talk", "murphy", "rol"]],
+               "Murphy sneezes: flour. He has nothing to add.", pre="murphy_with && ")
     r += reply([["climb"], ["climb", "ladder"], ["go", "stones"], ["climb", "stones"]],
                "The stair to the stone floor is a job for daylight. The trouble is down "
                "here anyway.")
@@ -731,6 +756,8 @@ if (cut_step == 0 && ty > {ch6.RIVER42}) {{
          "      ") + f"""    }}
   }}
   else {{
+    erase(ego);
+    stop.motion(murphy);
 {die("ch6_death_river", "    ")}  }}
 }}
 """ + seq([
@@ -973,6 +1000,9 @@ if (cut_step == 0 && ty > {ch6.RIVER42}) {{
                "You set your shoulder to a spoke. The wheel weighs what a small car "
                "weighs and has the same opinion of being pushed. Water turns it, or "
                "nothing does.")
+    r += reply([["talk", "murphy"], ["talk", "murphy", "rol"]],
+               "Murphy looks at you, then at the wheel. He's waiting for the good part.",
+               pre="murphy_with && ")
     hint = ([("!cog_fitted", "No use letting water in while the gear inside is a tooth "
                              "short. Into the mill first; the notes on the post."),
              ("!race_clear", "The mouth of the race is choked with branches. Walk to the "
@@ -1083,7 +1113,7 @@ def logic43():
               "see about supper.", "  ")),
     ], 60)
 
-    near_cup = f"tx > {c1 - 30} && ty < 142"
+    near_cup = f"tx > {c1 - 34}"
     r = reply([["look"], ["look", "kitchen"], ["look", "room"], ["look", "cottage"]],
               "A kitchen for one miller: white walls, dark beams, a window with checked "
               "curtains. An iron stove on the left, firewood beside it and a basket; a "
@@ -1197,7 +1227,7 @@ def logic43():
 """)
     r += said_if([["read", "message"], ["look", "message"], ["read", "paper"],
                   ["look", "paper"], ["get", "message"], ["get", "paper"], ["read", "letter"],
-                  ["look", "letter"], ["look", "table"]],
+                  ["look", "letter"]],
                  pr("A sheet from a prescription pad, held down by the lamp. Doctor Vale's "
                     "handwriting, the same as on the label of the key: \"Can you mill for "
                     "the families downriver?\"", "    ")
@@ -1248,10 +1278,16 @@ def logic43():
         "lamp": "An oil lamp on the table, a little oil left in it.",
         "window|curtains": "Checked curtains, and the evening going down behind the "
                            "alders. From outside comes a sound you made: the wheel.",
-        "jar|shelf": "Two jars and a matchbox's worth of shelf.",
+        "jar": "Two jars on the shelf, and a box of matches between them, or the gap "
+               "where it was.",
+        "shelf|table": "The table: four chairs, the lamp, and a sheet of paper under it. "
+                       "The shelf over the chest: two jars and a box of matches.",
         "rug|door": "A rag rug, and the door back to the yard.",
         "floor|wall": "Stone flags, white plaster, beams you will learn to duck.",
     })
+    r += reply([["talk", "murphy"], ["talk", "murphy", "rol"]],
+               "Murphy looks from you to the pot and back. He has made his point.",
+               pre="murphy_with && ")
     hint = ([("!ch6_cup_open", "A dog needs a bowl and a kitchen has a cupboard. Walk over "
                            "and OPEN THE CUPBOARD."),
              ("!photo_seen", "Something fell out of the cupboard. LOOK AT THE PHOTO."),
@@ -1353,6 +1389,7 @@ def logic45():
         + pr("TRADE: keep the mill going and grind for anybody who brings grain, in "
              "return for their help. Or SHARE: open this kitchen, with Doctor Vale and "
              "Ana if they will come, and lay the table for whoever needs it.") + """  cut_step = 0;
+  accept.input();     // the prompt comes back under the picture
 }
 if (cut_step == 5 && wait_timer == 0) {
   if (ending_b) {
@@ -1399,6 +1436,13 @@ if (cut_step == 5 && wait_timer == 0) {
                "The kitchen by lamplight. The stove, the dog, the table, the message. "
                "Four chairs. TRADE or SHARE: the mill can do either. Only you can't do "
                "nothing.")
+    r += reply([["help", "families"]],
+               "You will. Both answers do that; the question is how: TRADE, or SHARE.")
+    r += reply([["look", "stove"], ["look", "fire"]],
+               "The stove ticks as it cools. Somebody will have to split more wood: "
+               "somebody, or a few somebodies.")
+    r += reply([["look", "window"]],
+               "Black glass and a few stars. Under them the wheel goes round.")
     r += reply([["look", "chair"], ["look", "chairs"], ["look", "table"], ["sit"]],
                "Four chairs, three empty. You count them twice. Chairs want people the "
                "way a wheel wants water.")
@@ -1607,7 +1651,7 @@ def logic49():
             "  set.text.attribute(14, 0);",
             '  display(23, 5, "Thank you for playing BLACKOUT.");',
             "  set.text.attribute(7, 0);",
-            '  display(24, 3, "Esc: the menu (restore, restart, quit)");',
+            '  display(24, 1, "Esc: the menu (restore, restart, quit)");',
             "  set.text.attribute(15, 0);"]),
     ]
     return film(CH, 49, "Logic 49: the end card (pic 49): 'The grid never came back. The "
