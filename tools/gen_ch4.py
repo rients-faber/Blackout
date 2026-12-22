@@ -80,8 +80,9 @@ DEFINES = """
 """
 
 WORDS = {
-    0: "first rain softly gently slowly quietly him them here there again more",
+    0: "first rain softly gently slowly quietly him them here there again more private grey gray question",
     74: "lay",
+    266: "jars",
     327: "pail",
     1022: "rest nap",
     820: "vale doctor vet woman lady doc",
@@ -218,6 +219,16 @@ HINT = [
 HINT_LAST = "A key, a loaf and a place to go. Sleep first: talk to Vale, in the kitchen."
 
 
+def kits(forms):
+    """"first aid kit" reaches the parser as "kit kit" (first is skipped)."""
+    out = list(forms)
+    for f in forms:
+        if "kit" in f:
+            i = f.index("kit")
+            out.append(f[:i + 1] + ["kit"] + f[i + 1:])
+    return out
+
+
 def common():
     """Replies for every playable room of the practice."""
     r = reply([["whistle"], ["whistle", "rol"], ["talk", "murphy"], ["wake", "murphy"],
@@ -233,10 +244,10 @@ def common():
     r += reply([["look", "bucket"], ["look", "water"]],
                "The bucket is full of clean pump water, and heavier than it has any right "
                "to be.", pre='has("bucket") && bucket_w == 2 && ')
-    r += reply([["look", "kit"], ["open", "kit"]],
+    r += reply(kits([["look", "kit"], ["open", "kit"]]),
                "Your first aid kit: gauze, tape, disinfectant, plasters with cartoon "
                "animals on them. It came with the apartment.", pre="!kit_given && ")
-    r += reply([["look", "kit"], ["open", "kit"]],
+    r += reply(kits([["look", "kit"], ["open", "kit"]]),
                "Half a first aid kit. The other half is on Murphy's paw.",
                pre="kit_given && ")
     return r
@@ -266,6 +277,7 @@ def logic28():
     erase(ego);
     prevent.input();
     program.control();
+    status.line.off();
     cut_step = 50;
     wait_timer = 50;
   }
@@ -278,6 +290,7 @@ if (cut_step == 50 && wait_timer == 0) {
 """ + repic(28) + """  draw(ego);
   accept.input();
   player.control();
+  status.line.on();
   set(day5_seen);
   wait_timer = 4;
   cut_step = 51;
@@ -331,6 +344,13 @@ if (cut_step == 2 && wait_timer == 0) {
                       "chalk said. It didn't say for whom.",
                       "\"Well,\" you tell the sling, \"at least one of us has health "
                       "insurance.\""]))
+    r += reply([["read", "card"], ["read", "note"], ["read", "door"]],
+               "The card in the door, in careful capitals: KNOCK LOUD. NO POWER, NO "
+               "BELL. ANIMALS FIRST.")
+    r += reply([["hold", "murphy"], ["hold"], ["hold", "body"], ["calm", "murphy"],
+                ["calm", "body"], ["pet", "body"], ["talk", "body"]],
+               "He's in the sling, hot and light against your chest. \"Nearly there,\" "
+               "you tell him. Knock.")
     r += said_if([["knock"], ["knock", "door"], ["use", "door"], ["knock", "rol"],
                   ["use", "bell"], ["push", "bell"], ["talk", "vale"], ["hello"],
                   ["talk"]],
@@ -432,14 +452,14 @@ def logic29():
   else {{
 """ + back("ty", 160, "Not now. Murphy first.", "    ") + f"""  }}
 }}
-if (cut_step == 0 && ty < {fl + 2} && tx > {y1 - 7} && tx < {y2 - 3}) {{
+if (cut_step == 0 && ty < {fl + 4} && tx < {y2 - 3}) {{
   if (bed_made) {{
     new.room(30);
   }}
   else {{
 """ + back("ty", fl + 5, "The yard can wait. Murphy can't.", "    ") + f"""  }}
 }}
-if (cut_step == 0 && ty < {fl + 2} && tx > {k1 - 7} && tx < {k2 - 3}) {{
+if (cut_step == 0 && ty < {fl + 4} && tx > {k1 - 7} && tx < {k2 - 3}) {{
   if (chores_told != 0) {{
     new.room(32);
   }}
@@ -496,7 +516,8 @@ if (cut_step == 30 && wait_timer == 0) {
     r += said_if([["put", "murphy", "table"], ["put", "murphy"], ["use", "table"],
                   ["give", "murphy", "vale"], ["give", "murphy"], ["show", "murphy"],
                   ["show", "murphy", "vale"], ["show", "paw"], ["show", "paw", "vale"],
-                  ["get", "murphy"], ["carry", "murphy", "table"], ["put", "murphy", "rol"]],
+                  ["get", "murphy"], ["carry", "murphy", "table"], ["put", "murphy", "rol"],
+                  ["put", "body", "table"], ["put", "body"], ["put", "body", "rol"]],
                  near(at_table, "Walk over to the table first.", """      set(on_table);
       reset(murphy_carried);
       ego_view_no = 1;
@@ -515,6 +536,8 @@ if (cut_step == 30 && wait_timer == 0) {
     r += said_if([["hold", "murphy"], ["hold"], ["calm", "murphy"], ["calm"],
                   ["talk", "murphy"], ["talk", "murphy", "rol"], ["pet", "murphy"],
                   ["hold", "paw"], ["hold", "murphy", "rol"], ["hug", "murphy"],
+                  ["hold", "body"], ["talk", "body"], ["calm", "body"], ["pet", "body"],
+                  ["hold", "body", "rol"],
                   ["talk"], ["whisper"], ["whisper", "murphy"], ["get", "thorn"],
                   ["pull", "thorn"], ["look", "paw"], ["look", "thorn"]],
                  near(at_table, "Not from over here. Go and stand by the table.",
@@ -536,6 +559,7 @@ if (cut_step == 30 && wait_timer == 0) {
                  ["put", "kit", "paw"], ["put", "kit", "table"], ["kit", "paw"],
                  ["kit", "murphy"], ["show", "kit"], ["show", "kit", "vale"],
                  ["give", "kit", "rol"], ["put", "kit", "murphy"], ["get", "kit"]]
+    kit_forms = kits(kit_forms)
     r += said_if(kit_forms, """    set(kit_given);
     """ + P("kit", 4) + """
     stop.cycling(vale);
@@ -633,7 +657,7 @@ if (cut_step == 30 && wait_timer == 0) {
         "chair": "A red stool, for owners who need to sit down when they hear the bill.",
         "door": "Three ways out: YARD on the left, PRIVATE on the right, and the front "
                 "door behind you.",
-        "yard": "A green door with a window. Grass and sky behind the glass.",
+        "yard|yard door": "A green door with a window. Grass and sky behind the glass.",
         "kitchen": "The door says PRIVATE.",
         "floor|wall": "Grey linoleum, scrubbed. Somebody here still mops. With what "
                       "water, you can't imagine.",
@@ -646,7 +670,9 @@ if (cut_step == 30 && wait_timer == 0) {
                         "asleep on the jacket. Bottom -> 28, YARD door -> 30, PRIVATE "
                         "door -> 32.",
                 "#define vale o1\n#define mt o2\n#define bed o3\n", init, cycle,
-                r + common(), solids=[("bed_made", bx, 23, by)], hint=hint)
+                r + common(),
+                solids=[("bed_made", bx, 23, by), ("chores_told == 0", vx, 11, vy)],
+                hint=hint)
 
 
 # ------------------------------------------------------------ 30: the yard
@@ -661,9 +687,9 @@ def logic30():
     mx, my = ch4.PUMPER
     ox, oy = ch4.POST_BUCKET
     fl = ch4.FL30
-    at_pump = f"tx > {u1 - 32} && tx < {u2 + 14} && ty < 152"
-    at_barrel = f"tx > {b1 - 20} && tx < {b2 + 5} && ty < 150"
-    at_post = f"tx > {ox - 19} && ty < 146"
+    at_pump = f"tx > {u1 - 40} && tx < {u2 + 24} && ty < 168"
+    at_barrel = f"tx > {b1 - 20} && tx < {b2 + 6} && ty < 168"
+    at_post = f"tx > {ox - 28} && ty < 168"
     init = enter(30, (111, 72), (40,)) + "  set(murphy_hidden);\n" \
         + obj("handle", 111, 4, hx, hy, cel=0, pri=11) \
         + obj("stream", 111, 5, sx, sy, pri=11, draw=False) \
@@ -739,7 +765,7 @@ def logic30():
     cycle = f"""if (cut_step == 0 && ego_edge_code == right_edge) {{
   new.room(31);
 }}
-if (cut_step == 0 && ty < {fl + 2} && tx > {d1 - 9} && tx < {d2 - 2}) {{
+if (cut_step == 0 && ty < {fl + 2} && tx > {d1 - 12} && tx < {d2 - 2}) {{
   new.room(29);
 }}
 if (cut_step == 0 && ego_edge_code == bottom_edge) {{
@@ -878,6 +904,10 @@ if (cut_step == 0 && ego_edge_code == left_edge) {{
       }
 """, "    ") + "  }\n"
     # priming
+    r += reply([["water", "goat"], ["water", "dogs"], ["give", "water", "goat"],
+                ["give", "water", "dogs"], ["give", "goat", "water"],
+                ["give", "dogs", "water"], ["feed", "goat"], ["give", "hay", "goat"]],
+               "The animals are in the barn: follow the path to the right.")
     r += reply([["put", "bottle", "pump"], ["use", "bottle", "pump"], ["prime", "pump", "bottle"],
                 ["put", "water", "bottle", "pump"], ["empty", "bottle", "pump"],
                 ["use", "bottle"]],
@@ -888,7 +918,8 @@ if (cut_step == 0 && ego_edge_code == left_edge) {{
                    ["empty", "bucket"], ["put", "bucket", "pump"], ["use", "bucket", "pump"],
                    ["put", "water", "pump", "rol"], ["prime", "pump", "rol"],
                    ["put", "rainwater", "pump"], ["fill", "pump", "rol"],
-                   ["put", "water", "handle"], ["use", "bucket"]]
+                   ["put", "water", "handle"], ["use", "bucket"], ["put", "barrel", "pump"],
+                   ["put", "barrel", "water", "pump"], ["put", "water", "barrel", "pump"]]
     place_forms = [["put", "bucket", "spout"], ["put", "bucket"], ["put", "bucket", "slab"],
                    ["put", "bucket", "floor"], ["drop", "bucket"], ["put", "bucket", "rol"],
                    ["use", "bucket", "spout"], ["put", "bucket", "water"]]
@@ -997,7 +1028,7 @@ if (cut_step == 0 && ego_edge_code == left_edge) {{
          "The slab is bone dry and the handle hangs loose. Vale said it needs priming.",
          "      ") + "    }\n")
     r += said_if([["look", "barrel"], ["look", "rainwater"], ["look", "pipe"],
-                  ["look", "water"]],
+                  ["look", "water"], ["look", "downpipe"]],
                  pr("A wooden rain barrel under the downpipe, a third full. The water is "
                     "green and has tenants. Good enough for a garden. Not for anything "
                     "with a stomach."))
@@ -1009,8 +1040,18 @@ if (cut_step == 0 && ego_edge_code == left_edge) {{
       if (bucket_at == 1) {
 """ + pr("The bucket stands on the slab under the spout.", "        ") + """      }
       else {
+        if (bucket_w == 2) {
+""" + pr("The bucket is full of clean pump water, and heavier than it has any right "
+         "to be.", "          ") + """        }
+        else {
+          if (bucket_w == 1) {
+""" + pr("The bucket holds a few inches of green rain water from the barrel.",
+         "            ") + """          }
+          else {
 """ + pr("An empty bucket, in your hand. It is waiting for you to have an idea.",
-         "        ") + """      }
+         "            ") + """          }
+        }
+      }
     }
 """)
     r += looks({
@@ -1019,7 +1060,7 @@ if (cut_step == 0 && ego_edge_code == left_edge) {{
                                    "You can hear a crow from a mile off.",
         "yard|plant": "A kitchen garden against the fence: leeks, kale, the last beans. "
                       "Somebody planted it when it was a hobby. It has been promoted.",
-        "line": "A washing line of bandages, boiled and pegged out to dry. She washes "
+        "line|laundry": "A washing line of bandages, boiled and pegged out to dry. She washes "
                 "them and uses them again.",
         "barn": "The corner of a wooden barn, at the end of the path. Something in it "
                 "bleats.",
@@ -1194,8 +1235,9 @@ if (cut_step == 5 && wait_timer == 0) {
                   ["give", "feed", "murphy"], ["give", "feed", "shy"], ["feed", "murphy"],
                   ["feed", "shy"], ["give", "murphy", "feed", "murphy"], ["whistle"],
                   ["give", "murphy", "feed"], ["give", "murphy", "feed", "shy"],
+                  ["give", "murphy", "murphy", "feed"], ["give", "murphy", "feed", "rol"],
                   ["wait", "rol"], ["calm", "rol"], ["talk"], ["use", "feed"],
-                  ["give", "hand"], ["show", "hand"], ["look", "shy", "rol"]],
+                  ["give", "hand"], ["show", "hand"]],
                  near(at_shy, "From across the barn? Go nearer to the last kennel. Not "
                               "too near.",
                       """      if (shy_n == 0) {
@@ -1225,7 +1267,8 @@ if (cut_step == 5 && wait_timer == 0) {
                 ["get", "dogs"]],
                "He stays here. Vale will know what to do with a dog that has decided to "
                "try again.", pre="shy_calm && ")
-    r += said_if([["look", "shy"], ["look", "murphy"], ["look", "name"]],
+    r += said_if([["look", "shy"], ["look", "murphy"], ["look", "name"], ["look", "card"],
+                  ["look", "mark"]],
                  """    if (shy_calm) {
 """ + pr("The grey dog sits at the front of his kennel and watches the door you came in "
          "by. The card still says '?'. He'll need a name. That's Vale's department.",
@@ -1385,6 +1428,8 @@ if (cut_step == 5 && wait_timer == 0) {
                     "about."), pre="!bread_got && ")
     r += said_if([["sleep"], ["sleep", "rol"], ["go", "bed"]],
                  blk(night, ""), pre='has("mill key") && ')
+    r += reply([["read", "note"], ["read", "fridge"]],
+               "A note under a magnet: USE THE CELLAR. IT IS COLDER THAN YOU ARE.")
     r += reply([["sit"], ["sit", "rol"], ["use", "chair"]],
                "You sit. The chair is the first thing in five days that expects nothing "
                "of you. Vale puts a bowl of soup in front of you without asking.")
@@ -1399,7 +1444,7 @@ if (cut_step == 5 && wait_timer == 0) {
                              "Monday.",
         "candle|lamp": "One candle in a saucer. It lights the table and not much else. "
                        "It is enough.",
-        "table|plate|glass": "A scrubbed table with a candle on it; shelves above with a "
+        "table|plate|glass|jar": "A scrubbed table with a candle on it; shelves above with a "
                              "few jars and tins, turned label-out, the way you'd count "
                              "them.",
         "bread": "A round loaf with a split crust. You'd forgotten bread came from "

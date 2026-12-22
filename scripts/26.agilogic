@@ -222,7 +222,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if ((said("look") ||
        said("look", "tracks") ||
-       said("look", "gravel"))) {
+       said("look", "gravel") ||
+       said("look", "rails"))) {
     print("A single railway line on its bed of ballast, running east to the hills; "
         "weeds between the sleepers. A freight car on a siding with something chalked"
         " on its door. A signal, telegraph poles, a milepost. A cinder path runs "
@@ -250,7 +251,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("Telegraph poles beside the line, wires sagging from one to the next, "
         "carrying nothing to nobody.");
   }
-  if ((said("look", "post"))) {
+  if ((said("look", "post") ||
+       said("look", "milepost"))) {
     print("A white milepost with a 7 on it. Seven miles from somewhere, or to "
         "somewhere. It doesn't say.");
   }
@@ -282,6 +284,14 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("Two short notes. Murphy's ears go up; his tail thumps the cinders; he tries "
         "to stand, and doesn't. You wish you hadn't.");
   }
+  if (paw_seen && murphy_with && !murphy_carried && (said("look", "murphy") ||
+       said("look", "paw") ||
+       said("look", "murphy", "paw") ||
+       said("look", "leg") ||
+       said("look", "foot"))) {
+    print("He lies on the cinders with his head on the good paw. The bad one is hot and"
+        " swollen. He isn't walking anywhere tonight.");
+  }
   temp = 0;
   if (murphy_with && (said("look", "paw") ||
        said("look", "murphy", "paw") ||
@@ -308,9 +318,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
       if (!paw_seen) {
         set(paw_seen);
         score += 2;
-        print("You kneel and take his right forepaw. He lets you, which says a lot. The pad"
-        " is hot and swollen round something dark, buried deep. You can't get hold of"
-        " it.");
+        print("You kneel and take his left forepaw. He lets you, which says a lot. The pad "
+        "is hot and swollen round something dark, buried deep. You can't get hold of "
+        "it.");
         print("It needs tweezers, light and steadier hands than yours. Murphy licks your "
         "wrist, to show there are no hard feelings.");
       }
@@ -336,7 +346,13 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("get", "thorn") ||
        said("pull", "thorn") ||
        said("pull", "paw") ||
-       said("wrap", "paw"))) {
+       said("wrap", "paw") ||
+       said("use", "kit", "kit") ||
+       said("use", "kit", "kit", "murphy") ||
+       said("use", "kit", "kit", "paw"))) {
+    temp = 1;
+  }
+  if (has("first aid kit") && (said("open", "kit", "kit"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -350,12 +366,24 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         "somebody who can get it out.");
     }
   }
+  temp = 0;
   if (has("dog food") && (said("food", "murphy") ||
        said("give", "food", "murphy") ||
        said("give", "murphy", "food") ||
        said("give", "food") ||
        said("use", "food") ||
-       said("open", "food"))) {
+       said("open", "food") ||
+       said("give", "murphy", "murphy", "food") ||
+       said("give", "murphy", "food", "murphy"))) {
+    temp = 1;
+  }
+  if (has("dog food") && (said("feed", "murphy", "food") ||
+       said("eat", "murphy", "food") ||
+       said("use", "murphy", "food") ||
+       said("open", "murphy", "food"))) {
+    temp = 1;
+  }
+  if (temp == 1) {
     print("You shake a handful of dog food into your palm. Murphy eats it politely, one"
         " piece at a time, and checks the palm afterwards.");
   }

@@ -82,9 +82,9 @@ if (new_room && murphy_with && murphy_hurt && !murphy_carried) {
   set.view(murphy, 93);
 }
 if (cut_step == 200 && wait_timer == 0) {
-  print("You kneel and take his right forepaw. He lets you, which says a lot. The pad"
-        " is hot and swollen round something dark, buried deep. You can't get hold of"
-        " it.");
+  print("You kneel and take his left forepaw. He lets you, which says a lot. The pad "
+        "is hot and swollen round something dark, buried deep. You can't get hold of "
+        "it.");
   print("It needs tweezers, light and steadier hands than yours. Murphy licks your "
         "wrist, to show there are no hard feelings.");
   ego_view_no = 1;
@@ -120,10 +120,11 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("enter", "ambulance") ||
        said("pull", "door") ||
        said("search", "ambulance") ||
-       said("look", "ambulance", "rol"))) {
+       said("use", "door"))) {
     temp = 1;
   }
-  if ((said("use", "door"))) {
+  if ((said("go", "ambulance") ||
+       said("get", "ambulance"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -162,12 +163,18 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
       }
     }
   }
+  if (amb_open && !has("emergency blanket") && !murphy_carried && (said("look", "blanket") ||
+       said("look", "stretcher") ||
+       said("look", "packet"))) {
+    print("The stretcher, shoved sideways, and wedged behind it a flat silver packet, "
+        "still sealed.");
+  }
   if ((said("get", "blanket") ||
        said("get", "blanket", "rol") ||
        said("open", "blanket") ||
        said("search", "stretcher") ||
-       said("look", "blanket") ||
-       said("look", "stretcher"))) {
+       said("get", "packet") ||
+       said("get", "foil"))) {
     if (!amb_open) {
       print("You can't see anything like that from out here. The ambulance's rear doors "
         "are shut.");
@@ -234,7 +241,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         "marks, a traffic cone on its side. Utility poles and their dead wires. The "
         "flooded dip lies back to the west.");
   }
-  if ((said("look", "ambulance"))) {
+  if ((said("look", "ambulance") ||
+       said("look", "door"))) {
     if (amb_open) {
       print("A white ambulance with a red stripe, rear doors open, light bar dark. It ran"
         " until it couldn't.");
@@ -271,12 +279,14 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if ((said("use", "light") ||
        said("push", "light") ||
-       said("look", "light"))) {
+       said("look", "light") ||
+       said("look", "light", "bar"))) {
     print("The light bar on the roof: blue, white, red, and dark. You never thought "
         "you'd miss the sound of a siren.");
   }
   if ((said("look", "skid") ||
-       said("look", "marks"))) {
+       said("look", "marks") ||
+       said("look", "skid", "marks"))) {
     print("Two black skid marks from the middle of the road to the verge. Whatever "
         "stopped this ambulance, it stopped it all at once.");
   }
@@ -379,7 +389,13 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("get", "thorn") ||
        said("pull", "thorn") ||
        said("pull", "paw") ||
-       said("wrap", "paw"))) {
+       said("wrap", "paw") ||
+       said("use", "kit", "kit") ||
+       said("use", "kit", "kit", "murphy") ||
+       said("use", "kit", "kit", "paw"))) {
+    temp = 1;
+  }
+  if (has("first aid kit") && (said("open", "kit", "kit"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -393,12 +409,24 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         "somebody who can get it out.");
     }
   }
+  temp = 0;
   if (has("dog food") && (said("food", "murphy") ||
        said("give", "food", "murphy") ||
        said("give", "murphy", "food") ||
        said("give", "food") ||
        said("use", "food") ||
-       said("open", "food"))) {
+       said("open", "food") ||
+       said("give", "murphy", "murphy", "food") ||
+       said("give", "murphy", "food", "murphy"))) {
+    temp = 1;
+  }
+  if (has("dog food") && (said("feed", "murphy", "food") ||
+       said("eat", "murphy", "food") ||
+       said("use", "murphy", "food") ||
+       said("open", "murphy", "food"))) {
+    temp = 1;
+  }
+  if (temp == 1) {
     print("You shake a handful of dog food into your palm. Murphy eats it politely, one"
         " piece at a time, and checks the palm afterwards.");
   }

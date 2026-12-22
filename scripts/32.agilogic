@@ -248,6 +248,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         "are mostly spite. Take the road down to the river and follow the alders.\"");
     new.room(33);
   }
+  if ((said("read", "note") ||
+       said("read", "fridge"))) {
+    print("A note under a magnet: USE THE CELLAR. IT IS COLDER THAN YOU ARE.");
+  }
   if ((said("sit") ||
        said("sit", "rol") ||
        said("use", "chair"))) {
@@ -277,7 +281,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if ((said("look", "table") ||
        said("look", "plate") ||
-       said("look", "glass"))) {
+       said("look", "glass") ||
+       said("look", "jar"))) {
     print("A scrubbed table with a candle on it; shelves above with a few jars and "
         "tins, turned label-out, the way you'd count them.");
   }
@@ -339,12 +344,16 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         " be.");
   }
   if (!kit_given && (said("look", "kit") ||
-       said("open", "kit"))) {
+       said("open", "kit") ||
+       said("look", "kit", "kit") ||
+       said("open", "kit", "kit"))) {
     print("Your first aid kit: gauze, tape, disinfectant, plasters with cartoon animals"
         " on them. It came with the apartment.");
   }
   if (kit_given && (said("look", "kit") ||
-       said("open", "kit"))) {
+       said("open", "kit") ||
+       said("look", "kit", "kit") ||
+       said("open", "kit", "kit"))) {
     print("Half a first aid kit. The other half is on Murphy's paw.");
   }
   if ((said("hint") ||

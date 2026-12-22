@@ -118,9 +118,15 @@ temp = 0;
 if (bed_made && tx > 110 && tx < 145 && ty > 157 && ty < 166) {
   temp = 1;
 }
+if (chores_told == 0 && tx > 68 && tx < 91 && ty > 130 && ty < 139) {
+  temp = 1;
+}
 if (temp == 1 && cut_step == 0 && !new_room) {
   if (bed_made && safe_x > 110 && safe_x < 145 && safe_y > 157 && safe_y < 166) {
     safe_y = 166;
+  }
+  if (chores_told == 0 && safe_x > 68 && safe_x < 91 && safe_y > 130 && safe_y < 139) {
+    safe_y = 139;
   }
   reposition.to.v(ego, safe_x, safe_y);
   ego_dir = stopped;
@@ -144,7 +150,7 @@ if (cut_step == 0 && ego_edge_code == bottom_edge) {
     print("Not now. Murphy first.");
   }
 }
-if (cut_step == 0 && ty < 114 && tx > 3 && tx < 23) {
+if (cut_step == 0 && ty < 116 && tx < 23) {
   if (bed_made) {
     new.room(30);
   }
@@ -155,7 +161,7 @@ if (cut_step == 0 && ty < 114 && tx > 3 && tx < 23) {
     print("The yard can wait. Murphy can't.");
   }
 }
-if (cut_step == 0 && ty < 114 && tx > 129 && tx < 149) {
+if (cut_step == 0 && ty < 116 && tx > 129 && tx < 149) {
   if (chores_told != 0) {
     new.room(32);
   }
@@ -233,7 +239,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if (!on_table && (said("show", "paw", "vale") ||
        said("get", "murphy") ||
        said("carry", "murphy", "table") ||
-       said("put", "murphy", "rol"))) {
+       said("put", "murphy", "rol") ||
+       said("put", "body", "table") ||
+       said("put", "body") ||
+       said("put", "body", "rol"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -272,15 +281,20 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if (on_table && !paw_done && (said("hold", "murphy", "rol") ||
        said("hug", "murphy") ||
-       said("talk") ||
-       said("whisper") ||
+       said("hold", "body") ||
+       said("talk", "body") ||
+       said("calm", "body") ||
+       said("pet", "body") ||
+       said("hold", "body", "rol") ||
+       said("talk"))) {
+    temp = 1;
+  }
+  if (on_table && !paw_done && (said("whisper") ||
        said("whisper", "murphy") ||
        said("get", "thorn") ||
        said("pull", "thorn") ||
-       said("look", "paw"))) {
-    temp = 1;
-  }
-  if (on_table && !paw_done && (said("look", "thorn"))) {
+       said("look", "paw") ||
+       said("look", "thorn"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -328,6 +342,26 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("get", "kit"))) {
     temp = 1;
   }
+  if (paw_done && !kit_given && (said("give", "kit", "kit") ||
+       said("give", "kit", "kit", "vale") ||
+       said("use", "kit", "kit") ||
+       said("open", "kit", "kit") ||
+       said("give", "vale", "kit", "kit") ||
+       said("use", "kit", "kit", "murphy") ||
+       said("use", "kit", "kit", "paw") ||
+       said("put", "kit", "kit", "paw"))) {
+    temp = 1;
+  }
+  if (paw_done && !kit_given && (said("put", "kit", "kit", "table") ||
+       said("kit", "kit", "paw") ||
+       said("kit", "kit", "murphy") ||
+       said("show", "kit", "kit") ||
+       said("show", "kit", "kit", "vale") ||
+       said("give", "kit", "kit", "rol") ||
+       said("put", "kit", "kit", "murphy") ||
+       said("get", "kit", "kit"))) {
+    temp = 1;
+  }
   if (temp == 1) {
     set(kit_given);
     score += 4;
@@ -363,6 +397,26 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("get", "kit"))) {
     temp = 1;
   }
+  if (!paw_done && (said("give", "kit", "kit") ||
+       said("give", "kit", "kit", "vale") ||
+       said("use", "kit", "kit") ||
+       said("open", "kit", "kit") ||
+       said("give", "vale", "kit", "kit") ||
+       said("use", "kit", "kit", "murphy") ||
+       said("use", "kit", "kit", "paw") ||
+       said("put", "kit", "kit", "paw"))) {
+    temp = 1;
+  }
+  if (!paw_done && (said("put", "kit", "kit", "table") ||
+       said("kit", "kit", "paw") ||
+       said("kit", "kit", "murphy") ||
+       said("show", "kit", "kit") ||
+       said("show", "kit", "kit", "vale") ||
+       said("give", "kit", "kit", "rol") ||
+       said("put", "kit", "kit", "murphy") ||
+       said("get", "kit", "kit"))) {
+    temp = 1;
+  }
   if (temp == 1) {
     print("\"Keep it shut for now,\" says Vale. \"One thing at a time. First we find out "
         "what's in that paw.\"");
@@ -386,6 +440,26 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("give", "kit", "rol") ||
        said("put", "kit", "murphy") ||
        said("get", "kit"))) {
+    temp = 1;
+  }
+  if (kit_given && (said("give", "kit", "kit") ||
+       said("give", "kit", "kit", "vale") ||
+       said("use", "kit", "kit") ||
+       said("open", "kit", "kit") ||
+       said("give", "vale", "kit", "kit") ||
+       said("use", "kit", "kit", "murphy") ||
+       said("use", "kit", "kit", "paw") ||
+       said("put", "kit", "kit", "paw"))) {
+    temp = 1;
+  }
+  if (kit_given && (said("put", "kit", "kit", "table") ||
+       said("kit", "kit", "paw") ||
+       said("kit", "kit", "murphy") ||
+       said("show", "kit", "kit") ||
+       said("show", "kit", "kit", "vale") ||
+       said("give", "kit", "kit", "rol") ||
+       said("put", "kit", "kit", "murphy") ||
+       said("get", "kit", "kit"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -604,7 +678,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("Three ways out: YARD on the left, PRIVATE on the right, and the front door "
         "behind you.");
   }
-  if ((said("look", "yard"))) {
+  if ((said("look", "yard") ||
+       said("look", "yard", "door"))) {
     print("A green door with a window. Grass and sky behind the glass.");
   }
   if ((said("look", "kitchen"))) {
@@ -644,12 +719,16 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         " be.");
   }
   if (!kit_given && (said("look", "kit") ||
-       said("open", "kit"))) {
+       said("open", "kit") ||
+       said("look", "kit", "kit") ||
+       said("open", "kit", "kit"))) {
     print("Your first aid kit: gauze, tape, disinfectant, plasters with cartoon animals"
         " on them. It came with the apartment.");
   }
   if (kit_given && (said("look", "kit") ||
-       said("open", "kit"))) {
+       said("open", "kit") ||
+       said("look", "kit", "kit") ||
+       said("open", "kit", "kit"))) {
     print("Half a first aid kit. The other half is on Murphy's paw.");
   }
   if ((said("hint") ||

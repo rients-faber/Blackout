@@ -74,6 +74,7 @@ if (new_room) {
     erase(ego);
     prevent.input();
     program.control();
+    status.line.off();
     cut_step = 50;
     wait_timer = 50;
   }
@@ -97,6 +98,7 @@ if (cut_step == 50 && wait_timer == 0) {
   draw(ego);
   accept.input();
   player.control();
+  status.line.on();
   set(day5_seen);
   wait_timer = 4;
   cut_step = 51;
@@ -181,12 +183,16 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         " be.");
   }
   if (!kit_given && (said("look", "kit") ||
-       said("open", "kit"))) {
+       said("open", "kit") ||
+       said("look", "kit", "kit") ||
+       said("open", "kit", "kit"))) {
     print("Your first aid kit: gauze, tape, disinfectant, plasters with cartoon animals"
         " on them. It came with the apartment.");
   }
   if (kit_given && (said("look", "kit") ||
-       said("open", "kit"))) {
+       said("open", "kit") ||
+       said("look", "kit", "kit") ||
+       said("open", "kit", "kit"))) {
     print("Half a first aid kit. The other half is on Murphy's paw.");
   }
   if ((said("look") ||
@@ -201,6 +207,22 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("HILLTOP VETERINARY PRACTICE. You read it twice. Medical help, the chalk "
         "said. It didn't say for whom.");
     print("\"Well,\" you tell the sling, \"at least one of us has health insurance.\"");
+  }
+  if ((said("read", "card") ||
+       said("read", "note") ||
+       said("read", "door"))) {
+    print("The card in the door, in careful capitals: KNOCK LOUD. NO POWER, NO BELL. "
+        "ANIMALS FIRST.");
+  }
+  if ((said("hold", "murphy") ||
+       said("hold") ||
+       said("hold", "body") ||
+       said("calm", "murphy") ||
+       said("calm", "body") ||
+       said("pet", "body") ||
+       said("talk", "body"))) {
+    print("He's in the sling, hot and light against your chest. \"Nearly there,\" you "
+        "tell him. Knock.");
   }
   temp = 0;
   if ((said("knock") ||

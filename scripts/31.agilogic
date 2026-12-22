@@ -377,15 +377,16 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("whistle") ||
        said("give", "murphy", "feed") ||
        said("give", "murphy", "feed", "shy") ||
-       said("wait", "rol"))) {
+       said("give", "murphy", "murphy", "feed"))) {
     temp = 1;
   }
-  if (!shy_calm && (said("calm", "rol") ||
+  if (!shy_calm && (said("give", "murphy", "feed", "rol") ||
+       said("wait", "rol") ||
+       said("calm", "rol") ||
        said("talk") ||
        said("use", "feed") ||
        said("give", "hand") ||
-       said("show", "hand") ||
-       said("look", "shy", "rol"))) {
+       said("show", "hand"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -442,7 +443,9 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if ((said("look", "shy") ||
        said("look", "murphy") ||
-       said("look", "name"))) {
+       said("look", "name") ||
+       said("look", "card") ||
+       said("look", "mark"))) {
     if (shy_calm) {
       print("The grey dog sits at the front of his kennel and watches the door you came "
         "in by. The card still says '?'. He'll need a name. That's Vale's department.");
@@ -551,12 +554,16 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         " be.");
   }
   if (!kit_given && (said("look", "kit") ||
-       said("open", "kit"))) {
+       said("open", "kit") ||
+       said("look", "kit", "kit") ||
+       said("open", "kit", "kit"))) {
     print("Your first aid kit: gauze, tape, disinfectant, plasters with cartoon animals"
         " on them. It came with the apartment.");
   }
   if (kit_given && (said("look", "kit") ||
-       said("open", "kit"))) {
+       said("open", "kit") ||
+       said("look", "kit", "kit") ||
+       said("open", "kit", "kit"))) {
     print("Half a first aid kit. The other half is on Murphy's paw.");
   }
   if ((said("hint") ||

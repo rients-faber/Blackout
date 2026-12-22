@@ -215,7 +215,7 @@ KNEEL_START = """        stop.motion(ego);
         wait_timer = 8;
 """
 
-PAW_TEXT = ["You kneel and take his right forepaw. He lets you, which says a lot. The pad is "
+PAW_TEXT = ["You kneel and take his left forepaw. He lets you, which says a lot. The pad is "
          "hot and swollen round something dark, buried deep. You can't get hold of it.",
             "It needs tweezers, light and steadier hands than yours. Murphy licks your "
          "wrist, to show there are no hard feelings."]
@@ -242,6 +242,16 @@ KNEEL = """if (cut_step == 200 && wait_timer == 0) {
 """
 
 
+def kits(forms):
+    """"first aid kit" reaches the parser as "kit kit" (first is skipped)."""
+    out = list(forms)
+    for f in forms:
+        if "kit" in f:
+            i = f.index("kit")
+            out.append(f[:i + 1] + ["kit"] + f[i + 1:])
+    return out
+
+
 def common(carry=True, kneel=True):
     """Replies that work in every walking room of the day."""
     r = said_if([["look", "paw"], ["look", "murphy", "paw"], ["look", "leg"],
@@ -262,11 +272,11 @@ def common(carry=True, kneel=True):
 """ + pr("He walks on three legs and holds the fourth up as if it were a matter of taste. "
          "Something is deep in the pad. It wants somebody who knows what they're doing.",
          "        ") + "      }\n    }\n", pre="murphy_with && ")
-    r += said_if([["bandage", "paw"], ["bandage", "murphy"], ["use", "kit"],
+    r += said_if(kits([["bandage", "paw"], ["bandage", "murphy"], ["use", "kit"],
                   ["use", "kit", "murphy"], ["use", "kit", "paw"], ["bandage"],
                   ["put", "bandage", "paw"], ["put", "bandage", "murphy"],
                   ["open", "kit"], ["get", "thorn"], ["pull", "thorn"], ["pull", "paw"],
-                  ["wrap", "paw"]],
+                  ["wrap", "paw"]]),
                  """    kit_n++;
     if (kit_n == 1) {
 """ + pr("You wind gauze round the paw. Murphy watches with interest, removes it in four "
@@ -277,7 +287,10 @@ def common(carry=True, kneel=True):
          "somebody who can get it out.", "      ") + "    }\n",
                  pre='has("first aid kit") && ')
     r += reply([["food", "murphy"], ["give", "food", "murphy"], ["give", "murphy", "food"],
-                ["give", "food"], ["use", "food"], ["open", "food"]],
+                ["give", "food"], ["use", "food"], ["open", "food"],
+                ["give", "murphy", "murphy", "food"], ["give", "murphy", "food", "murphy"],
+                ["feed", "murphy", "food"], ["eat", "murphy", "food"],
+                ["use", "murphy", "food"], ["open", "murphy", "food"]],
                "You shake a handful of dog food into your palm. Murphy eats it politely, "
                "one piece at a time, and checks the palm afterwards.",
                pre='has("dog food") && ')
@@ -522,7 +535,8 @@ if (cut_step == 10 && wait_timer == 0) {
              ["use", "car"], ["walk", "car"], ["jump", "car"], ["climb", "car", "rol"],
              ["walk", "roof"], ["enter", "car"], ["jump", "truck"], ["use", "truck"],
              ["walk", "truck"], ["cross", "truck"], ["jump"], ["climb", "roof", "rol"],
-             ["walk", "car", "rol"], ["cross", "rol"]]
+             ["walk", "car", "rol"], ["cross", "rol"], ["get", "car"], ["get", "truck"],
+             ["get", "roof"]]
     r = said_if([["wade"], ["wade", "rol"], ["enter", "water"], ["walk", "water"],
                  ["walk", "water", "rol"], ["jump", "water"], ["enter", "water", "rol"]],
                 """    if (tour_on || !flood_warned) {
@@ -631,8 +645,8 @@ def logic24():
 """
     r = said_if([["open", "door"], ["open", "ambulance"], ["open", "door", "rol"],
                  ["open", "ambulance", "rol"], ["enter", "ambulance"], ["pull", "door"],
-                 ["search", "ambulance"], ["look", "ambulance", "rol"],
-                 ["use", "door"]],
+                 ["search", "ambulance"], ["use", "door"], ["go", "ambulance"],
+                 ["get", "ambulance"]],
                 """    if (amb_open) {
 """ + cascade([('!has("emergency blanket") && !murphy_carried && !log_read',
                 "The back of the ambulance, stripped. A silver packet behind the "
@@ -653,8 +667,12 @@ def logic24():
         cut_step = 1;
         wait_timer = 4;
 """, "      ") + "    }\n")
+    r += reply([["look", "blanket"], ["look", "stretcher"], ["look", "packet"]],
+               "The stretcher, shoved sideways, and wedged behind it a flat silver "
+               "packet, still sealed.",
+               pre='amb_open && !has("emergency blanket") && !murphy_carried && ')
     r += said_if([["get", "blanket"], ["get", "blanket", "rol"], ["open", "blanket"],
-                  ["search", "stretcher"], ["look", "blanket"], ["look", "stretcher"]],
+                  ["search", "stretcher"], ["get", "packet"], ["get", "foil"]],
                  """    if (!amb_open) {
 """ + pr("You can't see anything like that from out here. The ambulance's rear doors "
          "are shut.", "      ") + """    }
@@ -689,7 +707,7 @@ def logic24():
                "A road between fields, climbing east. An ambulance half on the verge, "
                "skid marks, a traffic cone on its side. Utility poles and their dead "
                "wires. The flooded dip lies back to the west.")
-    r += said_if([["look", "ambulance"]], """    if (amb_open) {
+    r += said_if([["look", "ambulance"], ["look", "door"]], """    if (amb_open) {
 """ + pr("A white ambulance with a red stripe, rear doors open, light bar dark. It ran "
          "until it couldn't.", "      ") + """    }
     else {
@@ -704,11 +722,12 @@ def logic24():
     r += reply([["close", "door"], ["close", "ambulance"]],
                "You leave the doors as they are. The next one along should see there "
                "is something to find.")
-    r += reply([["use", "light"], ["push", "light"], ["look", "light"]],
+    r += reply([["use", "light"], ["push", "light"], ["look", "light"],
+                ["look", "light", "bar"]],
                "The light bar on the roof: blue, white, red, and dark. You never "
                "thought you'd miss the sound of a siren.")
     r += looks({
-        "skid|marks": "Two black skid marks from the middle of the road to the verge. "
+        "skid|marks|skid marks": "Two black skid marks from the middle of the road to the verge. "
                       "Whatever stopped this ambulance, it stopped it all at once.",
         "cone": "A traffic cone on its side in the road. It warns nobody of anything.",
         "pole|wires": "Utility poles all the way up the road, the wires sagging between "
@@ -745,7 +764,7 @@ def logic25():
     sx, sy = ch3.STEP25
     wx, wy = ch3.WARN25
     at_pump = f"tx > {px - 22} && tx < {px + 32}"
-    at_jug = f"tx > {jx - 20} && tx < {jx + 16}"
+    at_jug = f"tx > {jx - 30} && tx < {jx + 16}"
     at_step = f"tx > {sx - 18} && tx < {sx + 14}"
     init = enter(25, (72, 90, 91, 93), (5,)) \
         + obj("man", 90, 0, mx, my, cel=0, pri=4) \
@@ -891,8 +910,8 @@ if (cut_step == 8 && wait_timer == 0) {
           cut_step = 5;
           wait_timer = 2;
 """, "        ") + "      }\n    }\n", pre='has("water bottle") && ')
-    r += reply([["give", "food"], ["give", "food", "rol"], ["put", "food", "jug"],
-                ["give", "kit"], ["give", "kit", "rol"], ["put", "kit", "jug"]],
+    r += reply(kits([["give", "food"], ["give", "food", "rol"], ["put", "food", "jug"],
+                     ["give", "kit"], ["give", "kit", "rol"], ["put", "kit", "jug"]]),
                "\"Keep it, son,\" he says. \"She can't hold anything down but water, "
                "and I'm not hungry. You've a dog to feed.\"", pre="man_met && ")
     r += said_if([["get", "chalk"], ["get", "chalk", "rol"]],
@@ -1143,7 +1162,7 @@ if (cut_step == 11 && wait_timer == 0) {
          "HILLTOP, a small red cross, and an arrow pointing east along the rails.")
                  + pr("It says medical help. It doesn't say for whom. You decide not "
                       "to ask until you get there."))
-    r += reply([["look"], ["look", "tracks"], ["look", "gravel"]],
+    r += reply([["look"], ["look", "tracks"], ["look", "gravel"], ["look", "rails"]],
                "A single railway line on its bed of ballast, running east to the "
                "hills; weeds between the sleepers. A freight car on a siding with "
                "something chalked on its door. A signal, telegraph poles, a milepost. "
@@ -1161,7 +1180,7 @@ if (cut_step == 11 && wait_timer == 0) {
                      "houses and a little tower. A long way, and all of it uphill.",
         "pole|wires": "Telegraph poles beside the line, wires sagging from one to the "
                       "next, carrying nothing to nobody.",
-        "post": "A white milepost with a 7 on it. Seven miles from somewhere, or to "
+        "post|milepost": "A white milepost with a 7 on it. Seven miles from somewhere, or to "
                 "somewhere. It doesn't say.",
         "weeds|grass": "Weeds between the rails, knee high. No train has come this way "
                        "in years.",
@@ -1191,7 +1210,13 @@ if (cut_step == 11 && wait_timer == 0) {
                         "view 2, the blanket dropped). read sign +2. Left -> 25 (he "
                         "carries Murphy back in his arms), right -> 27 only with "
                         "Murphy in the sling.",
-                "", init, cycle, r + common(carry=False, kneel=False),
+                "", init, cycle,
+                r + reply([["look", "murphy"], ["look", "paw"], ["look", "murphy", "paw"],
+                           ["look", "leg"], ["look", "foot"]],
+                          "He lies on the cinders with his head on the good paw. The bad "
+                          "one is hot and swollen. He isn't walking anywhere tonight.",
+                          pre="paw_seen && murphy_with && !murphy_carried && ")
+                + common(carry=False, kneel=False),
                 hint=(hint, "East along the rails, to the village on the hill. It will "
                             "take all night."))
 

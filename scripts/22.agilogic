@@ -69,9 +69,9 @@ if (new_room && murphy_with && murphy_hurt && !murphy_carried) {
   set.view(murphy, 93);
 }
 if (cut_step == 200 && wait_timer == 0) {
-  print("You kneel and take his right forepaw. He lets you, which says a lot. The pad"
-        " is hot and swollen round something dark, buried deep. You can't get hold of"
-        " it.");
+  print("You kneel and take his left forepaw. He lets you, which says a lot. The pad "
+        "is hot and swollen round something dark, buried deep. You can't get hold of "
+        "it.");
   print("It needs tweezers, light and steadier hands than yours. Murphy licks your "
         "wrist, to show there are no hard feelings.");
   ego_view_no = 1;
@@ -313,7 +313,13 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("get", "thorn") ||
        said("pull", "thorn") ||
        said("pull", "paw") ||
-       said("wrap", "paw"))) {
+       said("wrap", "paw") ||
+       said("use", "kit", "kit") ||
+       said("use", "kit", "kit", "murphy") ||
+       said("use", "kit", "kit", "paw"))) {
+    temp = 1;
+  }
+  if (has("first aid kit") && (said("open", "kit", "kit"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -327,12 +333,24 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         "somebody who can get it out.");
     }
   }
+  temp = 0;
   if (has("dog food") && (said("food", "murphy") ||
        said("give", "food", "murphy") ||
        said("give", "murphy", "food") ||
        said("give", "food") ||
        said("use", "food") ||
-       said("open", "food"))) {
+       said("open", "food") ||
+       said("give", "murphy", "murphy", "food") ||
+       said("give", "murphy", "food", "murphy"))) {
+    temp = 1;
+  }
+  if (has("dog food") && (said("feed", "murphy", "food") ||
+       said("eat", "murphy", "food") ||
+       said("use", "murphy", "food") ||
+       said("open", "murphy", "food"))) {
+    temp = 1;
+  }
+  if (temp == 1) {
     print("You shake a handful of dog food into your palm. Murphy eats it politely, one"
         " piece at a time, and checks the palm afterwards.");
   }

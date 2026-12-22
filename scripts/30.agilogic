@@ -114,7 +114,7 @@ if (wait_timer > 0) {
 if (cut_step == 0 && ego_edge_code == right_edge) {
   new.room(31);
 }
-if (cut_step == 0 && ty < 122 && tx > 7 && tx < 29) {
+if (cut_step == 0 && ty < 122 && tx > 4 && tx < 29) {
   new.room(29);
 }
 if (cut_step == 0 && ego_edge_code == bottom_edge) {
@@ -257,7 +257,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("get", "bucket", "rol") ||
        said("lift", "bucket"))) {
     if (!bucket_got) {
-      if (tx > 112 && ty < 146) {
+      if (tx > 103 && ty < 168) {
         erase(bucket);
         get("bucket");
         set(bucket_got);
@@ -273,7 +273,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     }
     else {
       if (bucket_at == 1) {
-        if (tx > 60 && tx < 112 && ty < 152) {
+        if (tx > 52 && tx < 122 && ty < 168) {
           erase(bucket);
           bucket_at = 0;
           if (bucket_w == 2) {
@@ -317,7 +317,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("fill", "bucket", "water") ||
        said("get", "water", "bucket"))) {
     v71 = 2;
-    if (tx > 30 && tx < 70 && ty < 150) {
+    if (tx > 30 && tx < 71 && ty < 168) {
       v71 = 1;
     }
     if (pump_primed) {
@@ -330,7 +330,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if (v71 == 1) {
     v71 = 0;
-    if (tx > 30 && tx < 70 && ty < 150) {
+    if (tx > 30 && tx < 71 && ty < 168) {
       if (!bucket_got) {
         print("You cup your hands. Most of it runs out between your fingers. The bucket on "
         "the fence post was made for this.");
@@ -392,7 +392,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if (v71 == 2) {
     v71 = 0;
-    if (tx > 60 && tx < 112 && ty < 152) {
+    if (tx > 52 && tx < 122 && ty < 168) {
       v70 = 1;
       if (pump_primed) {
         v70 = 2;
@@ -416,6 +416,16 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     else {
       print("The pump stands in the middle of the yard. Walk over to it.");
     }
+  }
+  if ((said("water", "goat") ||
+       said("water", "dogs") ||
+       said("give", "water", "goat") ||
+       said("give", "water", "dogs") ||
+       said("give", "goat", "water") ||
+       said("give", "dogs", "water") ||
+       said("feed", "goat") ||
+       said("give", "hay", "goat"))) {
+    print("The animals are in the barn: follow the path to the right.");
   }
   if (!pump_primed && (said("put", "bottle", "pump") ||
        said("use", "bottle", "pump") ||
@@ -445,6 +455,11 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
        said("fill", "pump", "rol") ||
        said("put", "water", "handle") ||
        said("use", "bucket"))) {
+    temp = 1;
+  }
+  if (has("bucket") && (said("put", "barrel", "pump") ||
+       said("put", "barrel", "water", "pump") ||
+       said("put", "water", "barrel", "pump"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -498,7 +513,10 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     temp = 1;
   }
   if (bucket_at == 1 && (said("put", "water", "handle") ||
-       said("use", "bucket"))) {
+       said("use", "bucket") ||
+       said("put", "barrel", "pump") ||
+       said("put", "barrel", "water", "pump") ||
+       said("put", "water", "barrel", "pump"))) {
     temp = 1;
   }
   if (temp == 1) {
@@ -516,7 +534,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if (v71 == 3) {
     v71 = 0;
-    if (tx > 60 && tx < 112 && ty < 152) {
+    if (tx > 52 && tx < 122 && ty < 168) {
       if (pump_primed) {
         print("It's primed. Tip barrel water in now and you'll only poison the well.");
       }
@@ -541,7 +559,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   }
   if (v71 == 4) {
     v71 = 0;
-    if (tx > 60 && tx < 112 && ty < 152) {
+    if (tx > 52 && tx < 122 && ty < 168) {
       if (bucket_w == 2) {
         print("It's full. It belongs in the barn now, not under the spout.");
       }
@@ -578,7 +596,7 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     if (pump_primed) {
       v71 = 6;
     }
-    if (!pump_primed && tx > 30 && tx < 70 && ty < 150) {
+    if (!pump_primed && tx > 30 && tx < 71 && ty < 168) {
       v71 = 5;
     }
     if (bucket_w == 1) {
@@ -644,7 +662,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
   if ((said("look", "barrel") ||
        said("look", "rainwater") ||
        said("look", "pipe") ||
-       said("look", "water"))) {
+       said("look", "water") ||
+       said("look", "downpipe"))) {
     print("A wooden rain barrel under the downpipe, a third full. The water is green "
         "and has tenants. Good enough for a garden. Not for anything with a stomach.");
   }
@@ -658,7 +677,18 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         print("The bucket stands on the slab under the spout.");
       }
       else {
-        print("An empty bucket, in your hand. It is waiting for you to have an idea.");
+        if (bucket_w == 2) {
+          print("The bucket is full of clean pump water, and heavier than it has any right to"
+        " be.");
+        }
+        else {
+          if (bucket_w == 1) {
+            print("The bucket holds a few inches of green rain water from the barrel.");
+          }
+          else {
+            print("An empty bucket, in your hand. It is waiting for you to have an idea.");
+          }
+        }
       }
     }
   }
@@ -674,7 +704,8 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
     print("A kitchen garden against the fence: leeks, kale, the last beans. Somebody "
         "planted it when it was a hobby. It has been promoted.");
   }
-  if ((said("look", "line"))) {
+  if ((said("look", "line") ||
+       said("look", "laundry"))) {
     print("A washing line of bandages, boiled and pegged out to dry. She washes them "
         "and uses them again.");
   }
@@ -723,12 +754,16 @@ if (input_recieved && !input_parsed && unknown_word_no == 0 && cut_step == 0) {
         " be.");
   }
   if (!kit_given && (said("look", "kit") ||
-       said("open", "kit"))) {
+       said("open", "kit") ||
+       said("look", "kit", "kit") ||
+       said("open", "kit", "kit"))) {
     print("Your first aid kit: gauze, tape, disinfectant, plasters with cartoon animals"
         " on them. It came with the apartment.");
   }
   if (kit_given && (said("look", "kit") ||
-       said("open", "kit"))) {
+       said("open", "kit") ||
+       said("look", "kit", "kit") ||
+       said("open", "kit", "kit"))) {
     print("Half a first aid kit. The other half is on Murphy's paw.");
   }
   if ((said("hint") ||
